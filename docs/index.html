@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>경품줍줍 · 오늘의 경품 | 공모전 정보</title>
+<meta name="description" content="오늘 바로 응모할 수 있는 경품·공모전 링크를 마감 임박 순으로 모았습니다. @ihj123456">
+<meta property="og:type" content="website">
+<meta property="og:title" content="경품줍줍 · 오늘의 경품 | 공모전 정보">
+<meta property="og:description" content="마감 임박 순 · 눌러서 바로 응모. 오늘의 경품·공모전 링크 모음 (@ihj123456)">
+<style>
+  :root {
+    --bg: #0b1220;
+    --bg-soft: #111b31;
+    --card: #16223c;
+    --card-hi: #1c2b4a;
+    --line: #26375c;
+    --text: #eaf0ff;
+    --sub: #9db0d6;
+    --muted: #6f82ab;
+    --accent: #6ee7b7;
+    --accent-2: #7dd3fc;
+    --hot: #ff6b6b;
+    --warm: #ffb454;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(1200px 500px at 50% -140px, #1b2d55 0%, var(--bg) 60%) no-repeat, var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    min-height: 100vh;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 0 16px; }
+
+  /* header */
+  header { padding: calc(22px + env(safe-area-inset-top)) 0 10px; }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 13px;
+    display: grid; place-items: center; font-size: 22px;
+    background: linear-gradient(140deg, #23407a, #16223c);
+    border: 1px solid var(--line);
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .brand-name { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+  .tagline { margin: 1px 0 0; font-size: 12.5px; color: var(--sub); letter-spacing: .01em; }
+  .account {
+    margin-left: auto;
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    background: rgba(110,231,183,.09);
+    border: 1px solid rgba(110,231,183,.28);
+    padding: 5px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .hero {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, rgba(110,231,183,.12), rgba(125,211,252,.08));
+    border: 1px solid rgba(110,231,183,.22);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .hero strong { font-size: 14.5px; font-weight: 800; }
+  .hero span { font-size: 12px; color: var(--sub); white-space: nowrap; }
+
+  /* list */
+  .section-label {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 18px 2px 10px; font-size: 12.5px; color: var(--sub);
+  }
+  .section-label b { color: var(--accent); font-weight: 800; }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+
+  .card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, var(--card-hi) 0%, var(--card) 100%);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 14px 14px 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,.22);
+    transition: transform .08s ease, border-color .15s ease;
+  }
+  .card:active { transform: scale(.985); border-color: rgba(110,231,183,.55); }
+
+  .card-top { display: flex; align-items: center; gap: 8px; }
+  .brand { font-size: 13px; font-weight: 800; color: var(--accent-2); letter-spacing: .01em; }
+  .channel {
+    font-size: 10.5px; font-weight: 700; color: var(--sub);
+    background: rgba(157,176,214,.1); border: 1px solid rgba(157,176,214,.2);
+    border-radius: 6px; padding: 1px 6px;
+  }
+  .dday {
+    margin-left: auto;
+    font-size: 12px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(125,211,252,.14); color: var(--accent-2);
+    border: 1px solid rgba(125,211,252,.3);
+    white-space: nowrap;
+  }
+  .dday.hot { background: rgba(255,107,107,.16); color: #ff8f8f; border-color: rgba(255,107,107,.45); }
+  .dday.warm { background: rgba(255,180,84,.14); color: var(--warm); border-color: rgba(255,180,84,.38); }
+  .dday.over { background: rgba(111,130,171,.14); color: var(--muted); border-color: rgba(111,130,171,.3); }
+
+  .title { margin: 7px 0 0; font-size: 16.5px; font-weight: 800; line-height: 1.32; letter-spacing: -.01em; }
+  .prize {
+    margin-top: 9px; display: inline-flex; align-items: center; gap: 5px;
+    font-size: 13.5px; font-weight: 700; color: #ffe08a;
+    background: rgba(255,224,138,.08); border: 1px solid rgba(255,224,138,.2);
+    padding: 5px 10px; border-radius: 9px;
+  }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; }
+  .deadline { font-size: 12px; color: var(--sub); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12.5px; font-weight: 800; color: #06131f;
+    background: linear-gradient(120deg, var(--accent), #9be7ff);
+    padding: 8px 11px; border-radius: 10px; white-space: nowrap;
+  }
+  .card.expired { opacity: .48; filter: saturate(.6); }
+
+  .status { padding: 34px 8px; text-align: center; color: var(--sub); font-size: 13.5px; }
+  .retry {
+    margin-top: 12px; display: inline-block; color: var(--accent);
+    border: 1px solid rgba(110,231,183,.35); background: rgba(110,231,183,.08);
+    padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 13px;
+  }
+
+  /* expired toggle */
+  .more-wrap { margin-top: 18px; text-align: center; }
+  .more-btn {
+    appearance: none; cursor: pointer;
+    color: var(--sub); background: rgba(157,176,214,.08);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 14px; font-size: 12.5px; font-weight: 700;
+    font-family: inherit;
+  }
+  .expired-list { margin-top: 10px; display: none; flex-direction: column; gap: 10px; }
+  .expired-list.show { display: flex; }
+
+  footer { margin-top: 26px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+  footer b { color: var(--sub); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <div class="logo" aria-hidden="true">🎁</div>
+      <div>
+        <h1 class="brand-name">경품줍줍</h1>
+        <p class="tagline">오늘의 경품 | 공모전 정보</p>
+      </div>
+      <span class="account">@ihj123456</span>
+    </div>
+    <div class="hero">
+      <strong>마감 임박 순 · 눌러서 바로 응모</strong>
+      <span id="today-label"></span>
+    </div>
+  </header>
+
+  <div class="section-label">
+    <span>진행 중인 경품</span>
+    <span><b id="open-count">-</b>개</span>
+  </div>
+  <main id="list" class="list">
+    <div class="status">불러오는 중…</div>
+  </main>
+
+  <div id="expired-wrap" class="more-wrap" hidden>
+    <button id="more-btn" class="more-btn" type="button">마감된 경품 보기</button>
+    <div id="expired-list" class="expired-list"></div>
+  </div>
+
+  <footer>
+    매일 새 경품으로 업데이트돼요 · <b>@ihj123456</b><br>
+    카드를 누르면 공식 페이지로 바로 이동해요.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KST = 'Asia/Seoul';
+  var CHANNEL_LABEL = { instagram: '인스타', form: '폼 작성', web: '웹페이지' };
+  var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function kstToday() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      var d = new Date(Date.now() + 9 * 3600 * 1000);
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  function utcDays(ymd) {
+    var p = ymd.split('-').map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000;
+  }
+  function diffDays(today, deadline) { return Math.round(utcDays(deadline) - utcDays(today)); }
+  function fmtDeadline(ymd) {
+    var p = ymd.split('-').map(Number);
+    var w = WEEK[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()];
+    return p[1] + '.' + String(p[2]).padStart(2, '0') + '(' + w + ')';
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function dday(diff) {
+    if (diff < 0) return { text: '마감', cls: 'over' };
+    if (diff === 0) return { text: '오늘 마감', cls: 'hot' };
+    if (diff === 1) return { text: 'D-1', cls: 'hot' };
+    if (diff <= 3) return { text: 'D-' + diff, cls: 'warm' };
+    return { text: 'D-' + diff, cls: '' };
+  }
+
+  function cardHtml(ev, diff, expired) {
+    var dd = dday(diff);
+    var ch = CHANNEL_LABEL[ev.channel];
+    return '<a class="card' + (expired ? ' expired' : '') + '" href="' + esc(ev.url) + '" target="_self" rel="noopener noreferrer">' +
+      '<div class="card-top">' +
+        '<span class="brand">' + esc(ev.brand) + '</span>' +
+        (ch ? '<span class="channel">' + esc(ch) + '</span>' : '') +
+        '<span class="dday ' + dd.cls + '">' + dd.text + '</span>' +
+      '</div>' +
+      '<h2 class="title">' + esc(ev.title) + '</h2>' +
+      '<div class="prize">🎁 ' + esc(ev.prize) + '</div>' +
+      '<div class="card-bottom">' +
+        '<span class="deadline">' + fmtDeadline(ev.deadline) + ' 마감</span>' +
+        '<span class="cta">공식 페이지에서 응모하기 ↗</span>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function render(data) {
+    var events = (data && data.events) || [];
+    var today = kstToday();
+    var open = [], over = [];
+    events.forEach(function (ev, i) {
+      if (!ev || !ev.deadline || !ev.url) return;
+      var diff = diffDays(today, ev.deadline);
+      (diff < 0 ? over : open).push({ ev: ev, diff: diff, i: i });
+    });
+    var byDeadline = function (a, b) {
+      return a.ev.deadline < b.ev.deadline ? -1 : a.ev.deadline > b.ev.deadline ? 1 : (b.diff - a.diff) || (a.i - b.i);
+    };
+    open.sort(byDeadline);
+    over.sort(function (a, b) { return a.ev.deadline < b.ev.deadline ? 1 : -1; });
+
+    var listEl = document.getElementById('list');
+    listEl.innerHTML = open.length
+      ? open.map(function (x) { return cardHtml(x.ev, x.diff, false); }).join('')
+      : '<div class="status">지금 진행 중인 경품이 없어요.<br>곧 새 경품으로 채워질게요!</div>';
+    document.getElementById('open-count').textContent = String(open.length);
+
+    var p = today.split('-').map(Number);
+    document.getElementById('today-label').textContent = p[1] + '.' + String(p[2]).padStart(2, '0') + ' 기준';
+
+    var wrap = document.getElementById('expired-wrap');
+    var overEl = document.getElementById('expired-list');
+    var btn = document.getElementById('more-btn');
+    if (over.length) {
+      overEl.innerHTML = over.map(function (x) { return cardHtml(x.ev, x.diff, true); }).join('');
+      btn.textContent = '마감된 경품 보기 (' + over.length + ')';
+      wrap.hidden = false;
+      btn.onclick = function () {
+        var shown = overEl.classList.toggle('show');
+        btn.textContent = (shown ? '마감된 경품 접기' : '마감된 경품 보기') + ' (' + over.length + ')';
+      };
+    } else {
+      wrap.hidden = true;
+    }
+  }
+
+  function load() {
+    var listEl = document.getElementById('list');
+    fetch('events.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function () {
+        listEl.innerHTML = '<div class="status">목록을 불러오지 못했어요.<br>잠시 후 다시 눌러 주세요.' +
+          '<br><a class="retry" href="#" onclick="location.reload();return false;">다시 불러오기</a></div>';
+      });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
