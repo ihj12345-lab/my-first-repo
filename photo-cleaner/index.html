@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="흔들린 사진·중복 사진을 기기 안에서 자동으로 찾아 정리하고 용량을 한 번에 압축하는 무료 웹앱. 사진은 서버로 전송되지 않습니다." />
 <link rel="icon" href="data:," />
-<title>📸 AI 사진 정리·용량 압축 — 기기 안에서 100% 처리</title>
+<title>📸 스마트 자동 분류 사진 정리·용량 압축 — 기기 안에서 100% 처리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -100,6 +100,11 @@
   .drop-ico{font-size:38px;line-height:1}
   .drop .big{font-size:16.5px;font-weight:800;margin:8px 0 4px}
   .drop p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.6}
+  .drop .drop-heic{display:inline-block;max-width:560px;margin:0 0 12px;padding:8px 12px;border-radius:12px;
+    background:var(--amber-soft);border:1px solid color-mix(in srgb,var(--amber) 40%,var(--line));
+    color:var(--amber);font-size:12.5px;font-weight:800;line-height:1.55}
+  .drop .drop-tip{display:inline-block;margin:12px 0 0;padding:7px 13px;border-radius:999px;
+    background:var(--green-soft);color:var(--green-d);font-size:12.5px;font-weight:800;line-height:1.5}
   .drop-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;
     padding:11px 18px;font-weight:800;font-size:14.5px;background:var(--brand);color:#fff;text-decoration:none;
@@ -281,6 +286,8 @@
   .est-main b{font-size:15.5px;font-variant-numeric:tabular-nums}
   .est-main em{font-style:normal;color:var(--green-d);font-weight:900}
   .est-sub{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+  .exif-note{margin-top:12px;background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line));
+    border-radius:14px;padding:12px 15px;font-size:13px;line-height:1.65;color:var(--ink);font-weight:600}
 
   /* ── compress / results ── */
   .go-row{display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -323,7 +330,7 @@
   <div class="head-in">
     <span class="badge">🔒 100% 기기 내 처리 · 서버 전송 0% · 무료</span>
     <h1>흔들린 사진·중복 사진<br><span class="hl">자동으로 골라내고</span> 용량까지</h1>
-    <p class="sub">인스타에서 화제인 AI 사진 정리 도구를 무료 웹앱으로 만들었어요. 사진을 올리면 <b>내 브라우저 안에서만</b> 흔들림·중복을 찾아 폴더처럼 분류하고, 베스트샷만 남겨 한 번에 압축해 드려요. 사진은 어디에도 전송·저장되지 않습니다.</p>
+    <p class="sub">사진을 올리면 <b>내 브라우저 안에서만</b> 선명도(Laplacian 분산)·유사도(8×8 해시) 기반 <b>스마트 자동 분류</b>로 흔들림·중복을 찾아 폴더처럼 묶고, 베스트샷만 남겨 한 번에 압축해 드려요. 외부 분석 서버 없이 기기 안에서 100% 브라우저 자동 선별하며, 사진은 어디에도 전송·저장되지 않습니다.</p>
     <div class="steps">
       <span class="step"><b>1</b>사진 불러오기</span>
       <span class="step"><b>2</b>자동 분류(폴더)</span>
@@ -358,11 +365,13 @@
     사진은 서버로 업로드·저장되지 않고, 인터넷 연결 없이도 동작해요. 원본 파일은 건드리지 않고 <b>압축된 사본</b>만 새로 내려받습니다.
   </div>
 
+  <!-- 광고 영역: 실제 광고 게재 전까지 화면에 노출하지 않음 (게재 시 주석 해제)
   <div class="ad ad-top" aria-label="광고 영역">
     <span class="ad-tag">광고</span>
     <strong>상단 배너 광고 자리</strong>
     출시 시 애드센스·애드몹 배너가 여기에 노출됩니다
   </div>
+  -->
 
   <!-- STEP 1 -->
   <section class="card" id="sec-upload">
@@ -373,6 +382,7 @@
       <div class="drop-ico" aria-hidden="true">🖼️</div>
       <div class="big">여기에 사진을 끌어다 놓으세요</div>
       <p>JPG · PNG · WebP · GIF · AVIF · 폴더 통째로 드래그 가능</p>
+      <p class="drop-heic" id="heicNote">📱 아이폰 HEIC 파일은 기기 설정(높은 호환성) 또는 JPG 변환 후 올려주세요.</p>
       <div class="drop-btns">
         <button class="btn" id="pickBtn" type="button">📁 사진 선택 (여러 장)</button>
         <button class="btn ghost" id="folderBtn" type="button">🗂️ 폴더 선택</button>
@@ -380,6 +390,7 @@
       </div>
       <input type="file" id="fileInput" accept="image/*" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory multiple hidden>
+      <p class="drop-tip" id="mobileTip">💡 모바일에서는 한 번에 50~100장씩 나누어 올리면 가장 빠르고 안정적이에요.</p>
       <div class="privacy">🔒 사진은 업로드·저장되지 않아요 — 모든 분석과 압축은 내 기기(브라우저) 안에서만 실행됩니다 (서버 전송 0%)</div>
       <div class="safety-strip" id="dropSafety" role="note">
         <span class="sh-ico" aria-hidden="true">🛡️</span>
@@ -460,6 +471,8 @@
     </div>
 
     <div class="est-box" id="estBox">사진을 불러오면 선택한 설정 기준으로 <b>예상 절약 용량</b>이 여기에 표시돼요.</div>
+
+    <div class="exif-note" id="exifNote" role="note">💡 압축 사본은 촬영 위치(GPS)·기기 정보(EXIF)가 자동으로 제거되어 SNS 공유 시 더 안전해요. (원본 촬영 날짜·정보 보존이 필요하면 기기 원본을 지우지 말고 보관하세요.)</div>
   </section>
 
   <!-- STEP 4 -->
@@ -475,7 +488,7 @@
 
     <div class="exclude-strip" id="excludeStrip" hidden>
       <button type="button" class="exclude-head" id="excludeToggle" aria-expanded="true" aria-controls="excludeBody">
-        <span class="exclude-title" id="excludeTitle">⚠️ AI가 제외한 사진 0장 — 혹시 중요한 사진이 있나요?</span>
+        <span class="exclude-title" id="excludeTitle">⚠️ 자동 분류가 제외한 사진 0장 — 혹시 중요한 사진이 있나요?</span>
         <span class="exclude-caret" id="excludeCaret">접기 ▴</span>
       </button>
       <div class="exclude-body" id="excludeBody">
@@ -506,11 +519,13 @@
     </div>
   </section>
 
+  <!-- 광고 영역: 실제 광고 게재 전까지 화면에 노출하지 않음 (게재 시 주석 해제)
   <div class="ad ad-bottom" aria-label="광고 영역">
     <span class="ad-tag">광고</span>
     <strong>하단 배너 광고 자리</strong>
     결과를 확인한 직후라 노출·클릭률이 가장 높은 위치입니다
   </div>
+  -->
 
   <div class="notice">
     <b>꼭 알아두세요.</b> 이 앱은 시범 버전이에요. 흔들림(Laplacian 분산)·중복(8×8 평균·차분 해시)·스크린샷(세로 비율·파일명)
@@ -524,7 +539,7 @@
     </div>
   </div>
 
-  <footer>📸 AI 사진 정리·용량 압축 · 시범 버전 · 100% 브라우저 내 처리<br>
+  <footer>📸 스마트 사진 정리·용량 압축 · 시범 버전 · 100% 브라우저 내 처리<br>
     사진은 기기 밖으로 나가지 않습니다 · <a href="../car-fault/">교통사고 과실비율 계산기 →</a></footer>
 </div>
 
@@ -1106,7 +1121,7 @@ function renderExcludeStrip(){
   }
   excludeToggle.disabled = false;
   excludeCaret.hidden = false;
-  excludeTitle.innerHTML = `⚠️ AI가 제외한 사진 <b>${excluded.length}장</b> — 혹시 중요한 사진이 있나요?`;
+  excludeTitle.innerHTML = `⚠️ 자동 분류가 제외한 사진 <b>${excluded.length}장</b> — 혹시 중요한 사진이 있나요?`;
   excludeToggle.setAttribute('aria-expanded', String(state.excludeOpen));
   excludeBody.hidden = !state.excludeOpen;
   excludeCaret.textContent = state.excludeOpen ? '접기 ▴' : '펼쳐서 확인 ▾';
@@ -1127,7 +1142,7 @@ function renderExcludeStrip(){
 function invalidateCompression(){
   let had = false;
   for (const p of state.photos){
-    if (p.compressed){ URL.revokeObjectURL(p.compressed.url); p.compressed = null; had = true; }
+    if (p.compressed){ URL.revokeObjectURL(p.compressed.url); p.compressed = null; p.dlDone = false; had = true; }
   }
   state.results = [];
   resultBox.hidden = true;
@@ -1344,6 +1359,7 @@ async function compressAll(){
     try {
       const comp = await compressPhoto(p, sig);
       p.compressed = comp;
+      p.dlDone = false;
       before += p.size; after += comp.size; ok++;
       addResultRow(p);
     } catch (err){
@@ -1482,6 +1498,7 @@ async function onZipDownload(){
     const blob = new Blob([z], { type: 'application/zip' });
     const url = URL.createObjectURL(blob);
     triggerDownload(url, `photo-cleaner_${zipStamp()}.zip`);
+    for (const p of list) p.dlDone = true;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     toast(`ZIP ${entries.length}장 (${fmtSize(blob.size)}) 다운로드 시작`);
   } catch (err){
@@ -1949,6 +1966,22 @@ dropEl.addEventListener('drop', (e) => {
 window.addEventListener('dragover', (e) => e.preventDefault());
 window.addEventListener('drop', (e) => e.preventDefault());
 
+/* 새로고침/닫기 이탈 방지: 사진이 남아 있고 압축 다운로드가 끝나지 않았거나 작업 중이면 확인 */
+function isDownloadComplete(){
+  const sig = currentSig();
+  const targets = state.photos.filter(p => p.keep);
+  if (!targets.length) return false;
+  return targets.every(p => p.compressed && p.compressed.sig === sig && p.dlDone);
+}
+window.addEventListener('beforeunload', (e) => {
+  if (!state.photos.length) return;
+  if (state.busy || state.compressing || !isDownloadComplete()){
+    e.preventDefault();
+    e.returnValue = '아직 압축 사본을 다운로드하지 않았어요. 페이지를 나가시겠어요?';
+    return e.returnValue;
+  }
+});
+
 recBtn.addEventListener('click', applyRecommendation);
 keepAllBtn.addEventListener('click', keepAll);
 clearBtn.addEventListener('click', () => {
@@ -2015,7 +2048,7 @@ resList.addEventListener('click', (e) => {
   const b = e.target.closest('[data-dl]');
   if (!b) return;
   const p = state.photos.find(x => x.id === Number(b.dataset.dl));
-  if (p && p.compressed) triggerDownload(p.compressed.url, p.compressed.name);
+  if (p && p.compressed){ triggerDownload(p.compressed.url, p.compressed.name); p.dlDone = true; }
 });
 
 /* 디버그 노출 (검증용) */
@@ -2027,6 +2060,7 @@ window.__pc = {
       savedText: savedVal.textContent + ' ' + savedPct.textContent,
       savedBytes: st.saved, pct: Math.round(st.pct * 10) / 10, totalBytes: st.total,
       hudDetail: hudDetail.textContent,
+      downloadDone: isDownloadComplete(),
       photos: state.photos.map(p => ({
         id: p.id, name: p.name, size: p.size, w: p.w, h: p.h,
         sharpness: p.sharpness, blurred: p.blurred, dup: p.dup, group: p.groupLabel,
