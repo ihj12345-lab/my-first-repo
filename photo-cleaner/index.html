@@ -307,6 +307,19 @@
   .res-info span b{display:inline;font-size:12px;color:var(--ink)}
   .res-info em{font-style:normal;font-weight:900;color:var(--green-d)}
 
+  /* ── 흔들림 민감도 3단 / HEIC 알림 / 원본 유지 태그 ── */
+  .blur-sens{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);
+    border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 12px;font-size:12.5px}
+  .bs-lbl{font-weight:900;color:var(--ink);white-space:nowrap}
+  .bs-seg{flex:0 0 auto;min-width:250px}
+  .bs-seg button{padding:6px 8px;min-height:38px;font-size:12.5px}
+  .bs-note{color:var(--muted);font-weight:600;line-height:1.45;flex:1;min-width:200px}
+  @media(max-width:560px){ .bs-seg{min-width:0;flex:1 1 100%} .bs-note{flex:1 1 100%} }
+  .heic-alert{margin-top:12px;background:var(--amber-soft);border:1.5px solid color-mix(in srgb,var(--amber) 55%,var(--line));
+    border-radius:12px;padding:11px 14px;font-size:13px;font-weight:800;line-height:1.55;color:var(--amber)}
+  .tag.orig{background:var(--green);color:#fff}
+  .tag.gif{background:var(--blue-soft);color:var(--blue)}
+
   /* ── notice / footer ── */
   .notice{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:17px 20px;font-size:13px;color:var(--muted);line-height:1.75}
@@ -403,6 +416,7 @@
       <div class="bar"><i id="statusBar"></i></div>
       <div class="status-txt" id="statusText">분석 중…</div>
     </div>
+    <div class="heic-alert" id="heicAlert" role="alert" hidden></div>
 
     <div class="lib-bar" id="libBar" hidden>
       <div>불러온 사진 <b id="libCount">0</b>장 · 원본 총 <b id="libTotal">0 MB</b></div>
@@ -418,6 +432,16 @@
   <section class="card" id="sec-analyze">
     <div class="sec-head"><span class="sec-no">STEP 2</span><h2>기기 내 자동 분류 — 폴더처럼 한눈에</h2></div>
     <p class="hint">선명도(Laplacian 분산)와 8×8 해시로 <b>흔들림·중복</b>을 찾아 폴더 탭으로 묶었어요. <b>흔들림 의심</b> 사진과 <b>중복 중 베스트샷이 아닌 사진</b>은 기본으로 버리기 선택돼 있어요. 카드의 버튼으로 언제든 바꿀 수 있어요.</p>
+
+    <div class="blur-sens" id="blurSens" role="radiogroup" aria-label="흔들림 민감도 조절">
+      <span class="bs-lbl">😵 흔들림 민감도</span>
+      <div class="seg bs-seg">
+        <button type="button" data-blur="20" aria-pressed="false">느슨 <small>20</small></button>
+        <button type="button" data-blur="45" class="on" aria-pressed="true">보통 <small>45</small></button>
+        <button type="button" data-blur="80" aria-pressed="false">엄격 <small>80</small></button>
+      </div>
+      <span class="bs-note">인물 아웃포커싱·야간 사진이 흔들림으로 잘못 잡히면 ‘느슨’으로, 더 빡빡하게 걸러내려면 ‘엄격’으로 바꿔 바로 재분류하세요.</span>
+    </div>
 
     <div class="insight" id="insight">사진을 불러오면 분석 요약이 여기에 나와요.</div>
 
@@ -552,7 +576,7 @@
 /* ════════════════════ 상수 / 유틸 ════════════════════ */
 const MB = 1048576;
 const ANALYSIS_MAX = 384;
-const BLUR_THRESHOLD = 45;          // Laplacian 분산이 이 값 미만이면 '흔들림 의심'
+const BLUR_SENS_DEFAULT = 45;       // 기본 흔들림 판정 임계값 (Laplacian 분산 미만이면 '흔들림 의심') — UI에서 느슨20/보통45/엄격80 조절
 const CALIB_WEBP = 0.75;            // 원본 해상도 크롭 프로브 → 실제 용량 보정 계수
 const CALIB_JPEG = 0.87;
 const WEBP_Q = { 85: 1.40, 75: 1.00, 60: 0.86 };
@@ -575,6 +599,7 @@ const maxDimSel = $('#maxDim'), fmtSeg = $('#fmtSeg');
 const excludeStrip = $('#excludeStrip'), excludeToggle = $('#excludeToggle'), excludeTitle = $('#excludeTitle');
 const excludeCaret = $('#excludeCaret'), excludeBody = $('#excludeBody'), excludeList = $('#excludeList');
 const toastEl = $('#toast');
+const blurSens = $('#blurSens'), heicAlert = $('#heicAlert');
 
 function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function fmtSize(b){
@@ -592,6 +617,12 @@ function fmtSaved(b){
   return mb.toFixed(2)+' MB';
 }
 function isImageFile(f){ return !!f && ((f.type && f.type.indexOf('image/') === 0) || IMG_RE.test(f.name || '')); }
+function isGifFile(f){ return !!f && ((f.type === 'image/gif') || /\.gif$/i.test(f.name || '')); }
+function isHeicFile(f){
+  const t = ((f && f.type) || '').toLowerCase();
+  return t === 'image/heic' || t === 'image/heif' || /\.(heic|heif)$/i.test((f && f.name) || '');
+}
+function freeCanvas(c){ try { if (c){ c.width = 0; c.height = 0; } } catch(e){} }
 function toBlobAsync(canvas, type, q){
   return new Promise(res => { try { canvas.toBlob(b => res(b), type, q); } catch(e){ res(null); } });
 }
@@ -628,6 +659,7 @@ function toast(msg){
 const state = {
   photos: [],
   settings: { quality: 75, format: 'webp', maxDim: 0 },
+  blurThreshold: BLUR_SENS_DEFAULT,
   filter: 'all',
   busy: false,
   compressing: false,
@@ -722,6 +754,7 @@ function computeHashes(srcCanvas){
       grid.push(R/n, G/n, B/n);
     }
   }
+  freeCanvas(c);
   return { a, d: dh, grid };
 }
 function hamming(a, b){ let s = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) s++; return s; }
@@ -752,11 +785,15 @@ async function probeCropSize(bmp, w, h, type){
   const x = c.getContext('2d');
   x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
   let total = 0;
-  for (const pat of patches){
-    x.drawImage(bmp, pat[0], pat[1], cw, ch, 0, 0, cw, ch);
-    const b = await toBlobAsync(c, type, 0.75);
-    if (!b || b.type !== type) return 0;
-    total += b.size;
+  try {
+    for (const pat of patches){
+      x.drawImage(bmp, pat[0], pat[1], cw, ch, 0, 0, cw, ch);
+      const b = await toBlobAsync(c, type, 0.75);
+      if (!b || b.type !== type) return 0;
+      total += b.size;
+    }
+  } finally {
+    freeCanvas(c);
   }
   const avg = total / patches.length;
   return Math.round(avg * (w * h) / (cw * ch));
@@ -774,6 +811,7 @@ async function analyzePhoto(file){
   ctx.drawImage(bmp, 0, 0, aw, ah);
   const sharpness = laplacianVariance(ctx, aw, ah);
   const hash = computeHashes(c);
+  freeCanvas(c);
   // 원본 해상도 크롭(512×384)을 q75로 인코딩해 전체 용량을 추정 (실제 압축 용량과 비슷한 비트레이트 반영)
   const probeWebpRaw = await probeCropSize(bmp, w, h, 'image/webp');
   const probeJpegRaw = await probeCropSize(bmp, w, h, 'image/jpeg');
@@ -789,7 +827,8 @@ async function analyzePhoto(file){
     w, h, aw, ah,
     url,
     sharpness,
-    blurred: sharpness < BLUR_THRESHOLD,
+    blurred: sharpness < state.blurThreshold,
+    isGif: isGifFile(file),
     isScreenshot: detectScreenshot(file, w, h),
     hash,
     probe: { webp: probeWebp, jpeg: probeJpeg },
@@ -847,6 +886,7 @@ function targetScaleFor(p){
 function estSize(p){
   const sig = currentSig();
   if (p.compressed && p.compressed.sig === sig) return p.compressed.size;
+  if (p.isGif) return p.size;   // GIF는 애니메이션 보존을 위해 원본 유지
   const sc = targetScaleFor(p);
   const probe = state.settings.format === 'webp' ? p.probe.webp : p.probe.jpeg;
   const qf = state.settings.format === 'webp' ? WEBP_Q[state.settings.quality] : JPEG_Q[state.settings.quality];
@@ -916,16 +956,20 @@ function pctLabel(diff, base){ // diff = orig - new
 function pestText(p){
   const sig = currentSig();
   if (p.compressed && p.compressed.sig === sig){
+    if (p.compressed.keptOriginal){
+      return `${p.compressed.reason === 'gif' ? '🎞️ GIF 원본 유지(애니메이션 보존)' : '원본 유지(이미 최적화)'} · ${fmtSize(p.compressed.size)}`;
+    }
     return `실제 ${fmtSize(p.compressed.size)} (${pctLabel(p.size - p.compressed.size, p.size)})`;
   }
   if (p.keep){
+    if (p.isGif) return `🎞️ GIF 원본 유지 · ${fmtSize(p.size)}`;
     const est = estSize(p);
     return `압축 예상 ${fmtSize(est)} (${pctLabel(p.size - est, p.size)})`;
   }
   return `용량 확보 +${fmtSize(p.size)}`;
 }
 
-function cardHTML(p){
+function tagsHTML(p){
   const sig = currentSig();
   const done = p.compressed && p.compressed.sig === sig;
   const tags = [];
@@ -933,8 +977,20 @@ function cardHTML(p){
   if (p.blurred) tags.push('<span class="tag blur">😵 흔들림 의심</span>');
   if (p.dup) tags.push(`<span class="tag dup">🫧 중복 ${p.groupLabel}${p.isBest ? '' : ' · 유사컷'}</span>`);
   if (p.isScreenshot) tags.push('<span class="tag shot">📱 스크린샷·문서</span>');
-  if (!p.dup && !p.blurred && !p.isScreenshot) tags.push('<span class="tag ok">✓ 선명한 단독 컷</span>');
-  if (done) tags.push('<span class="tag done">🗜️ 압축 완료</span>');
+  if (p.isGif) tags.push('<span class="tag gif">🎞️ GIF · 원본 유지</span>');
+  if (!p.dup && !p.blurred && !p.isScreenshot && !p.isGif) tags.push('<span class="tag ok">✓ 선명한 단독 컷</span>');
+  if (done){
+    if (p.compressed.keptOriginal){
+      if (!p.isGif) tags.push('<span class="tag orig">♻️ 원본 유지(이미 최적화)</span>');
+    } else {
+      tags.push('<span class="tag done">🗜️ 압축 완료</span>');
+    }
+  }
+  return tags.join('');
+}
+
+function cardHTML(p){
+  const tags = tagsHTML(p);
   const cls = ['photo', p.keep ? 'keep' : 'drop', p.locked ? 'locked' : '', p.blurred ? 'is-blur' : '', p.isBest ? 'is-best' : ''].join(' ');
   return `<article class="${cls}" data-id="${p.id}">
     <div class="thumb">
@@ -945,7 +1001,7 @@ function cardHTML(p){
     <div class="pbody">
       <div class="pname" title="${esc(p.name)}">${esc(p.name)}</div>
       <div class="pmeta">${p.w}×${p.h} · ${fmtSize(p.size)}</div>
-      <div class="tags">${tags.join('')}</div>
+      <div class="tags">${tags}</div>
       <div class="skill ${p.blurred ? 'low' : ''}"><span>선명도</span><div class="meter"><i style="width:${sharpnessPct(p.sharpness)}%"></i></div><b>${Math.round(p.sharpness)}</b></div>
       <div class="pest">${pestText(p)}</div>
       <button type="button" class="keepbtn ${p.keep ? '' : 'off'}" data-toggle="${p.id}" aria-pressed="${p.keep}"${p.locked ? ' title="🔒 보호 중 — 해제 후 바꿀 수 있어요"' : ''}>${p.keep ? '남기기 ✓' : '버리기 ✕'}</button>
@@ -1004,6 +1060,8 @@ function updateCard(p){
     lb.classList.toggle('on', !!p.locked);
     lb.setAttribute('aria-pressed', String(!!p.locked));
   }
+  const tagsEl = el.querySelector('.tags');
+  if (tagsEl) tagsEl.innerHTML = tagsHTML(p);
   const pest = el.querySelector('.pest');
   if (pest) pest.textContent = pestText(p);
 }
@@ -1063,11 +1121,31 @@ function updateEstimateSummary(){
 }
 
 function updateCompressControls(){
-  const keptCount = state.photos.filter(p => p.keep).length;
-  compressBtn.disabled = keptCount === 0 || state.busy || state.compressing;
-  compressBtn.textContent = state.compressing ? '⏳ 압축 중…' : `⚡ 선택한 ${keptCount}장 압축 시작`;
+  const sig = currentSig();
+  const kept = state.photos.filter(p => p.keep);
+  const keptCount = kept.length;
+  const pending = kept.filter(p => !(p.compressed && p.compressed.sig === sig));
+  const doneCount = keptCount - pending.length;
+  if (state.compressing){
+    compressBtn.disabled = true;
+    compressBtn.textContent = '⏳ 압축 중…';
+  } else if (keptCount === 0 || state.busy){
+    compressBtn.disabled = true;
+    compressBtn.textContent = `⚡ 선택한 ${keptCount}장 압축 시작`;
+  } else if (pending.length === 0){
+    compressBtn.disabled = true;
+    compressBtn.textContent = `✅ 남긴 ${keptCount}장 모두 압축 완료`;
+  } else if (doneCount > 0){
+    compressBtn.disabled = false;
+    compressBtn.textContent = `⚡ 미압축 ${pending.length}장 추가 압축`;
+  } else {
+    compressBtn.disabled = false;
+    compressBtn.textContent = `⚡ 선택한 ${keptCount}장 압축 시작`;
+  }
   if (!state.photos.length) goNote.textContent = '사진을 불러오면 버튼이 활성화됩니다';
   else if (keptCount === 0) goNote.textContent = '남기기로 선택한 사진이 없어요 — 카드에서 남길 사진을 골라주세요';
+  else if (pending.length === 0) goNote.textContent = `남긴 ${keptCount}장 모두 지금 설정으로 압축 완료 — 위 결과에서 저장하거나 ZIP으로 받으세요`;
+  else if (doneCount > 0) goNote.textContent = `이미 압축된 ${doneCount}장은 그대로 유지하고, 새로 남긴 ${pending.length}장만 추가로 압축해요`;
   else goNote.textContent = `${keptCount}장을 ${state.settings.format === 'webp' ? 'WebP' : 'JPEG'} ${state.settings.quality}%${state.settings.maxDim ? ' · 최대 ' + state.settings.maxDim + 'px' : ' · 원본 해상도'}로 브라우저에서 바로 압축해요`;
 }
 
@@ -1087,6 +1165,7 @@ function renderAll(){
   updateInsight();
   updateEstimateSummary();
   updateCompressControls();
+  syncResultUI();
   updateStats(false);
   renderExcludeStrip();
 }
@@ -1138,7 +1217,8 @@ function renderExcludeStrip(){
   }).join('');
 }
 
-/* ════════════════════ 압축 초기화 / 토글 ════════════════════ */
+/* ════════════════════ 압축 초기화 / 결과 UI ════════════════════ */
+/* 설정(품질·포맷·최대 해상도)이 바뀔 때만 전체 압축 결과를 무효화한다. */
 function invalidateCompression(){
   let had = false;
   for (const p of state.photos){
@@ -1149,7 +1229,54 @@ function invalidateCompression(){
   resList.innerHTML = '';
   progressWrap.hidden = true;
   zipBtn.disabled = false;
+  zipBtn.textContent = '📦 ZIP 한 번에 다운로드';
   return had;
+}
+
+function compressedKeptList(){
+  const sig = currentSig();
+  return state.photos.filter(p => p.keep && p.compressed && p.compressed.sig === sig);
+}
+
+function resultRowHTML(p){
+  const c = p.compressed;
+  let mid;
+  if (c.keptOriginal){
+    mid = c.reason === 'gif'
+      ? `${fmtSize(p.size)} · <em>🎞️ GIF 원본 유지(애니메이션 보존)</em>`
+      : `${fmtSize(p.size)} → <b>${fmtSize(c.size)}</b> · <em>원본 유지(이미 최적화)</em>`;
+  } else {
+    mid = `${fmtSize(p.size)} → <b>${fmtSize(c.size)}</b> · <em>${pctLabel(p.size - c.size, p.size)}</em> · ${c.w}×${c.h}`;
+  }
+  return `<div class="res-row" data-res="${p.id}">
+      <div class="res-info">
+        <b>${esc(c.name)}</b>
+        <span>${mid}</span>
+      </div>
+      <button type="button" class="btn small" data-dl="${p.id}">⬇ 저장</button>
+    </div>`;
+}
+
+/* 결과 리스트·ZIP 요약은 항상 현재 '남기기 + 압축됨'(p.keep && p.compressed) 기준으로 다시 그린다. */
+function syncResultUI(){
+  const list = compressedKeptList();
+  state.results = list.map(p => p.id);
+  if (!list.length){
+    resultBox.hidden = true;
+    resList.innerHTML = '';
+    zipBtn.disabled = false;
+    zipBtn.textContent = '📦 ZIP 한 번에 다운로드';
+    return;
+  }
+  let before = 0, after = 0;
+  for (const p of list){ before += p.size; after += p.compressed.size; }
+  const pct = before ? Math.round((before - after) / before * 100) : 0;
+  resultBox.hidden = false;
+  resultSummary.textContent = `✅ ${list.length}장 압축 완료 · ${fmtSize(before)} → ${fmtSize(after)} (${pct}% 절약)`;
+  resultSub.textContent = `실제 결과 기준 · 원본은 그대로, 압축된 사본 ${list.length}장이 준비됐어요 — 개별 저장하거나 ZIP으로 한 번에 받으세요`;
+  zipBtn.disabled = false;
+  zipBtn.textContent = `📦 ZIP 한 번에 다운로드 (${list.length}장)`;
+  resList.innerHTML = list.map(resultRowHTML).join('');
 }
 
 function clearPhotosState(){
@@ -1162,6 +1289,8 @@ function clearPhotosState(){
   state.lastSaved = 0;
   state.filter = 'all';
   resList.innerHTML = ''; resultBox.hidden = true; progressWrap.hidden = true;
+  zipBtn.disabled = false; zipBtn.textContent = '📦 ZIP 한 번에 다운로드';
+  if (heicAlert){ heicAlert.hidden = true; heicAlert.textContent = ''; }
 }
 
 function toggleKeep(id){
@@ -1173,10 +1302,10 @@ function toggleKeep(id){
     return;
   }
   p.keep = !p.keep;
-  invalidateCompression();
   if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
   renderFolderTabs();
   updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  syncResultUI();
   renderExcludeStrip();
 }
 
@@ -1187,11 +1316,11 @@ function lockPhoto(id){
   p.locked = !p.locked;
   if (p.locked && !p.keep){
     p.keep = true;
-    invalidateCompression();
   }
   if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
   renderFolderTabs();
   updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  syncResultUI();
   renderExcludeStrip();
   toast(p.locked ? '🔒 보호 켜짐 — 추천 정리를 적용해도 항상 남기기로 유지돼요' : '🔓 보호 해제 — 이제 자유롭게 바꿀 수 있어요');
 }
@@ -1201,17 +1330,16 @@ function restorePhoto(id){
   const p = state.photos.find(x => x.id === id);
   if (!p || p.keep) return;
   p.keep = true;
-  invalidateCompression();
   if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
   renderFolderTabs();
   updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  syncResultUI();
   renderExcludeStrip();
   toast(`↩️ ${p.name} 다시 남김 — 압축 대상에 포함했어요`);
 }
 
 function applyRecommendation(){
   if (state.compressing || state.busy || !state.photos.length) return;
-  invalidateCompression();
   let lockedKept = 0;
   for (const p of state.photos){
     if (p.locked){ p.keep = true; lockedKept++; }
@@ -1222,7 +1350,6 @@ function applyRecommendation(){
 }
 function keepAll(){
   if (state.compressing || state.busy || !state.photos.length) return;
-  invalidateCompression();
   for (const p of state.photos) p.keep = true;
   renderAll();
   toast('전체 사진을 남기기로 선택했어요');
@@ -1236,7 +1363,28 @@ function onSettingsChange(){
   updateInsight();
   updateEstimateSummary();
   updateCompressControls();
+  syncResultUI();
   updateStats(false);
+}
+
+function setBlurSensitivity(val){
+  if (state.compressing || state.busy) return;
+  const v = Number(val) || BLUR_SENS_DEFAULT;
+  if (state.blurThreshold === v) return;
+  state.blurThreshold = v;
+  if (blurSens){
+    blurSens.querySelectorAll('[data-blur]').forEach(b => {
+      const on = Number(b.dataset.blur) === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+  for (const p of state.photos) p.blurred = p.sharpness < v;
+  computeGroupsAndRecommend();
+  renderAll();
+  const n = state.photos.filter(p => p.blurred).length;
+  const lbl = v === 20 ? '느슨' : v === 80 ? '엄격' : '보통';
+  toast(`흔들림 민감도 ${lbl}(${v}) — 흔들림 의심 ${n}장으로 재분류했어요`);
 }
 
 /* ════════════════════ 업로드 / 분석 ════════════════════ */
@@ -1253,9 +1401,11 @@ async function loadFiles(fileArr, opts){
   state.busy = true;
   setDropBusy(true);
   if (opts.replace) clearPhotosState();
+  if (heicAlert){ heicAlert.hidden = true; heicAlert.textContent = ''; }
   statusWrap.hidden = false;
   statusBar.style.width = '0%';
   const failed = [];
+  let heicFailed = 0;
   for (let i = 0; i < files.length; i++){
     statusText.textContent = `${opts.label || '🔍 기기 안에서 분석 중'} ${i + 1}/${files.length} — ${files[i].name}`;
     statusBar.style.width = Math.round(i / files.length * 100) + '%';
@@ -1266,22 +1416,29 @@ async function loadFiles(fileArr, opts){
     } catch (err){
       console.warn('analyze fail', files[i].name, err);
       failed.push(files[i].name);
+      if (isHeicFile(files[i])) heicFailed++;
     }
   }
   statusBar.style.width = '100%';
   state.busy = false;
   setDropBusy(false);
   computeGroupsAndRecommend();
-  invalidateCompression();
   if (!opts.keepFilter) state.filter = 'all';
   renderAll();
   statusWrap.hidden = true;
+  let heicMsg = '';
+  if (heicFailed > 0){
+    heicMsg = `아이폰 HEIC 사진 ${heicFailed}장은 브라우저에서 바로 열 수 없어요. JPG로 변환 후 올려주세요.`;
+    heicAlert.textContent = heicMsg;
+    heicAlert.hidden = false;
+  }
   if (state.photos.length){
-    toast(failed.length ? `${state.photos.length}장 분석 완료 · ${failed.length}장은 열 수 없었어요` : `${state.photos.length}장 분석 완료 — 폴더 탭으로 분류했어요`);
+    toast(heicFailed > 0 ? heicMsg : (failed.length ? `${state.photos.length}장 분석 완료 · ${failed.length}장은 열 수 없었어요` : `${state.photos.length}장 분석 완료 — 폴더 탭으로 분류했어요`));
     const sec = document.getElementById('sec-analyze');
     if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else {
-    toast('열 수 있는 이미지가 없었어요');
+    if (heicFailed > 0) toast(heicMsg);
+    else toast('열 수 있는 이미지가 없었어요');
   }
 }
 
@@ -1305,63 +1462,73 @@ async function collectEntries(entries){
 }
 
 /* ════════════════════ 압축 ════════════════════ */
+function keptOriginalResult(p, sig, reason){
+  return {
+    blob: p.file,
+    url: URL.createObjectURL(p.file),
+    size: p.file.size,
+    name: p.name,
+    w: p.w, h: p.h,
+    sig,
+    keptOriginal: true,
+    reason: reason || null,
+  };
+}
+
 async function compressPhoto(p, sig){
+  // GIF는 Canvas로 다시 그리면 애니메이션이 사라지므로 재인코딩하지 않고 원본 유지
+  if (isGifFile(p.file)) return keptOriginalResult(p, sig, 'gif');
   const bmp = await loadBitmap(p.file);
   const w0 = p.w, h0 = p.h;
   const limit = state.settings.maxDim > 0 ? state.settings.maxDim : Math.max(w0, h0);
   const sc = Math.min(1, limit / Math.max(w0, h0));
   const w = Math.max(1, Math.round(w0 * sc)), h = Math.max(1, Math.round(h0 * sc));
   const c = document.createElement('canvas'); c.width = w; c.height = h;
-  const x = c.getContext('2d');
-  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-  if (state.settings.format === 'jpeg'){ x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); }
-  x.drawImage(bmp, 0, 0, w, h);
-  if (bmp.close) bmp.close();
-  const wanted = state.settings.format === 'webp' ? 'image/webp' : 'image/jpeg';
-  let blob = await toBlobAsync(c, wanted, state.settings.quality / 100);
-  if (blob && blob.type !== wanted && wanted === 'image/webp'){
-    blob = await toBlobAsync(c, 'image/jpeg', state.settings.quality / 100);
+  try {
+    const x = c.getContext('2d');
+    x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    if (state.settings.format === 'jpeg'){ x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); }
+    x.drawImage(bmp, 0, 0, w, h);
+    const wanted = state.settings.format === 'webp' ? 'image/webp' : 'image/jpeg';
+    let blob = await toBlobAsync(c, wanted, state.settings.quality / 100);
+    if (blob && blob.type !== wanted && wanted === 'image/webp'){
+      blob = await toBlobAsync(c, 'image/jpeg', state.settings.quality / 100);
+    }
+    if (!blob) throw new Error('압축 실패');
+    // 재인코딩 결과가 원본보다 크거나 같으면(용량 역전) 재인코딩본을 버리고 원본 파일을 그대로 유지
+    if (blob.size >= p.size) return keptOriginalResult(p, sig, 'size');
+    const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+    const base = (p.name || 'photo').replace(/\.[^.]+$/, '');
+    const name = `${base}_compressed.${ext}`;
+    return { blob, url: URL.createObjectURL(blob), size: blob.size, name, w, h, sig, keptOriginal: false, reason: null };
+  } finally {
+    freeCanvas(c);
+    if (bmp && bmp.close) bmp.close();
   }
-  if (!blob) throw new Error('압축 실패');
-  const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
-  const base = (p.name || 'photo').replace(/\.[^.]+$/, '');
-  const name = `${base}_compressed.${ext}`;
-  return { blob, url: URL.createObjectURL(blob), size: blob.size, name, w, h, sig };
-}
-
-function addResultRow(p){
-  const c = p.compressed;
-  const row = document.createElement('div');
-  row.className = 'res-row';
-  row.innerHTML = `<div class="res-info">
-      <b>${esc(c.name)}</b>
-      <span>${fmtSize(p.size)} → <b>${fmtSize(c.size)}</b> · <em>${pctLabel(p.size - c.size, p.size)}</em> · ${c.w}×${c.h}</span>
-    </div>
-    <button type="button" class="btn small" data-dl="${p.id}">⬇ 저장</button>`;
-  resList.appendChild(row);
 }
 
 async function compressAll(){
   if (state.compressing || state.busy) return;
-  const targets = state.photos.filter(p => p.keep);
+  const sig = currentSig();
+  // 이미 압축된 사진은 그대로 두고, 남기기 상태이면서 아직 유효한 압축 결과가 없는 사진만 추가 압축
+  const targets = state.photos.filter(p => p.keep && !(p.compressed && p.compressed.sig === sig));
   if (!targets.length) return;
-  invalidateCompression();
   state.compressing = true;
   updateCompressControls();
-  progressWrap.hidden = false; resultBox.hidden = true; resList.innerHTML = '';
+  progressWrap.hidden = false; resultBox.hidden = true;
   progressBar.style.width = '0%';
-  const sig = currentSig();
-  let before = 0, after = 0, ok = 0;
+  let before = 0, after = 0, ok = 0, origKept = 0;
   for (let i = 0; i < targets.length; i++){
     const p = targets[i];
     progressTxt.textContent = `⚡ 압축 중 ${i + 1}/${targets.length} — ${p.name}`;
     await new Promise(r => setTimeout(r, 0));
     try {
       const comp = await compressPhoto(p, sig);
+      if (p.compressed) URL.revokeObjectURL(p.compressed.url);
       p.compressed = comp;
       p.dlDone = false;
       before += p.size; after += comp.size; ok++;
-      addResultRow(p);
+      if (comp.keptOriginal) origKept++;
     } catch (err){
       console.warn('compress fail', p.name, err);
     }
@@ -1369,20 +1536,19 @@ async function compressAll(){
     updateStats(true);
   }
   state.compressing = false;
-  state.results = targets.filter(p => p.compressed).map(p => p.id);
   progressWrap.hidden = true;
+  syncResultUI();
   if (ok){
-    resultBox.hidden = false;
-    const pct = before ? Math.round((before - after) / before * 100) : 0;
-    resultSummary.textContent = `✅ ${ok}장 압축 완료 · ${fmtSize(before)} → ${fmtSize(after)} (${pct}% 절약)`;
-    resultSub.textContent = `실제 결과 기준 · 원본은 그대로, 압축된 사본 ${ok}장이 준비됐어요 — 개별 저장하거나 ZIP으로 한 번에 받으세요`;
-    zipBtn.disabled = false;
-    zipBtn.textContent = `📦 ZIP 한 번에 다운로드 (${ok}장)`;
-    toast(`압축 완료! ${fmtSize(Math.max(0, before - after))} 절약했어요`);
+    if (origKept === ok){
+      const gifNote = targets.some(t => t.isGif) ? ' · GIF 애니메이션 보존' : '';
+      toast(`${ok}장 모두 원본 유지(이미 최적화${gifNote})`);
+    } else {
+      toast(`압축 완료! ${fmtSize(Math.max(0, before - after))} 절약했어요${origKept ? ` · ${origKept}장은 원본 유지` : ''}`);
+    }
   } else {
     toast('압축에 성공한 사진이 없어요');
   }
-  updateAllCards();
+  renderGrid();
   renderFolderTabs();
   updateInsight();
   updateStats(false);
@@ -1465,12 +1631,9 @@ function makeZip(entries){
   ev.setUint32(12, cdSize, true);
   ev.setUint32(16, offset, true);
   ev.setUint16(20, 0, true);
-  const out = new Uint8Array(offset + cdSize + 22);
-  let pos = 0;
-  for (const part of parts){ out.set(part, pos); pos += part.length; }
-  for (const c of central){ out.set(c, pos); pos += c.length; }
-  out.set(eocd, pos);
-  return out;
+  // 최종 거대 Uint8Array 복사본을 만들지 않고 청크들을 Blob으로 바로 결합 (iOS Safari 메모리 절약)
+  parts.push(...central, eocd);
+  return new Blob(parts, { type: 'application/zip' });
 }
 function zipStamp(){
   const d = new Date();
@@ -1494,8 +1657,7 @@ async function onZipDownload(){
       const buf = new Uint8Array(await p.compressed.blob.arrayBuffer());
       entries.push({ name: nm, data: buf });
     }
-    const z = makeZip(entries);
-    const blob = new Blob([z], { type: 'application/zip' });
+    const blob = makeZip(entries);
     const url = URL.createObjectURL(blob);
     triggerDownload(url, `photo-cleaner_${zipStamp()}.zip`);
     for (const p of list) p.dlDone = true;
@@ -1798,6 +1960,7 @@ function makeShaken(src, dx, dy, blurPx){
   ox.filter = `blur(${Math.max(2, blurPx * 0.7)}px)`;
   ox.drawImage(trail, 0, 0);
   ox.filter = 'none';
+  freeCanvas(trail);
   return out;
 }
 function makeDupVariant(src, zoom, softPx, tint){
@@ -1882,16 +2045,28 @@ function renderMemoShot(W, H){
 
 async function makeSampleFiles(){
   const W = 2400, H = 1800;
-  const beach = renderBeach(W, H);
-  const city = renderCity(W, H);
-  const memo = renderMemoShot(1170, 2532);
   const out = [];
+  // 변형본을 먼저 만든 뒤 각 캔버스를 바로 해제해 메모리 사용을 줄임
+  const beach = renderBeach(W, H);
+  const beachShaken = makeShaken(beach, 28, 8, 9);
+  const beachDup = makeDupVariant(beach, 1.04, 1.1, 'rgba(255,240,220,0.05)');
   out.push(await canvasToFile(beach, 'sunset_beach_best.jpg', 'image/jpeg', 0.97));
-  out.push(await canvasToFile(makeShaken(beach, 28, 8, 9), 'sunset_beach_shaken.jpg', 'image/jpeg', 0.97));
-  out.push(await canvasToFile(makeDupVariant(beach, 1.04, 1.1, 'rgba(255,240,220,0.05)'), 'sunset_beach_dup.jpg', 'image/jpeg', 0.97));
+  freeCanvas(beach);
+  out.push(await canvasToFile(beachShaken, 'sunset_beach_shaken.jpg', 'image/jpeg', 0.97));
+  freeCanvas(beachShaken);
+  out.push(await canvasToFile(beachDup, 'sunset_beach_dup.jpg', 'image/jpeg', 0.97));
+  freeCanvas(beachDup);
+
+  const city = renderCity(W, H);
+  const cityShaken = makeShaken(city, 30, -8, 9);
   out.push(await canvasToFile(city, 'city_night_best.jpg', 'image/jpeg', 0.97));
-  out.push(await canvasToFile(makeShaken(city, 30, -8, 9), 'city_night_shaken.jpg', 'image/jpeg', 0.97));
+  freeCanvas(city);
+  out.push(await canvasToFile(cityShaken, 'city_night_shaken.jpg', 'image/jpeg', 0.97));
+  freeCanvas(cityShaken);
+
+  const memo = renderMemoShot(1170, 2532);
   out.push(await canvasToFile(memo, 'memo_app_screenshot.jpg', 'image/jpeg', 0.97));
+  freeCanvas(memo);
   return out;
 }
 
@@ -1986,9 +2161,16 @@ recBtn.addEventListener('click', applyRecommendation);
 keepAllBtn.addEventListener('click', keepAll);
 clearBtn.addEventListener('click', () => {
   if (state.busy || state.compressing) return;
+  if (state.photos.length && !confirm('올려둔 사진과 작업 내역을 모두 비울까요?')) return;
   clearPhotosState();
   renderAll();
   toast('사진을 모두 비웠어요');
+});
+
+blurSens.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-blur]');
+  if (!b) return;
+  setBlurSensitivity(b.dataset.blur);
 });
 
 folderTabs.addEventListener('click', (e) => {
@@ -2050,29 +2232,6 @@ resList.addEventListener('click', (e) => {
   const p = state.photos.find(x => x.id === Number(b.dataset.dl));
   if (p && p.compressed){ triggerDownload(p.compressed.url, p.compressed.name); p.dlDone = true; }
 });
-
-/* 디버그 노출 (검증용) */
-window.__pc = {
-  debug(){
-    const st = computeStats();
-    return {
-      filter: state.filter, sig: currentSig(), settings: { ...state.settings },
-      savedText: savedVal.textContent + ' ' + savedPct.textContent,
-      savedBytes: st.saved, pct: Math.round(st.pct * 10) / 10, totalBytes: st.total,
-      hudDetail: hudDetail.textContent,
-      downloadDone: isDownloadComplete(),
-      photos: state.photos.map(p => ({
-        id: p.id, name: p.name, size: p.size, w: p.w, h: p.h,
-        sharpness: p.sharpness, blurred: p.blurred, dup: p.dup, group: p.groupLabel,
-        isBest: p.isBest, autoKeep: p.autoKeep, keep: p.keep, locked: !!p.locked, isShot: p.isScreenshot,
-        est: estSize(p), comp: p.compressed ? p.compressed.size : null,
-        compName: p.compressed ? p.compressed.name : null,
-        probe: p.probe,
-      })),
-    };
-  },
-  makeSampleFiles,
-};
 
 /* 초기 렌더 */
 renderAll();
