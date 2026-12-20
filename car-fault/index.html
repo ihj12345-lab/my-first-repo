@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>교통사고 과실비율 판단 앱</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#eef0f3; --surface:#ffffff; --surface2:#f6f7f9; --ink:#161a20; --muted:#5d6672;
+    --line:#dde1e7; --asphalt:#171b21; --amber:#f5b301; --amber-ink:#7a5800;
+    --mine:#2563eb; --mine-soft:#dbe7ff; --opp:#e5484d; --opp-soft:#ffe0e1;
+    --ok:#12805c; --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#101318; --surface:#1a1f27; --surface2:#222933; --ink:#f2f4f7; --muted:#a4aeba;
+      --line:#2c333f; --asphalt:#0b0e12; --amber-ink:#f5b301; --mine:#5b8cff; --mine-soft:#24365e;
+      --opp:#ff6b6f; --opp-soft:#4a2628; --ok:#3ecf9b; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
+
+  /* header */
+  header{background:var(--asphalt);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;left:0;right:0;bottom:14px;height:6px;
+    background:repeating-linear-gradient(90deg,var(--amber) 0 56px,transparent 56px 96px);opacity:.9}
+  .head-in{max-width:1060px;margin:0 auto;padding:34px 16px 44px;position:relative;z-index:1}
+  .badge{display:inline-block;background:var(--amber);color:#171b21;font-weight:800;font-size:13px;
+    padding:5px 12px;border-radius:999px}
+  h1{font-size:clamp(28px,5.4vw,44px);line-height:1.16;margin:14px 0 10px;letter-spacing:-.02em}
+  h1 .hl{color:var(--amber)}
+  .sub{color:#c7cedb;font-size:16px;line-height:1.6;margin:0;max-width:640px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .step{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px 8px 8px;font-size:14px;font-weight:600}
+  .step b{width:26px;height:26px;border-radius:50%;background:var(--amber);color:#171b21;
+    display:grid;place-items:center;font-size:14px}
+
+  /* ad slot */
+  .ad{margin:18px 0 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+    color:var(--muted);text-align:center;padding:14px 16px;font-size:13px;line-height:1.55}
+  .ad .ad-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-bottom:6px;color:var(--muted)}
+  .ad strong{color:var(--ink);display:block;font-size:15px}
+
+  section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin-top:18px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-no{font-weight:900;color:var(--amber-ink);font-size:15px}
+  h2{font-size:21px;margin:0;letter-spacing:-.01em}
+  .hint{color:var(--muted);font-size:14px;line-height:1.6;margin:4px 0 16px}
+
+  /* upload */
+  .drop{border:2px dashed var(--line);border-radius:16px;background:var(--surface2);
+    padding:34px 18px;text-align:center;transition:border-color .15s,background .15s}
+  .drop.over{border-color:var(--amber);background:var(--mine-soft)}
+  .drop .big{font-size:17px;font-weight:800;margin:10px 0 4px}
+  .drop p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.6}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+    padding:12px 20px;font-weight:800;font-size:15px;background:var(--amber);color:#171b21;text-decoration:none}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+  .btn.blue{background:var(--mine);color:#fff}
+  .privacy{font-size:13px;color:var(--ok);font-weight:700;margin-top:12px}
+  .player{display:none;margin-top:16px}
+  .player.on{display:block}
+  video{width:100%;max-height:460px;background:#000;border-radius:14px;display:block}
+  .file-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    font-size:13.5px;color:var(--muted);margin:10px 2px}
+  .file-meta b{color:var(--ink);word-break:break-all}
+  .cap-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .frames{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .frame{width:150px}
+  .frame img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid var(--amber);display:block;background:#000}
+  .frame span{display:block;font-size:12px;color:var(--muted);margin-top:5px;text-align:center;font-weight:700}
+  .frame-empty{font-size:13.5px;color:var(--muted)}
+
+  /* type grid */
+  .types{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+  .type{text-align:left;background:var(--surface2);border:2px solid var(--line);border-radius:14px;
+    padding:15px;color:var(--ink);display:flex;flex-direction:column;gap:6px;min-height:118px}
+  .type .ic{font-size:24px;line-height:1}
+  .type .t{font-weight:800;font-size:15.5px;line-height:1.35}
+  .type .d{font-size:13px;color:var(--muted);line-height:1.5}
+  .type .base{margin-top:auto;font-size:12.5px;font-weight:800;color:var(--amber-ink)}
+  .type.sel{border-color:var(--amber);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--amber) 30%,transparent)}
+
+  /* factors */
+  .factor-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.factor-cols{grid-template-columns:1fr}}
+  .fcol{border-radius:14px;padding:16px}
+  .fcol.mine{background:var(--mine-soft)} .fcol.opp{background:var(--opp-soft)}
+  .fcol h3{margin:0 0 4px;font-size:16px}
+  .fcol.mine h3{color:var(--mine)} .fcol.opp h3{color:var(--opp)}
+  .fcol p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:700;min-height:40px}
+  .chip small{color:var(--muted);font-weight:800;margin-left:3px}
+  .fcol.mine .chip.on{background:var(--mine);border-color:var(--mine);color:#fff}
+  .fcol.opp .chip.on{background:var(--opp);border-color:var(--opp);color:#fff}
+  .chip.on small{color:rgba(255,255,255,.85)}
+  .chip:disabled{opacity:.46;cursor:not-allowed;text-decoration:line-through;background:transparent}
+  .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--amber) 65%,transparent);outline-offset:2px}
+  .factor-notice{display:none;background:color-mix(in srgb,var(--amber) 13%,var(--surface));
+    border:1px solid color-mix(in srgb,var(--amber) 38%,var(--line));border-radius:12px;
+    padding:12px 14px;margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.65}
+  .factor-notice.on{display:block}
+  .factor-notice b{color:var(--amber-ink)}
+
+  /* result */
+  .result-empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:15px;line-height:1.7}
+  .result{display:none} .result.on{display:block}
+  .versus{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,44px);text-align:center;margin:8px 0 4px}
+  .side .who{font-size:14px;font-weight:800}
+  .side.mine .who{color:var(--mine)} .side.opp .who{color:var(--opp)}
+  .side .pct{font-size:clamp(52px,11vw,84px);font-weight:900;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+  .side.mine .pct{color:var(--mine)} .side.opp .pct{color:var(--opp)}
+  .vs{font-weight:900;color:var(--muted);font-size:18px}
+  .bar{display:flex;height:26px;border-radius:999px;overflow:hidden;margin:16px 0 8px;background:var(--surface2)}
+  .bar .bm{background:var(--mine);transition:width .6s ease;min-width:0}
+  .bar .bo{background:var(--opp);transition:width .6s ease;min-width:0}
+  .bar-labels{display:flex;justify-content:space-between;font-size:13px;font-weight:800}
+  .bar-labels .l{color:var(--mine)} .bar-labels .r{color:var(--opp)}
+  .verdict{background:var(--surface2);border-radius:14px;padding:16px 18px;margin-top:18px;
+    font-size:15.5px;line-height:1.7}
+  .verdict b{font-size:16.5px}
+  .reasons{margin:16px 0 0;padding:0;list-style:none}
+  .reasons li{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;
+    border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.55}
+  .reasons li:last-child{border-bottom:0}
+  .reasons .delta{font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .delta.plus{color:var(--opp)} .delta.minus{color:var(--mine)} .delta.zero{color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .copied{color:var(--ok);font-weight:800;font-size:14px;align-self:center;display:none}
+
+  .notice{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 22px;font-size:13.5px;color:var(--muted);line-height:1.75}
+  .notice b{color:var(--ink)}
+  .money{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+  .money div{background:var(--surface2);border-radius:12px;padding:14px}
+  .money b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.7}
+  @media(max-width:560px){section.card{padding:18px 16px}.frame{width:calc(50% - 5px)}}
+  .disclaimer{margin-top:18px;background:var(--surface);border:1.5px solid var(--amber);border-radius:14px;
+    padding:14px 18px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .disclaimer b{color:var(--ink)}
+  .formula{background:var(--surface2);border-radius:12px;padding:12px 16px;margin-top:14px;
+    font-size:14px;line-height:1.65;text-align:center;font-weight:700}
+  .formula span{color:var(--amber-ink)}
+  .checklist{margin:0;padding:0;list-style:none}
+  .checklist li{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);
+    font-size:14.5px;line-height:1.6}
+  .checklist li:last-child{border-bottom:0}
+  .checklist .box{flex:0 0 auto;width:22px;height:22px;border:2px solid var(--amber);border-radius:6px;margin-top:1px}
+  .checklist b{display:block;font-size:15px}
+  .checklist .d{color:var(--muted);font-size:13.5px}
+  .scripts{margin-top:18px}
+  .scripts h3{font-size:16px;margin:0 0 4px}
+  .script{background:var(--surface2);border-radius:12px;padding:14px 16px;margin-top:10px}
+  .script .st{font-weight:800;font-size:14px;margin-bottom:5px}
+  .script p{margin:0 0 10px;font-size:14.5px;line-height:1.65}
+  .script button{padding:8px 14px;font-size:13.5px;min-height:38px}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <span class="badge">시범 버전 · 2023년 개정 기준 반영</span>
+    <h1>블랙박스 영상 보면서<br><span class="hl">과실비율</span> 직접 계산하세요</h1>
+    <p class="sub">영상을 자동으로 분석하는 앱이 아니에요. 영상을 재생하며 사고 유형과 수정요소를 직접 고르면, 손해보험협회 「자동차사고 과실비율 인정기준」(2023년 6월 10차 개정)의 <b>기본과실 ± 수정요소</b> 방식으로 참고 비율을 계산해 드려요.</p>
+    <div class="steps">
+      <span class="step"><b>1</b>영상 업로드</span>
+      <span class="step"><b>2</b>사고 유형 선택</span>
+      <span class="step"><b>3</b>가감 요소 체크</span>
+      <span class="step"><b>4</b>결과 확인</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="disclaimer" role="note">
+    <b>⚠️ 먼저 확인하세요 — 면책·개인정보 안내</b><br>
+    이 계산 결과는 손해보험협회 과실비율 인정기준을 대입한 <b>참고용 추정치이며 법적 효력이 없습니다.</b>
+    실제 비율은 보험사 협의·과실비율분쟁심의위원회 심의·법원 판단에 따라 달라질 수 있어요.
+    업로드한 영상과 캡처 이미지는 <b>서버로 전송·저장되지 않고 이 기기 안에서만</b> 재생·표시됩니다.
+    번호판·얼굴이 담긴 영상을 외부에 공유할 때는 개인정보가 드러나지 않게 가려주세요.
+  </div>
+
+  <div class="ad" aria-label="광고 영역">
+    <span class="ad-tag">광고</span>
+    <strong>상단 배너 광고 자리</strong>
+    출시 시 애드센스·애드몹 배너가 여기에 노출됩니다
+  </div>
+
+  <!-- 1. 영상 -->
+  <section class="card" id="sec-video">
+    <div class="sec-head"><span class="sec-no">STEP 1</span><h2>사고 영상 업로드</h2></div>
+    <p class="hint">블랙박스·휴대폰 영상을 올려서 재생하며 상황을 확인하세요. 충돌 순간에 <b>장면 캡처</b>를 눌러두면 아래에서 유형을 고를 때 참고하기 좋아요. 영상 없이 바로 유형부터 골라도 됩니다.</p>
+
+    <div class="drop" id="drop">
+      <div style="font-size:40px" aria-hidden="true">🎬</div>
+      <div class="big">여기에 영상을 끌어다 놓으세요</div>
+      <p>MP4 · MOV · WebM 등 동영상 파일<br>휴대폰에서는 아래 버튼으로 갤러리에서 선택하세요</p>
+      <button class="btn" id="pickBtn" type="button">📁 내 기기에서 영상 파일 고르기</button>
+      <input type="file" id="fileInput" accept="video/*" hidden>
+      <div class="privacy">🔒 영상·캡처는 저장되지 않아요 — 서버 전송 없이 이 기기 안에서만 재생됩니다 (번호판·얼굴 포함)</div>
+    </div>
+
+    <div class="player" id="player">
+      <video id="video" controls playsinline preload="metadata"></video>
+      <div class="file-meta"><span><b id="fileName"></b></span><span id="fileInfo"></span></div>
+      <div class="cap-row">
+        <button class="btn blue" id="capBtn" type="button">📸 현재 재생 위치 장면 캡처 (시각 표시 포함)</button>
+        <button class="btn ghost" id="clearBtn" type="button">업로드한 영상 지우기</button>
+        <span class="frame-empty" id="capHint">충돌 직전·직후 장면을 캡처해 보세요 (최대 6장)</span>
+      </div>
+      <div class="frames" id="frames"></div>
+    </div>
+  </section>
+
+  <!-- 2. 유형 -->
+  <section class="card" id="sec-type">
+    <div class="sec-head"><span class="sec-no">STEP 2</span><h2>사고 유형 선택</h2></div>
+    <p class="hint">영상 속 사고와 가장 가까운 유형을 고르세요. <b>내 차</b> 기준 기본과실(2023년 개정 기준)이며, 다음 단계 수정요소로 ± 조정됩니다. 기본과실이 0% 또는 100%인 <b>절대 과실 유형</b>은 예외 요소만 제한적으로 선택할 수 있어요.</p>
+    <div class="types" id="types"></div>
+  </section>
+
+  <!-- 3. 가감 요소 -->
+  <section class="card" id="sec-factor">
+    <div class="sec-head"><span class="sec-no">STEP 3</span><h2>가감 요소 체크</h2></div>
+    <p class="hint">수정요소예요. 해당하는 항목만 눌러주세요. 내 차 요소는 내 과실이 <b>+</b>되고, 상대 차 요소는 내 과실이 <b>−</b>됩니다. 없으면 건너뛰어도 돼요. 일반 유형은 인정기준 원칙에 따라 <b>각 차량 쪽 수정요소 합산이 최대 30%p까지만</b> 반영되고, 최종 비율은 <b>5~95%</b> 범위를 벗어나지 않아요.</p>
+    <div class="factor-notice on" id="factorNotice" aria-live="polite">
+      <b>유형별 제한 안내</b> · 일반 유형은 각 차량 쪽 수정요소 합산이 최대 30%p까지만 반영됩니다. 후미 추돌·신호위반처럼 기본과실이 0% 또는 100%인 절대 과실 유형은 무관한 가감 요소가 비활성화되고, 예외 요소만 제한적으로 반영됩니다.
+    </div>
+    <div class="factor-cols">
+      <div class="fcol mine">
+        <h3>🔵 내 차에 해당</h3>
+        <p id="mineFactorDesc">누르면 내 과실이 올라갑니다</p>
+        <div class="chips" id="chipsMine"></div>
+      </div>
+      <div class="fcol opp">
+        <h3>🔴 상대 차에 해당</h3>
+        <p id="oppFactorDesc">누르면 내 과실이 내려갑니다</p>
+        <div class="chips" id="chipsOpp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 결과 -->
+  <section class="card" id="sec-result">
+    <div class="sec-head"><span class="sec-no">STEP 4</span><h2>과실비율 계산 결과 (참고용)</h2></div>
+    <div class="result-empty" id="resultEmpty">
+      위에서 <b>사고 유형</b>을 고르면 여기에 결과가 바로 나옵니다.<br>
+      <button class="btn ghost" id="sampleBtn" type="button" style="margin-top:14px">예시 결과 먼저 보기 — 차선변경 사고로 계산해보기</button>
+    </div>
+    <div class="result" id="result">
+      <div class="versus">
+        <div class="side mine"><div class="who">🔵 내 과실</div><div class="pct" id="pctMine">–</div></div>
+        <div class="vs">:</div>
+        <div class="side opp"><div class="who">🔴 상대 과실</div><div class="pct" id="pctOpp">–</div></div>
+      </div>
+      <div class="bar"><div class="bm" id="barMine"></div><div class="bo" id="barOpp"></div></div>
+      <div class="bar-labels"><span class="l" id="labelMine"></span><span class="r" id="labelOpp"></span></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="formula" id="formula"></div>
+      <ul class="reasons" id="reasons"></ul>
+      <div class="disclaimer" style="margin-top:16px">
+        <b>면책 고지.</b> 위 비율은 손해보험협회 인정기준(2023년 개정) 기본과실에 선택한 수정요소를
+        더하고 뺀 <b>참고용 추정치로, 법적 효력이 없습니다.</b> 합의·소송 등 실제 판단은 증거와
+        세부 사정에 따라 달라지니, 분쟁이 크면 과실비율분쟁심의위원회나 전문가 상담을 이용하세요.
+      </div>
+      <div class="scripts" id="scripts"></div>
+      <div class="actions">
+        <button class="btn" id="copyBtn" type="button">📋 결과 텍스트 복사하기</button>
+        <button class="btn ghost" id="resetBtn" type="button">선택 초기화하고 처음부터 다시 계산</button>
+        <span class="copied" id="copied">복사됐어요 ✓</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="sec-check">
+    <div class="sec-head"><span class="sec-no">CHECK</span><h2>사고 직후 체크리스트</h2></div>
+    <p class="hint">비율 계산보다 먼저, 증거와 안전부터 챙기세요.</p>
+    <ul class="checklist">
+      <li><span class="box" aria-hidden="true"></span><span><b>안전 확보와 부상 확인</b><span class="d">비상등을 켜고 안전한 곳으로 이동하세요. 다친 사람이 있으면 119, 큰 사고는 112에 먼저 신고하세요.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><b>블랙박스 원본 파일 확보</b><span class="d">전원이 꺼지면 덮어써질 수 있어요. 메모리카드를 빼거나 앱으로 원본 영상을 바로 백업하세요.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><b>현장 사진·영상 촬영</b><span class="d">차량 위치, 파손 부위, 신호등, 차선, 스키드마크(타이어 자국)를 여러 각도에서 찍어두세요.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><b>상대 정보 확인</b><span class="d">상대 차량 번호판, 연락처, 보험사를 확인하고 목격자가 있으면 연락처를 받아두세요.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><b>보험사에 사고 접수</b><span class="d">내 보험사에 접수하고, 영상·사진 증거를 제출하세요. 현장에서 과실을 섣불리 인정하지 마세요.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><b>병원 진료와 기록 보관</b><span class="d">통증이 있으면 바로 진료받고 진단서·영수증을 보관하세요. 합의는 치료 경과를 보고 결정하세요.</span></span></li>
+    </ul>
+  </section>
+
+  <div class="ad" aria-label="광고 영역">
+    <span class="ad-tag">광고</span>
+    <strong>결과 하단 광고 자리</strong>
+    결과를 본 직후라 노출·클릭률이 가장 높은 위치입니다
+  </div>
+
+  <div class="notice">
+    <b>꼭 알아두세요.</b> 이 앱은 시범 버전으로, 영상을 자동 분석하지 않습니다. 영상 속 상황을 직접 보고 고른 유형·요소를
+    손해보험협회 「과실비율 인정기준」의 일반 기준에 대입해 계산합니다. 실제 보험사·법원 판단은
+    속도, 신호, 도로 상황 등 세부 사정에 따라 달라질 수 있으니 참고용으로만 사용하세요.
+    분쟁이 크면 보험사 과실비율 분쟁심의위원회나 전문가 상담을 권합니다.
+
+    <div class="money">
+      <div><b>💰 수익 모델 (구상)</b>상단 배너 + 결과 하단 광고, 무료 판단 후 전면 광고 1회</div>
+      <div><b>🤖 다음 단계</b>AI 영상 분석으로 유형·신호·차선 자동 인식 연동</div>
+      <div><b>📄 확장 기능</b>결과 리포트 PDF, 보험사 제출용 캡처 모음, 변호사 상담 연결</div>
+    </div>
+  </div>
+
+  <footer>교통사고 과실비율 계산기 · 시범 버전 (참고용)<br>영상은 기기 밖으로 나가지 않습니다</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 데이터: 기본 과실(내 차 기준) ---------- */
+  var TYPES = [
+    {id:"rear-hit", ic:"💥", t:"내가 뒤에서 추돌", d:"앞차를 뒤에서 들이받음", base:100, absolute:true,
+     allowMine:[], allowOpp:["brake","sudden","night"], maxAdjust:20,
+     factorNote:"뒤차 과실 100%가 원칙이라 내 차 요소는 추가 반영하지 않아요. 앞차의 이유 없는 급제동·급진입·등화 미점등 같은 예외만 합산 최대 20%p까지 반영합니다.",
+     why:"안전거리 미확보·전방주시 태만으로 뒤차 과실이 원칙적으로 100%입니다 (인정기준 차41-1)."},
+    {id:"rear-got", ic:"🚗", t:"상대가 뒤에서 추돌", d:"내 차 뒤를 상대가 들이받음", base:0, absolute:true,
+     allowMine:["brake","sudden","night"], allowOpp:[], maxAdjust:20,
+     factorNote:"뒤차 과실 100%가 원칙이라 상대 차 요소는 추가 반영하지 않아요. 앞차인 내 차의 이유 없는 급제동·급진입·등화 미점등 같은 예외만 합산 최대 20%p까지 반영합니다.",
+     why:"뒤차의 안전거리 미확보가 원인이라 앞차 과실은 원칙적으로 0%입니다."},
+    {id:"signal", ic:"🚦", t:"상대 신호위반", d:"상대가 빨간불에 진입해 충돌", base:0, absolute:true,
+     allowMine:["speed","drink","phone","escape"], allowOpp:[], maxAdjust:20,
+     factorNote:"신호위반 차량 과실 100%가 원칙이라 상대 차 요소는 추가 반영하지 않아요. 신호를 지킨 내 차의 과속·음주·전방주시 태만·회피 실패 같은 중대한 예외만 합산 최대 20%p까지 반영합니다.",
+     why:"신호를 지킨 쪽은 원칙적으로 과실이 없고, 신호위반 차량이 100%입니다."},
+    {id:"signal-mine", ic:"⛔", t:"내가 신호위반", d:"내가 빨간불에 진입해 충돌", base:100, absolute:true,
+     allowMine:[], allowOpp:["speed","drink","phone","escape"], maxAdjust:20,
+     factorNote:"신호위반 차량 과실 100%가 원칙이라 내 차 요소는 추가 반영하지 않아요. 신호를 지킨 상대 차의 과속·음주·전방주시 태만·회피 실패 같은 중대한 예외만 합산 최대 20%p까지 반영합니다.",
+     why:"신호위반 차량의 과실이 원칙적으로 100%입니다."},
+    {id:"left", ic:"↩️", t:"내가 비보호 좌회전 중 직진차와 충돌", d:"녹색 신호에 비보호 좌회전하다 맞은편 직진 차량과", base:90,
+     why:"2023년 개정으로 비보호 좌회전 차량 기본과실이 80%에서 90%로 상향됐습니다 (인정기준 차2-6)."},
+    {id:"left-opp", ic:"➡️", t:"내가 직진 중 상대 비보호 좌회전차와 충돌", d:"상대가 비보호 좌회전하며 내 차와 충돌", base:10,
+     why:"직진 차량 기본과실은 10%입니다 (2023년 개정, 인정기준 차2-6)."},
+    {id:"right-in", ic:"⤵️", t:"동시 우회전 — 내가 안쪽 차로", d:"교차로에서 두 차가 동시에 우회전하다 충돌", base:40,
+     why:"2023년 개정으로 안쪽 회전 차량 기본과실이 30%에서 40%로 상향됐습니다 (인정기준 차20-1)."},
+    {id:"right-out", ic:"⤴️", t:"동시 우회전 — 내가 바깥쪽 차로", d:"교차로에서 두 차가 동시에 우회전하다 충돌", base:60,
+     why:"바깥쪽 회전 차량 기본과실은 60%입니다 (2023년 개정, 인정기준 차20-1)."},
+    {id:"lane", ic:"🛣️", t:"내가 차선변경 중 충돌", d:"옆 차선으로 옮기다 직진 차량과", base:70,
+     why:"진로변경(차선변경) 차량 70 : 직진 차량 30이 기본입니다 (인정기준 차43-2). 급차로변경·방향지시등 미점등은 수정요소로 가산됩니다."},
+    {id:"lane-opp", ic:"🚙", t:"상대가 차선변경하며 충돌", d:"상대가 내 차선으로 끼어들다 충돌", base:30,
+     why:"직진 차량 기본과실은 30%입니다 (인정기준 차43-2)."},
+    {id:"uturn", ic:"🔄", t:"내가 유턴 중 직진차와 충돌", d:"유턴하다 반대편 직진 차량과", base:80,
+     why:"유턴 차량 80 : 직진 차량 20이 기본입니다. 유턴 차량은 직진 차량의 통행을 방해하지 않을 의무가 큽니다."},
+    {id:"cross", ic:"🏘️", t:"신호 없는 교차로 동시 진입", d:"골목·이면도로 교차로에서 서로 진입", base:50,
+     why:"우선순위가 뚜렷하지 않은 동시 진입은 50:50이 기본입니다."},
+    {id:"parking", ic:"🅿️", t:"주차장에서 내가 출차 중 충돌", d:"주차 칸에서 나오다 통로 통행 차량과", base:70,
+     why:"주차장 출차 차량 70 : 통로 주행 차량 30이 기본입니다 (인정기준 차51-1)."},
+    {id:"parking-opp", ic:"🚘", t:"주차장 통행 중 상대 출차차와 충돌", d:"통로를 지나다 주차 칸에서 나오는 차와", base:30,
+     why:"통로 주행 차량 기본과실은 30%입니다 (인정기준 차51-1). 서행 의무 위반 시 가산됩니다."},
+    {id:"door", ic:"🚪", t:"문 열다 지나던 차·자전거와 충돌", d:"주차 후 문을 열다 충돌", base:100, absolute:true,
+     allowMine:[], allowOpp:["speed","phone","escape"], maxAdjust:20,
+     factorNote:"문을 연 쪽 과실 100%가 원칙이라 내 차 요소는 추가 반영하지 않아요. 지나던 쪽의 과속·전방주시 태만·회피 실패만 예외로 합산 최대 20%p까지 반영합니다.",
+     why:"문을 여는 쪽이 후방 확인 의무를 지므로 원칙적으로 100%입니다."},
+    {id:"ped", ic:"🚶", t:"횡단보도 보행자와 충돌", d:"횡단보도를 건너는 보행자를 침", base:100, absolute:true,
+     allowMine:[], allowOpp:[], maxAdjust:0,
+     factorNote:"횡단보도 보행자 사고는 차량 과실 100%가 원칙이라 현재 가감 요소를 적용하지 않아요. 보행자 신호위반·갑작스러운 진입 같은 예외 사정은 별도 확인이 필요합니다.",
+     why:"횡단보도 보행자 보호 의무 위반으로 차량 과실이 원칙적으로 100%입니다."},
+    {id:"bike", ic:"🚲", t:"자전거·킥보드와 충돌", d:"자전거·개인형 이동장치와 충돌", base:70,
+     why:"차량 쪽 주의 의무가 더 크게 평가되어 기본 70% 수준에서 조정됩니다."}
+  ];
+
+  var FACTORS = [
+    {id:"speed",   label:"과속 (제한속도 초과)", v:10},
+    {id:"drink",   label:"음주운전", v:20},
+    {id:"phone",   label:"휴대폰·전방주시 태만", v:10},
+    {id:"signal2", label:"신호·지시 위반", v:20},
+    {id:"blinker", label:"방향지시등 미점등", v:10},
+    {id:"brake",   label:"이유 없는 급제동", v:10},
+    {id:"center",  label:"중앙선 침범", v:20},
+    {id:"night",   label:"야간·우천에 등화 미점등", v:5},
+    {id:"slow",    label:"서행·일시정지 의무 위반", v:10},
+    {id:"sudden",  label:"급차로변경·급진입", v:10},
+    {id:"escape",  label:"피할 수 있었는데 안 피함", v:10}
+  ];
+
+  var state = { type:null, mine:{}, opp:{} };
+
+  /* ---------- 절대 과실 유형의 가감 요소 제한 ---------- */
+  function allowedFactorIds(tp, key){
+    if(!tp || !tp.absolute) return FACTORS.map(function(f){ return f.id; });
+    return key === "mine" ? (tp.allowMine || []) : (tp.allowOpp || []);
+  }
+  function isFactorAllowed(tp, key, factorId){
+    return allowedFactorIds(tp, key).indexOf(factorId) !== -1;
+  }
+  function pruneDisallowedFactors(){
+    var cleared = 0;
+    ["mine","opp"].forEach(function(key){
+      FACTORS.forEach(function(f){
+        if(state[key][f.id] && !isFactorAllowed(state.type, key, f.id)){
+          state[key][f.id] = false;
+          cleared++;
+        }
+      });
+    });
+    return cleared;
+  }
+  var GENERAL_MAX_ADJUST = 30;
+  var GENERAL_MIN_FAULT = 5, GENERAL_MAX_FAULT = 95;
+  function factorColumnDescription(key){
+    var tp = state.type;
+    if(!tp){
+      return key === "mine" ? "누르면 내 과실이 올라갑니다" : "누르면 내 과실이 내려갑니다";
+    }
+    if(!tp.absolute){
+      return key === "mine"
+        ? "누르면 내 과실이 올라갑니다 · 합산 최대 +" + GENERAL_MAX_ADJUST + "%p"
+        : "누르면 내 과실이 내려갑니다 · 합산 최대 −" + GENERAL_MAX_ADJUST + "%p";
+    }
+    var allowed = allowedFactorIds(tp, key);
+    if(!allowed.length) return "절대 과실 유형이라 이쪽 가감 요소는 적용하지 않아요";
+    return "예외 요소만 선택할 수 있어요 · 합산 최대 " +
+      (key === "mine" ? "+" : "−") + tp.maxAdjust + "%p";
+  }
+  function updateFactorRestrictions(clearedCount){
+    ["mine","opp"].forEach(function(key){
+      var box = document.getElementById(key === "mine" ? "chipsMine" : "chipsOpp");
+      Array.prototype.forEach.call(box.children, function(button, index){
+        var factor = FACTORS[index],
+            allowed = isFactorAllowed(state.type, key, factor.id),
+            selected = allowed && !!state[key][factor.id];
+        button.disabled = !allowed;
+        button.classList.toggle("on", selected);
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+        button.title = allowed ? "" : "선택한 절대 과실 유형에서는 적용하지 않는 요소예요";
+      });
+      document.getElementById(key === "mine" ? "mineFactorDesc" : "oppFactorDesc").textContent =
+        factorColumnDescription(key);
+    });
+
+    var notice = document.getElementById("factorNotice");
+    if(!state.type){
+      notice.innerHTML = "<b>유형별 제한 안내</b> · 일반 유형은 각 차량 쪽 수정요소 합산이 최대 " + GENERAL_MAX_ADJUST + "%p까지만 반영됩니다. 후미 추돌·신호위반처럼 기본과실이 0% 또는 100%인 절대 과실 유형은 무관한 가감 요소가 비활성화되고, 예외 요소만 제한적으로 반영됩니다.";
+      notice.classList.add("on");
+    } else if(state.type.absolute){
+      notice.innerHTML = "<b>절대 과실 유형 제한 적용 중</b> · " + state.type.factorNote +
+        (clearedCount ? " 선택했던 적용 불가 요소 " + clearedCount + "개는 자동 해제했어요." : "");
+      notice.classList.add("on");
+    } else {
+      notice.innerHTML = "<b>일반 유형 가감 상한 적용 중</b> · 인정기준에서 중대한 과실 등 수정요소가 여러 개 겹쳐도 한 차량에 최대 " + GENERAL_MAX_ADJUST + "%p까지만 가산하는 원칙을 적용해, 내 차 요소와 상대 차 요소를 각각 합산 " + GENERAL_MAX_ADJUST + "%p까지만 반영합니다. 최종 비율도 " + GENERAL_MIN_FAULT + "~" + GENERAL_MAX_FAULT + "% 범위를 벗어나지 않아, 요소를 모두 눌러도 0%나 100%가 되지 않아요. 0·100%는 절대 과실 유형에서만 나옵니다.";
+      notice.classList.add("on");
+    }
+  }
+
+  /* ---------- 유형 렌더 ---------- */
+  var typesEl = document.getElementById("types");
+  TYPES.forEach(function(tp){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "type"; b.dataset.id = tp.id;
+    b.innerHTML = '<span class="ic" aria-hidden="true">'+tp.ic+'</span>'+
+      '<span class="t">'+tp.t+'</span><span class="d">'+tp.d+'</span>'+
+      '<span class="base">기본 내 과실 '+tp.base+'%'+(tp.absolute ? ' · 절대 과실' : '')+'</span>';
+    b.addEventListener("click", function(){
+      state.type = tp;
+      typesEl.querySelectorAll(".type").forEach(function(el){ el.classList.toggle("sel", el===b); });
+      var cleared = pruneDisallowedFactors();
+      updateFactorRestrictions(cleared);
+      render(!tp.absolute);
+      if(tp.absolute){
+        document.getElementById("sec-factor").scrollIntoView({behavior:"smooth", block:"start"});
+      }
+    });
+    typesEl.appendChild(b);
+  });
+
+  /* ---------- 가감 요소 렌더 ---------- */
+  function renderChips(elId, key){
+    var box = document.getElementById(elId);
+    FACTORS.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.id = f.id;
+      b.innerHTML = f.label + "<small>내 과실 "+(key==="mine"?"+":"−")+f.v+"%p</small>";
+      b.setAttribute("aria-pressed","false");
+      b.addEventListener("click", function(){
+        if(b.disabled || !isFactorAllowed(state.type, key, f.id)) return;
+        state[key][f.id] = !state[key][f.id];
+        b.classList.toggle("on", !!state[key][f.id]);
+        b.setAttribute("aria-pressed", state[key][f.id] ? "true" : "false");
+        render(false);
+      });
+      box.appendChild(b);
+    });
+  }
+  renderChips("chipsMine","mine");
+  renderChips("chipsOpp","opp");
+  updateFactorRestrictions(0);
+
+  /* ---------- 결과 계산 ---------- */
+  function clamp(n){ return Math.max(0, Math.min(100, n)); }
+
+  function compute(){
+    var tp = state.type, rows = [], mineSum = 0, oppSum = 0;
+    rows.push({label:"기본 과실 — "+tp.t, delta:tp.base, kind:"base"});
+    FACTORS.forEach(function(f){
+      if(state.mine[f.id] && isFactorAllowed(tp, "mine", f.id)){
+        mineSum += f.v;
+        rows.push({label:"내 차: "+f.label, delta:f.v, kind:"plus"});
+      }
+      if(state.opp[f.id] && isFactorAllowed(tp, "opp", f.id)){
+        oppSum += f.v;
+        rows.push({label:"상대 차: "+f.label, delta:-f.v, kind:"minus"});
+      }
+    });
+    var rawAdjustment = mineSum - oppSum;
+
+    var adjustment, capped = false;
+    if(tp.absolute){
+      var maxAdjust = typeof tp.maxAdjust === "number" ? tp.maxAdjust : 20;
+      adjustment = Math.max(-maxAdjust, Math.min(maxAdjust, rawAdjustment));
+      capped = adjustment !== rawAdjustment;
+      if(capped){
+        var capDelta = adjustment - rawAdjustment;
+        rows.push({
+          label:"절대 과실 유형 예외 합산 상한 적용 (최대 "+maxAdjust+"%p)",
+          delta:capDelta,
+          kind:capDelta > 0 ? "plus" : "minus"
+        });
+      }
+    } else {
+      /* 일반 유형: 인정기준 원칙대로 한 차량 쪽 수정요소 합산은
+         최대 30%p까지만 가산한다. 양쪽을 각각 제한하므로
+         요소를 모두 선택해도 기본과실이 0/100으로 뒤집히지 않는다. */
+      var mineApplied = Math.min(mineSum, GENERAL_MAX_ADJUST),
+          oppApplied = Math.min(oppSum, GENERAL_MAX_ADJUST);
+      if(mineApplied !== mineSum){
+        capped = true;
+        rows.push({
+          label:"내 차 수정요소 합산 상한 적용 (최대 +"+GENERAL_MAX_ADJUST+"%p)",
+          delta:mineApplied - mineSum,
+          kind:"minus"
+        });
+      }
+      if(oppApplied !== oppSum){
+        capped = true;
+        rows.push({
+          label:"상대 차 수정요소 합산 상한 적용 (최대 −"+GENERAL_MAX_ADJUST+"%p)",
+          delta:oppSum - oppApplied,
+          kind:"plus"
+        });
+      }
+      adjustment = mineApplied - oppApplied;
+    }
+
+    var rawFinal = tp.base + adjustment, finalFault, rangeCapped = false;
+    if(tp.absolute){
+      finalFault = clamp(rawFinal);
+    } else {
+      /* 일반 유형은 양쪽 모두 과실이 있는 사고이므로 최종 비율이
+         0%나 100%에 닿지 않도록 5~95% 범위로 제한한다. */
+      finalFault = Math.max(GENERAL_MIN_FAULT, Math.min(GENERAL_MAX_FAULT, rawFinal));
+      rangeCapped = finalFault !== rawFinal;
+      if(rangeCapped){
+        capped = true;
+        rows.push({
+          label:"일반 유형 최종 범위 적용 ("+GENERAL_MIN_FAULT+"~"+GENERAL_MAX_FAULT+"%)",
+          delta:finalFault - rawFinal,
+          kind:finalFault > rawFinal ? "plus" : "minus"
+        });
+      }
+    }
+
+    return {
+      mine: finalFault,
+      rows: rows,
+      rawAdjustment: rawAdjustment,
+      adjustment: adjustment,
+      capped: capped,
+      rangeCapped: rangeCapped
+    };
+  }
+
+  function verdictText(mine){
+    if(mine===0)  return "<b>내 과실 0% — 상대 100% 사고로 보입니다.</b><br>상대 보험사에 전액 배상을 요구할 수 있는 유형이에요. 영상 원본을 꼭 보관하세요.";
+    if(mine===100) return "<b>내 과실 100% 사고로 보입니다.</b><br>내 보험으로 상대 손해를 배상하는 유형이에요. 자차·대물 한도를 확인하세요.";
+    if(mine<50)   return "<b>상대 과실이 더 큰 사고입니다.</b><br>과실 비율만큼 내 손해에서 공제되니, 가감 요소를 꼼꼼히 확인해 보세요.";
+    if(mine>50)   return "<b>내 과실이 더 큰 사고입니다.</b><br>상대에게도 불리한 요소가 있는지 영상에서 다시 확인해 보세요.";
+    return "<b>쌍방 50:50 사고입니다.</b><br>어느 쪽에 가감 요소가 있는지에 따라 비율이 크게 움직이는 유형이에요.";
+  }
+
+  function renderScripts(mine){
+    var opp = 100 - mine, box = document.getElementById("scripts");
+    var items = [
+      {t:"보험사에 비율 근거를 물을 때",
+       p:"\"적용하신 사고 유형 도표와 기본과실, 가감하신 수정요소를 항목별로 알려주세요. 손해보험협회 인정기준(2023년 개정) 기준으로 다시 확인하고 싶습니다.\""},
+      {t:"상대 보험사 제시 비율에 동의하기 어려울 때",
+       p:"\"블랙박스 영상 기준으로 저희 쪽 계산은 내 과실 "+mine+"% : 상대 과실 "+opp+"%입니다. 제시하신 비율의 근거 도표와 수정요소를 서면으로 주시면 검토하겠습니다.\""},
+      {t:"합의를 서두르라는 압박을 받을 때",
+       p:"\"치료 경과와 과실비율 근거를 확인한 뒤 결정하겠습니다. 합의 전에는 과실을 인정하는 서면에 서명하지 않겠습니다.\""},
+      {t:"비율 분쟁이 풀리지 않을 때",
+       p:"\"협의가 안 되면 과실비율분쟁심의위원회 심의를 신청하겠습니다. 영상 원본과 캡처 자료는 보관 중입니다.\""}
+    ];
+    box.innerHTML = "<h3>💬 보험사·상대방 대응 멘트</h3>" +
+      '<p class="hint" style="margin-bottom:2px">그대로 읽거나 복사해서 쓰세요. 현장에서 과실을 섣불리 인정하지 않는 게 중요해요.</p>';
+    items.forEach(function(it){
+      var d = document.createElement("div"); d.className = "script";
+      var st = document.createElement("div"); st.className = "st"; st.textContent = it.t;
+      var pp = document.createElement("p"); pp.textContent = it.p;
+      var b = document.createElement("button"); b.type = "button";
+      b.className = "btn ghost"; b.textContent = "이 멘트 복사하기";
+      b.addEventListener("click", function(){
+        copyText(it.p, function(){ b.textContent = "복사됐어요 ✓";
+          setTimeout(function(){ b.textContent = "이 멘트 복사하기"; }, 2000); });
+      });
+      d.appendChild(st); d.appendChild(pp); d.appendChild(b); box.appendChild(d);
+    });
+  }
+
+  function copyText(text, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function render(scroll){
+    if(!state.type) return;
+    var r = compute(), mine = r.mine, opp = 100 - mine;
+    document.getElementById("resultEmpty").style.display = "none";
+    document.getElementById("result").classList.add("on");
+    document.getElementById("pctMine").textContent = mine + "%";
+    document.getElementById("pctOpp").textContent = opp + "%";
+    document.getElementById("barMine").style.width = mine + "%";
+    document.getElementById("barOpp").style.width = opp + "%";
+    document.getElementById("labelMine").textContent = "내 과실 " + mine + "%";
+    document.getElementById("labelOpp").textContent = "상대 과실 " + opp + "%";
+    document.getElementById("verdict").innerHTML = verdictText(mine) +
+      '<div style="margin-top:8px;color:var(--muted);font-size:14px"><b>적용 근거</b> — '+state.type.why+'</div>' +
+      (state.type.absolute ?
+        '<div style="margin-top:6px;color:var(--muted);font-size:14px"><b>가감 요소 제한</b> — '+state.type.factorNote+'</div>' :
+        '<div style="margin-top:6px;color:var(--muted);font-size:14px"><b>가감 상한</b> — 일반 유형은 내 차·상대 차 수정요소를 각각 합산 최대 '+GENERAL_MAX_ADJUST+'%p까지만 반영하고, 최종 비율은 '+GENERAL_MIN_FAULT+'~'+GENERAL_MAX_FAULT+'% 범위로 제한합니다.</div>');
+    var adj = r.rows.slice(1).map(function(row){
+      return (row.delta>0?"+":"−") + Math.abs(row.delta);
+    }).join(" ");
+    document.getElementById("formula").innerHTML =
+      "계산 방식: 기본과실 <span>"+state.type.base+"%</span>" +
+      (adj ? " &nbsp;수정요소 <span>"+adj+"</span>" : " &nbsp;수정요소 없음") +
+      " &nbsp;=&nbsp; 내 과실 <span>"+mine+"%</span> (" +
+      (state.type.absolute ? "0~100% 범위 적용" : GENERAL_MIN_FAULT+"~"+GENERAL_MAX_FAULT+"% 범위 적용") +
+      (r.capped ? (state.type.absolute ? ", 절대 과실 예외 상한 적용" : ", 차량별 합산 "+GENERAL_MAX_ADJUST+"%p 상한 적용") : "") + ")";
+    renderScripts(mine);
+
+    var ul = document.getElementById("reasons"); ul.innerHTML = "";
+    r.rows.forEach(function(row){
+      var li = document.createElement("li");
+      var d = row.kind==="base" ? row.delta+"%" : (row.delta>0 ? "+"+row.delta : row.delta);
+      var cls = row.kind==="base" ? "zero" : row.kind;
+      li.innerHTML = "<span>"+row.label+"</span><span class='delta "+cls+"'>"+d+"</span>";
+      ul.appendChild(li);
+    });
+    var li2 = document.createElement("li");
+    li2.innerHTML = "<span><b>최종 내 과실</b> (" +
+      (state.type.absolute ? "0~100% 범위 적용" : GENERAL_MIN_FAULT+"~"+GENERAL_MAX_FAULT+"% 범위 적용") +
+      ")</span><span class='delta zero'><b>"+mine+"%</b></span>";
+    ul.appendChild(li2);
+
+    if(scroll) document.getElementById("sec-result").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  /* ---------- 예시 / 초기화 / 복사 ---------- */
+  document.getElementById("sampleBtn").addEventListener("click", function(){
+    var tp = TYPES.filter(function(t){ return t.id==="lane"; })[0];
+    state.type = tp; state.mine = {blinker:true}; state.opp = {speed:true};
+    typesEl.querySelectorAll(".type").forEach(function(el){ el.classList.toggle("sel", el.dataset.id==="lane"); });
+    syncChips("chipsMine", state.mine); syncChips("chipsOpp", state.opp);
+    updateFactorRestrictions(0);
+    render(true);
+  });
+  function syncChips(elId, bag){
+    var box = document.getElementById(elId);
+    Array.prototype.forEach.call(box.children, function(b, i){
+      var on = !!bag[FACTORS[i].id];
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    });
+  }
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    state = { type:null, mine:{}, opp:{} };
+    typesEl.querySelectorAll(".type").forEach(function(el){ el.classList.remove("sel"); });
+    syncChips("chipsMine",{}); syncChips("chipsOpp",{});
+    updateFactorRestrictions(0);
+    document.getElementById("result").classList.remove("on");
+    document.getElementById("resultEmpty").style.display = "";
+    document.getElementById("sec-video").scrollIntoView({behavior:"smooth"});
+  });
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(!state.type) return;
+    var r = compute();
+    var lines = ["[과실비율 판단 결과 — 시범 앱]",
+      "사고 유형: " + state.type.t,
+      "내 과실 " + r.mine + "% : 상대 과실 " + (100-r.mine) + "%"];
+    r.rows.slice(1).forEach(function(row){
+      lines.push("- " + row.label + " (" + (row.delta>0?"+":"") + row.delta + ")");
+    });
+    lines.push("적용 근거: " + state.type.why);
+    if(state.type.absolute) lines.push("가감 요소 제한: " + state.type.factorNote);
+    else lines.push("가감 상한: 일반 유형은 내 차·상대 차 수정요소를 각각 합산 최대 " + GENERAL_MAX_ADJUST + "%p까지만 반영하고, 최종 비율은 " + GENERAL_MIN_FAULT + "~" + GENERAL_MAX_FAULT + "% 범위로 제한합니다.");
+    if(r.capped) lines.push(state.type.absolute
+      ? "절대 과실 유형 예외 합산 상한이 적용됐습니다."
+      : "차량별 수정요소 합산 " + GENERAL_MAX_ADJUST + "%p 상한" + (r.rangeCapped ? "과 최종 " + GENERAL_MIN_FAULT + "~" + GENERAL_MAX_FAULT + "% 범위" : "") + "가 적용됐습니다.");
+    lines.push("※ 손해보험협회 인정기준(2023년 개정) 참고용 추정치이며 법적 효력이 없습니다.");
+    var text = lines.join("\n"), done = function(){
+      var c = document.getElementById("copied");
+      c.style.display = "inline"; setTimeout(function(){ c.style.display="none"; }, 2200);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  });
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 영상 업로드 ---------- */
+  var drop = document.getElementById("drop"),
+      input = document.getElementById("fileInput"),
+      video = document.getElementById("video"),
+      player = document.getElementById("player"),
+      frames = document.getElementById("frames"),
+      objectUrl = null, capCount = 0;
+
+  document.getElementById("pickBtn").addEventListener("click", function(){ input.click(); });
+  input.addEventListener("change", function(){ if(input.files[0]) loadFile(input.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if(f) loadFile(f);
+  });
+
+  function fmtSize(bytes){
+    if(bytes > 1024*1024) return (bytes/1024/1024).toFixed(1) + " MB";
+    return Math.max(1, Math.round(bytes/1024)) + " KB";
+  }
+  function fmtTime(s){
+    if(!isFinite(s)) return "";
+    var m = Math.floor(s/60), sec = Math.floor(s%60);
+    return m + ":" + (sec<10?"0":"") + sec;
+  }
+  function loadFile(file){
+    if(file.type && file.type.indexOf("video") !== 0){
+      document.getElementById("capHint").textContent = "동영상 파일만 올릴 수 있어요.";
+      player.classList.add("on");
+      return;
+    }
+    if(objectUrl) URL.revokeObjectURL(objectUrl);
+    objectUrl = URL.createObjectURL(file);
+    video.src = objectUrl;
+    document.getElementById("fileName").textContent = file.name;
+    document.getElementById("fileInfo").textContent = fmtSize(file.size);
+    frames.innerHTML = ""; capCount = 0;
+    document.getElementById("capHint").textContent = "충돌 직전·직후 장면을 캡처해 보세요 (최대 6장)";
+    player.classList.add("on");
+    video.addEventListener("loadedmetadata", function onMeta(){
+      video.removeEventListener("loadedmetadata", onMeta);
+      document.getElementById("fileInfo").textContent =
+        fmtSize(file.size) + " · 길이 " + fmtTime(video.duration) +
+        " · " + video.videoWidth + "×" + video.videoHeight;
+    });
+  }
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    video.pause(); video.removeAttribute("src"); video.load();
+    if(objectUrl){ URL.revokeObjectURL(objectUrl); objectUrl = null; }
+    input.value = ""; frames.innerHTML = ""; capCount = 0;
+    player.classList.remove("on");
+  });
+  document.getElementById("capBtn").addEventListener("click", function(){
+    if(!video.src || !video.videoWidth) return;
+    if(capCount >= 6){
+      document.getElementById("capHint").textContent = "캡처는 최대 6장까지예요. 영상을 지우면 초기화됩니다.";
+      return;
+    }
+    var canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+    capCount++;
+    var ts = "영상 " + fmtTime(video.currentTime) + " / " + fmtTime(video.duration) +
+             " · 캡처 " + new Date().toLocaleString("ko-KR");
+    var fs = Math.max(18, Math.round(canvas.width / 36));
+    ctx.font = "bold " + fs + "px sans-serif";
+    var tw = ctx.measureText(ts).width, pad = Math.round(fs * 0.6);
+    ctx.fillStyle = "rgba(0,0,0,0.72)";
+    ctx.fillRect(0, canvas.height - fs - pad * 2, tw + pad * 2, fs + pad * 2);
+    ctx.fillStyle = "#f5b301";
+    ctx.textBaseline = "middle";
+    ctx.fillText(ts, pad, canvas.height - (fs + pad * 2) / 2);
+    var wrap = document.createElement("div"); wrap.className = "frame";
+    var img = document.createElement("img");
+    img.src = canvas.toDataURL("image/jpeg", 0.85);
+    img.alt = "캡처한 사고 장면 " + capCount;
+    var cap = document.createElement("span");
+    cap.textContent = "장면 " + capCount + " · 영상 " + fmtTime(video.currentTime) + " 지점 (시각 표시 포함)";
+    wrap.appendChild(img); wrap.appendChild(cap);
+    frames.appendChild(wrap);
+  });
+})();
+</script>
+</body>
+</html>
