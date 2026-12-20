@@ -60,7 +60,7 @@
   .hud-in{max-width:1080px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
   .hud-left{display:flex;align-items:center;gap:10px;min-width:0}
   .hud-ico{font-size:22px;line-height:1;flex:0 0 auto}
-  .hud-line{font-size:clamp(15.5px,3.9vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
+  .hud-line{font-size:clamp(13.5px,3.9vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
     font-variant-numeric:tabular-nums;white-space:nowrap}
   .hud-line b{font-size:1.16em;font-weight:900}
   .hud-line span{opacity:.95}
@@ -912,7 +912,9 @@ function updateInsight(){
   const dupN = ps.filter(p => p.dup).length;
   const shotN = ps.filter(p => p.isScreenshot).length;
   const st = computeStats();
-  insightEl.innerHTML = `🔎 <b>흔들림 의심 ${blurN}장</b> · <b>중복 묶음 ${dupGroups.size}개(${dupN}장)</b>${shotN ? ` · <b>스크린샷·문서 ${shotN}장</b>` : ''} — 추천 정리 시 <b>${st.kept}장 남기고 ${st.drop}장 버리기</b> → 지금 설정으로 <span class="hlg">약 ${Math.round(st.pct)}% 용량 절약</span> 예상`;
+  const sig = currentSig();
+  const hasActual = ps.some(p => p.compressed && p.compressed.sig === sig);
+  insightEl.innerHTML = `🔎 <b>흔들림 의심 ${blurN}장</b> · <b>중복 묶음 ${dupGroups.size}개(${dupN}장)</b>${shotN ? ` · <b>스크린샷·문서 ${shotN}장</b>` : ''} — 추천 정리 시 <b>${st.kept}장 남기고 ${st.drop}장 버리기</b> → 지금 설정으로 <span class="hlg">약 ${Math.round(st.pct)}% 용량 절약${hasActual ? '' : ' 예상'}</span>`;
 }
 
 function updateStats(animate){
@@ -1037,6 +1039,7 @@ function onSettingsChange(){
   invalidateCompression();
   updateAllCards();
   renderFolderTabs();
+  updateInsight();
   updateEstimateSummary();
   updateCompressControls();
   updateStats(false);
