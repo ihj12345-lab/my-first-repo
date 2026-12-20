@@ -1,14 +1,46 @@
 {
-  "updated_at": "2026-12-19T15:50:00+09:00",
+  "updated_at": "2026-12-20T15:50:00+09:00",
   "account": "@ihj123456",
   "events": [
     {
-      "brand": "내추럴발란스",
-      "title": "연말 감사 EVENT",
-      "prize": "오즈모 포켓4 등",
-      "deadline": "2026-12-19",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/Dgwic6WzDer/"
+      "brand": "양평군",
+      "title": "2026 스마트 양평톡톡 만족도 조사",
+      "prize": "네이버페이 3만원권 (30명)·1만원권 (300명)",
+      "deadline": "2026-12-20",
+      "channel": "form",
+      "url": "https://form.naver.com/response/CUle9X7sxYG"
+    },
+    {
+      "brand": "지방시대위원회",
+      "title": "국민 의견 수렴 설문조사",
+      "prize": "우수 응답 상금 30만~5만원·네이버페이 5천원",
+      "deadline": "2026-12-20",
+      "channel": "form",
+      "url": "https://forms.gle/y8seVd2prmHmaRTo9"
+    },
+    {
+      "brand": "신세계까사",
+      "title": "REST HERE, SANTA 유튜브 댓글",
+      "prize": "신세계상품권 3만원 (5명)·네이버페이 1만원 (15명)",
+      "deadline": "2026-12-20",
+      "channel": "web",
+      "url": "https://www.youtube.com/watch?v=Phj01RBzkKw"
+    },
+    {
+      "brand": "인천광역시의회",
+      "title": "12월 이모지 퀴즈",
+      "prize": "다이소 모바일금액권 1만원권 (80명)",
+      "deadline": "2026-12-20",
+      "channel": "web",
+      "url": "https://www.threads.com/@incheon.council/post/Dgtuv63COJL/"
+    },
+    {
+      "brand": "한국건강가정진흥원",
+      "title": "가족친화경영 우수사례 만족도 조사",
+      "prize": "CU 모바일 상품권 5,000원권 (100명)",
+      "deadline": "2026-12-20",
+      "channel": "form",
+      "url": "https://form.naver.com/response/EBjpd7nubty"
     },
     {
       "brand": "완주문화관광재단",
@@ -41,6 +73,14 @@
       "deadline": "2026-12-20",
       "channel": "instagram",
       "url": "https://www.instagram.com/p/DgY37_MH44z/"
+    },
+    {
+      "brand": "국립중앙도서관",
+      "title": "코리안메모리·온나루 만족도 조사",
+      "prize": "커피 상품권 (100명)",
+      "deadline": "2026-12-21",
+      "channel": "form",
+      "url": "https://forms.gle/cV9t8FCJhVwjMgQj8"
     },
     {
       "brand": "부산영어방송",
