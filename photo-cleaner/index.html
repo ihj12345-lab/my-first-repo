@@ -196,6 +196,57 @@
   .keepbtn.off{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
   .keepbtn:active{transform:translateY(1px)}
 
+  /* ── 3중 안전장치: 무손상 안내 / 보호 잠금 / 제외 확인 스트립 ── */
+  .safety-strip{display:flex;align-items:flex-start;gap:10px;background:var(--green-soft);
+    border:1.5px solid color-mix(in srgb,var(--green) 45%,var(--line));border-radius:14px;
+    padding:11px 14px;margin-top:12px;color:var(--ink);font-size:13px;line-height:1.55;text-align:left}
+  .safety-strip .sh-ico{font-size:20px;line-height:1.15;flex:0 0 auto}
+  .safety-strip b{display:block;font-size:14px;font-weight:900;color:var(--green-d);letter-spacing:-.015em}
+  .safety-strip small{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-weight:600;line-height:1.5}
+  .safety-strip.on-dark{background:rgba(16,185,129,.14);border-color:rgba(167,243,208,.42);color:#eafff6;
+    max-width:640px;margin-top:16px}
+  .safety-strip.on-dark b{color:#a7f3d0}
+  .safety-strip.on-dark small{color:#c9d1e6}
+  .drop .safety-strip{max-width:560px;margin:12px auto 0}
+  .go-safety{font-size:12px;font-weight:800;color:var(--green-d);text-align:center;line-height:1.5;
+    background:var(--green-soft);border-radius:999px;padding:6px 13px}
+
+  .lockbtn{border:1.5px solid color-mix(in srgb,var(--amber) 55%,var(--line));background:var(--surface);color:var(--ink);
+    border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:800;min-height:40px}
+  .lockbtn.on{background:#f59e0b;border-color:#f59e0b;color:#1c1200}
+  .lockbtn:active{transform:translateY(1px)}
+  .photo.locked{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+  .lockpill{position:absolute;top:8px;left:8px;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px;
+    background:#f59e0b;color:#1c1200;box-shadow:0 2px 8px rgba(0,0,0,.3);letter-spacing:-.01em;display:none}
+  .photo.locked .lockpill{display:inline-block}
+
+  .exclude-strip{margin:14px 0 4px;border:1.5px solid color-mix(in srgb,var(--amber) 55%,var(--line));
+    border-radius:14px;background:var(--amber-soft);overflow:hidden}
+  .exclude-strip.zero{border-color:color-mix(in srgb,var(--green) 45%,var(--line));background:var(--green-soft)}
+  .exclude-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:transparent;border:0;padding:12px 14px;text-align:left;color:var(--ink);
+    font-weight:900;font-size:13.5px;line-height:1.45;min-height:48px}
+  .exclude-head:disabled{cursor:default}
+  .exclude-title b{color:#b45309;font-size:1.08em}
+  .exclude-strip.zero .exclude-title{color:var(--green-d)}
+  .exclude-caret{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+  .exclude-body{padding:0 12px 12px}
+  .exclude-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+  .ex-item{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:7px 8px;min-width:0}
+  .ex-thumb{width:56px;height:56px;border-radius:9px;overflow:hidden;flex:0 0 auto;background:#0c0f18}
+  .ex-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.3)}
+  .ex-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+  .ex-name{font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ex-reason{align-self:flex-start;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap}
+  .ex-reason.blur{background:var(--amber-soft);color:var(--amber)}
+  .ex-reason.dup{background:var(--brand-soft);color:var(--brand)}
+  .ex-reason.both{background:var(--red-soft);color:var(--red)}
+  .ex-reason.manual{background:var(--surface2);color:var(--muted)}
+  .ex-reback{flex:0 0 auto;border:1.5px solid var(--green);background:var(--green);color:#fff;border-radius:9px;
+    padding:7px 10px;font-size:12px;font-weight:900;min-height:40px;white-space:nowrap}
+  .ex-reback:active{transform:translateY(1px)}
+
   /* ── settings ── */
   .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
   @media(max-width:560px){ .qgrid{grid-template-columns:1fr} }
@@ -277,6 +328,11 @@
       <span class="step"><b>3</b>정리·압축 설정</span>
       <span class="step"><b>4</b>압축·다운로드</span>
     </div>
+    <div class="safety-strip on-dark" id="headerSafety" role="note">
+      <span class="sh-ico" aria-hidden="true">🛡️</span>
+      <div><b>원본 삭제 0% · 남길 사진만 압축 사본(ZIP)으로 저장</b>
+        <small>이 웹앱은 기기 원본 파일을 삭제할 권한이 없으며, 다운로드 후 원본 정리는 직접 확인하고 하실 수 있습니다.</small></div>
+    </div>
   </div>
 </header>
 
@@ -323,6 +379,11 @@
       <input type="file" id="fileInput" accept="image/*" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory multiple hidden>
       <div class="privacy">🔒 사진은 업로드·저장되지 않아요 — 모든 분석과 압축은 내 기기(브라우저) 안에서만 실행됩니다 (서버 전송 0%)</div>
+      <div class="safety-strip" id="dropSafety" role="note">
+        <span class="sh-ico" aria-hidden="true">🛡️</span>
+        <div><b>원본 삭제 0% · 남길 사진만 압축 사본(ZIP)으로 저장</b>
+          <small>이 웹앱은 기기 원본 파일을 삭제할 권한이 없으며, 다운로드 후 원본 정리는 직접 확인하고 하실 수 있습니다.</small></div>
+      </div>
     </div>
 
     <div class="status" id="statusWrap" hidden>
@@ -404,9 +465,26 @@
     <div class="sec-head"><span class="sec-no">STEP 4</span><h2>일괄 압축 &amp; 다운로드</h2></div>
     <p class="hint">남기기로 선택한 사진만 브라우저 Canvas로 즉시 압축해요. 원본 파일은 그대로 있고, 압축된 <b>사본</b>을 개별 또는 ZIP으로 한 번에 내려받습니다.</p>
 
+    <div class="safety-strip" id="downloadSafety" role="note">
+      <span class="sh-ico" aria-hidden="true">🛡️</span>
+      <div><b>원본 삭제 0% · 남길 사진만 압축 사본(ZIP)으로 저장</b>
+        <small>이 웹앱은 기기 원본 파일을 삭제할 권한이 없으며, 다운로드 후 원본 정리는 직접 확인하고 하실 수 있습니다.</small></div>
+    </div>
+
+    <div class="exclude-strip" id="excludeStrip" hidden>
+      <button type="button" class="exclude-head" id="excludeToggle" aria-expanded="true" aria-controls="excludeBody">
+        <span class="exclude-title" id="excludeTitle">⚠️ AI가 제외한 사진 0장 — 혹시 중요한 사진이 있나요?</span>
+        <span class="exclude-caret" id="excludeCaret">접기 ▴</span>
+      </button>
+      <div class="exclude-body" id="excludeBody">
+        <div class="exclude-list" id="excludeList"></div>
+      </div>
+    </div>
+
     <div class="go-row">
       <button class="btn big-cta" id="compressBtn" type="button" disabled>⚡ 선택한 0장 압축 시작</button>
       <div class="go-note" id="goNote">사진을 불러오면 버튼이 활성화됩니다</div>
+      <div class="go-safety">🛡️ 원본 삭제 0% · 남길 사진만 압축 사본(ZIP)으로 저장</div>
     </div>
 
     <div class="progress" id="progressWrap" hidden>
@@ -477,6 +555,8 @@ const compressBtn = $('#compressBtn'), goNote = $('#goNote');
 const progressWrap = $('#progressWrap'), progressBar = $('#progressBar'), progressTxt = $('#progressTxt');
 const resultBox = $('#resultBox'), resultSummary = $('#resultSummary'), resultSub = $('#resultSub'), zipBtn = $('#zipBtn'), resList = $('#resList');
 const maxDimSel = $('#maxDim'), fmtSeg = $('#fmtSeg');
+const excludeStrip = $('#excludeStrip'), excludeToggle = $('#excludeToggle'), excludeTitle = $('#excludeTitle');
+const excludeCaret = $('#excludeCaret'), excludeBody = $('#excludeBody'), excludeList = $('#excludeList');
 const toastEl = $('#toast');
 
 function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
@@ -536,6 +616,7 @@ const state = {
   compressing: false,
   results: [],
   lastSaved: 0,
+  excludeOpen: true,
 };
 let idSeq = 0;
 
@@ -696,7 +777,7 @@ async function analyzePhoto(file){
     hash,
     probe: { webp: probeWebp, jpeg: probeJpeg },
     groupLabel: null, dup: false, isBest: false,
-    keep: true, autoKeep: true,
+    keep: true, autoKeep: true, locked: false,
     compressed: null,
     scale: sc,
   };
@@ -737,7 +818,7 @@ function computeGroupsAndRecommend(){
   }
   for (const p of ps){
     p.autoKeep = !(p.blurred || (p.dup && !p.isBest));
-    p.keep = p.autoKeep;
+    p.keep = p.locked ? true : p.autoKeep;
   }
   state.groupCount = gi;
 }
@@ -837,11 +918,12 @@ function cardHTML(p){
   if (p.isScreenshot) tags.push('<span class="tag shot">📱 스크린샷·문서</span>');
   if (!p.dup && !p.blurred && !p.isScreenshot) tags.push('<span class="tag ok">✓ 선명한 단독 컷</span>');
   if (done) tags.push('<span class="tag done">🗜️ 압축 완료</span>');
-  const cls = ['photo', p.keep ? 'keep' : 'drop', p.blurred ? 'is-blur' : '', p.isBest ? 'is-best' : ''].join(' ');
+  const cls = ['photo', p.keep ? 'keep' : 'drop', p.locked ? 'locked' : '', p.blurred ? 'is-blur' : '', p.isBest ? 'is-best' : ''].join(' ');
   return `<article class="${cls}" data-id="${p.id}">
     <div class="thumb">
       <img src="${p.url}" alt="${esc(p.name)}" loading="lazy" decoding="async">
-      <span class="statepill">${p.keep ? '남김 ✓' : '버리기 ✕'}</span>
+      <span class="lockpill">🔒 보호</span>
+      <span class="statepill">${p.keep ? (p.locked ? '🔒 보호 ✓' : '남김 ✓') : '버리기 ✕'}</span>
     </div>
     <div class="pbody">
       <div class="pname" title="${esc(p.name)}">${esc(p.name)}</div>
@@ -849,7 +931,8 @@ function cardHTML(p){
       <div class="tags">${tags.join('')}</div>
       <div class="skill ${p.blurred ? 'low' : ''}"><span>선명도</span><div class="meter"><i style="width:${sharpnessPct(p.sharpness)}%"></i></div><b>${Math.round(p.sharpness)}</b></div>
       <div class="pest">${pestText(p)}</div>
-      <button type="button" class="keepbtn ${p.keep ? '' : 'off'}" data-toggle="${p.id}" aria-pressed="${p.keep}">${p.keep ? '남기기 ✓' : '버리기 ✕'}</button>
+      <button type="button" class="keepbtn ${p.keep ? '' : 'off'}" data-toggle="${p.id}" aria-pressed="${p.keep}"${p.locked ? ' title="🔒 보호 중 — 해제 후 바꿀 수 있어요"' : ''}>${p.keep ? '남기기 ✓' : '버리기 ✕'}</button>
+      <button type="button" class="lockbtn ${p.locked ? 'on' : ''}" data-lock="${p.id}" aria-pressed="${!!p.locked}">${p.locked ? '🔒 보호됨 · 해제' : '🔒 보호'}</button>
     </div>
   </article>`;
 }
@@ -888,13 +971,21 @@ function updateCard(p){
   if (!el) return;
   el.classList.toggle('keep', p.keep);
   el.classList.toggle('drop', !p.keep);
+  el.classList.toggle('locked', !!p.locked);
   const pill = el.querySelector('.statepill');
-  if (pill) pill.textContent = p.keep ? '남김 ✓' : '버리기 ✕';
+  if (pill) pill.textContent = p.keep ? (p.locked ? '🔒 보호 ✓' : '남김 ✓') : '버리기 ✕';
   const btn = el.querySelector('.keepbtn');
   if (btn){
     btn.textContent = p.keep ? '남기기 ✓' : '버리기 ✕';
     btn.classList.toggle('off', !p.keep);
     btn.setAttribute('aria-pressed', String(p.keep));
+    if (p.locked) btn.title = '🔒 보호 중 — 해제 후 바꿀 수 있어요'; else btn.removeAttribute('title');
+  }
+  const lb = el.querySelector('.lockbtn');
+  if (lb){
+    lb.textContent = p.locked ? '🔒 보호됨 · 해제' : '🔒 보호';
+    lb.classList.toggle('on', !!p.locked);
+    lb.setAttribute('aria-pressed', String(!!p.locked));
   }
   const pest = el.querySelector('.pest');
   if (pest) pest.textContent = pestText(p);
@@ -980,6 +1071,54 @@ function renderAll(){
   updateEstimateSummary();
   updateCompressControls();
   updateStats(false);
+  renderExcludeStrip();
+}
+
+/* ════════════════════ 제외 목록 최종 확인 스트립 ════════════════════ */
+function excludeReason(p){
+  const blur = p.blurred;
+  const dup = p.dup && !p.isBest;
+  if (blur && dup) return { cls: 'both', text: '흔들림 + 중복' };
+  if (blur) return { cls: 'blur', text: '흔들림' };
+  if (dup) return { cls: 'dup', text: '중복' };
+  return { cls: 'manual', text: '직접 제외' };
+}
+
+function renderExcludeStrip(){
+  if (!state.photos.length){
+    excludeStrip.hidden = true;
+    excludeList.innerHTML = '';
+    return;
+  }
+  excludeStrip.hidden = false;
+  const excluded = state.photos.filter(p => !p.keep);
+  excludeStrip.classList.toggle('zero', excluded.length === 0);
+  if (!excluded.length){
+    excludeTitle.textContent = '✅ 제외된 사진 0장 — 모든 사진이 남기기 상태예요';
+    excludeCaret.hidden = true;
+    excludeToggle.disabled = true;
+    excludeToggle.setAttribute('aria-expanded', 'false');
+    excludeBody.hidden = true;
+    excludeList.innerHTML = '';
+    return;
+  }
+  excludeToggle.disabled = false;
+  excludeCaret.hidden = false;
+  excludeTitle.innerHTML = `⚠️ AI가 제외한 사진 <b>${excluded.length}장</b> — 혹시 중요한 사진이 있나요?`;
+  excludeToggle.setAttribute('aria-expanded', String(state.excludeOpen));
+  excludeBody.hidden = !state.excludeOpen;
+  excludeCaret.textContent = state.excludeOpen ? '접기 ▴' : '펼쳐서 확인 ▾';
+  excludeList.innerHTML = excluded.map(p => {
+    const r = excludeReason(p);
+    return `<div class="ex-item" data-ex="${p.id}">
+      <div class="ex-thumb"><img src="${p.url}" alt="${esc(p.name)}" loading="lazy" decoding="async"></div>
+      <div class="ex-info">
+        <div class="ex-name" title="${esc(p.name)}">${esc(p.name)}</div>
+        <span class="ex-reason ${r.cls}">${r.text}</span>
+      </div>
+      <button type="button" class="ex-reback" data-reback="${p.id}">↩️ 다시 남기기</button>
+    </div>`;
+  }).join('');
 }
 
 /* ════════════════════ 압축 초기화 / 토글 ════════════════════ */
@@ -1012,19 +1151,57 @@ function toggleKeep(id){
   if (state.compressing || state.busy) return;
   const p = state.photos.find(x => x.id === id);
   if (!p) return;
+  if (p.locked && p.keep){
+    toast('🔒 보호 중인 사진이에요 — 버리려면 먼저 보호를 해제하세요');
+    return;
+  }
   p.keep = !p.keep;
   invalidateCompression();
   if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
   renderFolderTabs();
   updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  renderExcludeStrip();
+}
+
+function lockPhoto(id){
+  if (state.compressing || state.busy) return;
+  const p = state.photos.find(x => x.id === id);
+  if (!p) return;
+  p.locked = !p.locked;
+  if (p.locked && !p.keep){
+    p.keep = true;
+    invalidateCompression();
+  }
+  if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
+  renderFolderTabs();
+  updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  renderExcludeStrip();
+  toast(p.locked ? '🔒 보호 켜짐 — 추천 정리를 적용해도 항상 남기기로 유지돼요' : '🔓 보호 해제 — 이제 자유롭게 바꿀 수 있어요');
+}
+
+function restorePhoto(id){
+  if (state.compressing || state.busy) return;
+  const p = state.photos.find(x => x.id === id);
+  if (!p || p.keep) return;
+  p.keep = true;
+  invalidateCompression();
+  if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
+  renderFolderTabs();
+  updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+  renderExcludeStrip();
+  toast(`↩️ ${p.name} 다시 남김 — 압축 대상에 포함했어요`);
 }
 
 function applyRecommendation(){
   if (state.compressing || state.busy || !state.photos.length) return;
   invalidateCompression();
-  for (const p of state.photos) p.keep = p.autoKeep;
+  let lockedKept = 0;
+  for (const p of state.photos){
+    if (p.locked){ p.keep = true; lockedKept++; }
+    else p.keep = p.autoKeep;
+  }
   renderAll();
-  toast('추천 정리 적용 — 흔들림·중복 비추천 컷을 버리기로 선택했어요');
+  toast(`추천 정리 적용 — 흔들림·중복 비추천 컷을 버리기로 선택했어요${lockedKept ? ` · 🔒 보호 ${lockedKept}장은 그대로 유지` : ''}`);
 }
 function keepAll(){
   if (state.compressing || state.busy || !state.photos.length) return;
@@ -1788,9 +1965,21 @@ folderTabs.addEventListener('click', (e) => {
 });
 
 photoGrid.addEventListener('click', (e) => {
+  const lockBtn = e.target.closest('[data-lock]');
+  if (lockBtn){ lockPhoto(Number(lockBtn.dataset.lock)); return; }
   const btn = e.target.closest('[data-toggle]');
   if (!btn) return;
   toggleKeep(Number(btn.dataset.toggle));
+});
+
+excludeToggle.addEventListener('click', () => {
+  state.excludeOpen = !state.excludeOpen;
+  renderExcludeStrip();
+});
+excludeStrip.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-reback]');
+  if (!b) return;
+  restorePhoto(Number(b.dataset.reback));
 });
 
 document.querySelectorAll('.qcard').forEach(card => {
@@ -1839,7 +2028,7 @@ window.__pc = {
       photos: state.photos.map(p => ({
         id: p.id, name: p.name, size: p.size, w: p.w, h: p.h,
         sharpness: p.sharpness, blurred: p.blurred, dup: p.dup, group: p.groupLabel,
-        isBest: p.isBest, autoKeep: p.autoKeep, keep: p.keep, isShot: p.isScreenshot,
+        isBest: p.isBest, autoKeep: p.autoKeep, keep: p.keep, locked: !!p.locked, isShot: p.isScreenshot,
         est: estSize(p), comp: p.compressed ? p.compressed.size : null,
         compName: p.compressed ? p.compressed.name : null,
         probe: p.probe,
