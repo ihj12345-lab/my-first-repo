@@ -458,10 +458,10 @@
 const MB = 1048576;
 const ANALYSIS_MAX = 384;
 const BLUR_THRESHOLD = 45;          // Laplacian 분산이 이 값 미만이면 '흔들림 의심'
-const CALIB_WEBP = 0.85;            // 예상 용량 보정 계수
-const CALIB_JPEG = 0.85;
-const WEBP_Q = { 85: 1.45, 75: 1.00, 60: 0.62 };
-const JPEG_Q = { 85: 1.35, 75: 1.00, 60: 0.62 };
+const CALIB_WEBP = 0.75;            // 원본 해상도 크롭 프로브 → 실제 용량 보정 계수
+const CALIB_JPEG = 0.87;
+const WEBP_Q = { 85: 1.40, 75: 1.00, 60: 0.86 };
+const JPEG_Q = { 85: 1.35, 75: 1.00, 60: 0.76 };
 const IMG_RE = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
 
 const $ = (s) => document.querySelector(s);
@@ -644,6 +644,26 @@ function detectScreenshot(file, w, h){
   return false;
 }
 
+async function probeCropSize(bmp, w, h, type){
+  const cw = Math.min(512, w), ch = Math.min(384, h);
+  const maxX = w - cw, maxY = h - ch;
+  const patches = (maxX <= 0 && maxY <= 0)
+    ? [[0, 0]]
+    : [[Math.round(maxX / 2), Math.round(maxY / 2)], [Math.round(maxX * 0.18), Math.round(maxY * 0.22)]];
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const x = c.getContext('2d');
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  let total = 0;
+  for (const pat of patches){
+    x.drawImage(bmp, pat[0], pat[1], cw, ch, 0, 0, cw, ch);
+    const b = await toBlobAsync(c, type, 0.75);
+    if (!b || b.type !== type) return 0;
+    total += b.size;
+  }
+  const avg = total / patches.length;
+  return Math.round(avg * (w * h) / (cw * ch));
+}
+
 async function analyzePhoto(file){
   const bmp = await loadBitmap(file);
   const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
@@ -656,10 +676,11 @@ async function analyzePhoto(file){
   ctx.drawImage(bmp, 0, 0, aw, ah);
   const sharpness = laplacianVariance(ctx, aw, ah);
   const hash = computeHashes(c);
-  const pw = await toBlobAsync(c, 'image/webp', 0.75);
-  const pj = await toBlobAsync(c, 'image/jpeg', 0.75);
-  const probeWebp = (pw && pw.type === 'image/webp') ? pw.size : (pj ? Math.round(pj.size * 0.72) : 0);
-  const probeJpeg = pj ? pj.size : (pw ? Math.round(pw.size * 1.38) : 0);
+  // 원본 해상도 크롭(512×384)을 q75로 인코딩해 전체 용량을 추정 (실제 압축 용량과 비슷한 비트레이트 반영)
+  const probeWebpRaw = await probeCropSize(bmp, w, h, 'image/webp');
+  const probeJpegRaw = await probeCropSize(bmp, w, h, 'image/jpeg');
+  const probeWebp = probeWebpRaw > 0 ? probeWebpRaw : (probeJpegRaw > 0 ? Math.round(probeJpegRaw * 0.55) : 0);
+  const probeJpeg = probeJpegRaw > 0 ? probeJpegRaw : (probeWebpRaw > 0 ? Math.round(probeWebpRaw * 1.6) : 0);
   if (bmp.close) bmp.close();
   const url = URL.createObjectURL(file);
   return {
@@ -729,14 +750,12 @@ function estSize(p){
   const sig = currentSig();
   if (p.compressed && p.compressed.sig === sig) return p.compressed.size;
   const sc = targetScaleFor(p);
-  const px = p.w * p.h * sc * sc;
-  const probePx = Math.max(1, p.aw * p.ah);
   const probe = state.settings.format === 'webp' ? p.probe.webp : p.probe.jpeg;
   const qf = state.settings.format === 'webp' ? WEBP_Q[state.settings.quality] : JPEG_Q[state.settings.quality];
   let est;
   if (probe > 0){
     const calib = state.settings.format === 'webp' ? CALIB_WEBP : CALIB_JPEG;
-    est = probe * (px / probePx) * qf * calib;
+    est = probe * sc * sc * qf * calib;
   } else {
     est = p.size * 0.4 * qf;
   }
@@ -1598,18 +1617,82 @@ function canvasToFile(canvas, name, type, q){
     canvas.toBlob(b => b ? res(new File([b], name, { type })) : rej(new Error('toBlob 실패')), type, q);
   });
 }
+function renderMemoShot(W, H){
+  const c = newCanvas(W, H), x = c.getContext('2d');
+  let g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#dfe7f5'); g.addColorStop(1, '#eef1f8');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // 상태바
+  x.fillStyle = '#111827'; x.textBaseline = 'middle';
+  x.font = `800 ${Math.round(W * 0.045)}px -apple-system, "Malgun Gothic", sans-serif`;
+  x.fillText('9:41', W * 0.07, H * 0.022);
+  for (let i = 0; i < 4; i++){
+    x.fillRect(W * 0.75 + i * W * 0.018, H * 0.028 - i * W * 0.007, W * 0.012, W * 0.012 + i * W * 0.007);
+  }
+  x.strokeStyle = '#111827'; x.lineWidth = 4; rr(x, W * 0.85, H * 0.013, W * 0.08, W * 0.034, 7); x.stroke();
+  x.fillStyle = '#111827'; rr(x, W * 0.856, H * 0.0155, W * 0.064, W * 0.029, 5); x.fill();
+  x.fillRect(W * 0.935, H * 0.022, W * 0.007, W * 0.017);
+  // 앱 헤더
+  x.fillStyle = '#1e2a5a'; rr(x, W * 0.05, H * 0.05, W * 0.9, H * 0.1, 40); x.fill();
+  x.fillStyle = '#a7f3d0'; x.font = `800 ${Math.round(W * 0.03)}px sans-serif`;
+  x.fillText('2026년 12월 21일 월요일', W * 0.085, H * 0.074);
+  x.fillStyle = '#ffffff'; x.font = `900 ${Math.round(W * 0.06)}px sans-serif`;
+  x.fillText('📸 사진 정리 메모', W * 0.085, H * 0.113);
+  // 메모 카드
+  const cards = [
+    ['오늘의 할 일', ['□ 흔들린 사진 골라내기', '□ 중복 사진 베스트샷만 남기기', '□ 용량 50% 줄여서 백업', '□ 다운로드 폴더 정리하기'], '#4f46e5'],
+    ['여행 사진 정리 팁', ['· 노을 사진은 3장 중 1장만 남기기', '· 야경은 흔들림이 없어야 선명', '· 스크린샷은 문서 폴더로 분리', '· 압축은 WebP 75% 균형 추천'], '#0f9d63'],
+    ['이번 주 카페 영수증', ['아메리카노 4,500원', '크루아상 5,200원', '카페라떼 5,000원', '합계 14,700원'], '#d97706']
+  ];
+  let cy = H * 0.168; const ch = H * 0.148;
+  cards.forEach((cd) => {
+    x.fillStyle = 'rgba(30,40,90,.10)'; rr(x, W * 0.06 + 10, cy + 12, W * 0.88, ch, 36); x.fill();
+    x.fillStyle = cd[2] === '#d97706' ? '#fff7d6' : '#ffffff'; rr(x, W * 0.06, cy, W * 0.88, ch, 36); x.fill();
+    x.strokeStyle = 'rgba(30,40,90,.12)'; x.lineWidth = 4; rr(x, W * 0.06, cy, W * 0.88, ch, 36); x.stroke();
+    x.fillStyle = '#1e2a5a'; x.font = `900 ${Math.round(W * 0.048)}px sans-serif`;
+    x.fillText(cd[0], W * 0.1, cy + ch * 0.22);
+    x.fillStyle = '#374151'; x.font = `600 ${Math.round(W * 0.036)}px sans-serif`;
+    cd[1].forEach((ln, li) => x.fillText(ln, W * 0.1, cy + ch * (0.42 + li * 0.155)));
+    x.fillStyle = cd[2]; x.beginPath(); x.arc(W * 0.89, cy + ch * 0.22, W * 0.016, 0, Math.PI * 2); x.fill();
+    cy += ch + H * 0.02;
+  });
+  // 사진 미리보기 스트립
+  const sy = cy + H * 0.012, sh = H * 0.112;
+  const grads = [['#ff9a5a', '#7b2d6b'], ['#0d1738', '#4a3c86'], ['#f7f4ee', '#c9742a']];
+  for (let i = 0; i < 3; i++){
+    const sx = W * 0.06 + i * (W * 0.3);
+    let pg = x.createLinearGradient(sx, sy, sx + W * 0.28, sy + sh);
+    pg.addColorStop(0, grads[i][0]); pg.addColorStop(1, grads[i][1]);
+    x.fillStyle = pg; rr(x, sx, sy, W * 0.28, sh, 28); x.fill();
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = `800 ${Math.round(W * 0.026)}px sans-serif`;
+    x.fillText(['노을', '야경', '카페'][i], sx + W * 0.03, sy + sh * 0.82);
+  }
+  // 하단 요약바 + 홈 인디케이터
+  x.fillStyle = '#1e2a5a'; rr(x, W * 0.06, H * 0.82, W * 0.88, H * 0.085, 40); x.fill();
+  x.fillStyle = '#a7f3d0'; x.font = `900 ${Math.round(W * 0.042)}px sans-serif`;
+  x.fillText('폴더별 정리 완료 · 6장 · 약 3.8 MB 확보', W * 0.1, H * 0.862);
+  x.fillStyle = 'rgba(255,255,255,.6)'; x.font = `600 ${Math.round(W * 0.028)}px sans-serif`;
+  x.fillText('탭해서 폴더별로 확인해 보세요', W * 0.1, H * 0.885);
+  x.fillStyle = '#111827'; rr(x, W * 0.33, H * 0.975, W * 0.34, W * 0.012, 10); x.fill();
+  x.fillStyle = '#111827';
+  for (let i = 0; i < 5; i++){
+    x.beginPath(); x.arc(W * (0.14 + i * 0.18), H * 0.94, W * 0.02, 0, Math.PI * 2); x.fill();
+  }
+  return c;
+}
+
 async function makeSampleFiles(){
-  const W = 1600, H = 1200;
+  const W = 2400, H = 1800;
   const beach = renderBeach(W, H);
   const city = renderCity(W, H);
-  const cafe = renderCafe(W, H);
+  const memo = renderMemoShot(1170, 2532);
   const out = [];
-  out.push(await canvasToFile(beach, 'sunset_beach_best.jpg', 'image/jpeg', 0.94));
-  out.push(await canvasToFile(makeShaken(beach, 20, 6, 7), 'sunset_beach_shaken.jpg', 'image/jpeg', 0.94));
-  out.push(await canvasToFile(makeDupVariant(beach, 1.04, 0.8, 'rgba(255,240,220,0.05)'), 'sunset_beach_dup.jpg', 'image/jpeg', 0.94));
-  out.push(await canvasToFile(city, 'city_night_best.jpg', 'image/jpeg', 0.94));
-  out.push(await canvasToFile(makeShaken(city, 22, -6, 7), 'city_night_shaken.jpg', 'image/jpeg', 0.94));
-  out.push(await canvasToFile(makeDupVariant(cafe, 1.0, 0, 'rgba(0,0,0,0)'), 'cafe_flatlay.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(beach, 'sunset_beach_best.jpg', 'image/jpeg', 0.97));
+  out.push(await canvasToFile(makeShaken(beach, 28, 8, 9), 'sunset_beach_shaken.jpg', 'image/jpeg', 0.97));
+  out.push(await canvasToFile(makeDupVariant(beach, 1.04, 1.1, 'rgba(255,240,220,0.05)'), 'sunset_beach_dup.jpg', 'image/jpeg', 0.97));
+  out.push(await canvasToFile(city, 'city_night_best.jpg', 'image/jpeg', 0.97));
+  out.push(await canvasToFile(makeShaken(city, 30, -8, 9), 'city_night_shaken.jpg', 'image/jpeg', 0.97));
+  out.push(await canvasToFile(memo, 'memo_app_screenshot.jpg', 'image/jpeg', 0.97));
   return out;
 }
 
@@ -1619,7 +1702,7 @@ async function runSample(){
   setDropBusy(true);
   statusWrap.hidden = false;
   statusBar.style.width = '30%';
-  statusText.textContent = '✨ 예시 사진 6장을 기기 안에서 만들고 있어요… (선명·흔들림·중복)';
+  statusText.textContent = '✨ 예시 사진 6장을 기기 안에서 만들고 있어요… (선명·흔들림·중복·스크린샷)';
   await new Promise(r => setTimeout(r, 30));
   try {
     const files = await makeSampleFiles();
