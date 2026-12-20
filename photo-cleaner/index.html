@@ -1,0 +1,1771 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="흔들린 사진·중복 사진을 기기 안에서 자동으로 찾아 정리하고 용량을 한 번에 압축하는 무료 웹앱. 사진은 서버로 전송되지 않습니다." />
+<link rel="icon" href="data:," />
+<title>📸 AI 사진 정리·용량 압축 — 기기 안에서 100% 처리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#f0f2f8; --surface:#ffffff; --surface2:#f6f7fb; --ink:#141827; --muted:#5c6478;
+    --line:#dfe2ec; --brand:#4f46e5; --brand2:#7c3aed; --brand-soft:#e8e6ff;
+    --green:#0f9d63; --green-d:#0b7a4d; --green-soft:#dcfce9;
+    --amber:#d97706; --amber-soft:#fff1d6; --red:#dc2626; --red-soft:#ffe6e6;
+    --blue:#0369a1; --blue-soft:#e0f2fe; --radius:18px;
+    --shadow:0 10px 30px rgba(20,24,60,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0e111a; --surface:#171c29; --surface2:#1f2536; --ink:#f1f3f8; --muted:#a3adbf;
+      --line:#2b3347; --brand:#7c7bff; --brand2:#a78bfa; --brand-soft:#282a55;
+      --green:#27c486; --green-d:#27c486; --green-soft:#123326;
+      --amber:#ffb454; --amber-soft:#3b2b12; --red:#ff6b6f; --red-soft:#42201f;
+      --blue:#5bb8f5; --blue-soft:#122c42;
+      --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),20px)}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  a{color:var(--brand)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 14px 56px}
+  .hide{display:none!important}
+
+  /* ── header ── */
+  header{background:
+      radial-gradient(900px 340px at 88% -30%, rgba(124,58,237,.55), transparent 62%),
+      radial-gradient(700px 300px at 5% 110%, rgba(14,157,99,.35), transparent 60%),
+      linear-gradient(135deg,#131936 0%,#1b2350 55%,#251a4d 100%);
+    color:#fff;position:relative;overflow:hidden}
+  .head-in{max-width:1080px;margin:0 auto;padding:30px 16px 34px;position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;gap:6px;background:#a7f3d0;color:#053b26;font-weight:800;font-size:12.5px;
+    padding:6px 12px;border-radius:999px;letter-spacing:-.01em}
+  h1{font-size:clamp(27px,5.4vw,44px);line-height:1.17;margin:14px 0 10px;letter-spacing:-.025em}
+  h1 .hl{color:#a7f3d0}
+  .sub{color:#c9d1e6;font-size:15.5px;line-height:1.65;margin:0;max-width:680px}
+  .sub b{color:#fff}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .step{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 13px 7px 7px;font-size:13.5px;font-weight:600}
+  .step b{width:25px;height:25px;border-radius:50%;background:#a7f3d0;color:#053b26;display:grid;place-items:center;font-size:13px}
+
+  /* ── live HUD ── */
+  .hud{position:sticky;top:0;z-index:80;
+    background:linear-gradient(100deg,#075e3f 0%,#0f9d63 48%,#17b877 100%);
+    color:#fff;box-shadow:0 8px 22px rgba(5,66,44,.28)}
+  .hud-in{max-width:1080px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .hud-left{display:flex;align-items:center;gap:10px;min-width:0}
+  .hud-ico{font-size:22px;line-height:1;flex:0 0 auto}
+  .hud-line{font-size:clamp(15.5px,3.9vw,21px);font-weight:800;letter-spacing:-.02em;line-height:1.25;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hud-line b{font-size:1.16em;font-weight:900}
+  .hud-line span{opacity:.95}
+  .hud-sub{font-size:12px;opacity:.9;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72vw}
+  .hud-priv{flex:0 0 auto;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;white-space:nowrap}
+  .hud.bump .hud-line{animation:bump .38s ease}
+  @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+  @media(max-width:640px){ .hud-priv{display:none} }
+
+  /* ── ad slot (과실비율 앱과 동일 콘셉트) ── */
+  .ad{margin:16px 0 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+    color:var(--muted);text-align:center;padding:14px 16px;font-size:13px;line-height:1.55}
+  .ad .ad-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
+    border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-bottom:6px;color:var(--muted)}
+  .ad strong{color:var(--ink);display:block;font-size:15px}
+  .ad-top{margin-top:16px}
+  .ad-bottom{margin-top:20px}
+
+  /* ── cards ── */
+  section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-top:16px;scroll-margin-top:84px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-no{font-weight:900;color:var(--brand);font-size:14px;letter-spacing:.02em}
+  h2{font-size:20px;margin:0;letter-spacing:-.015em}
+  .hint{color:var(--muted);font-size:13.5px;line-height:1.65;margin:4px 0 14px}
+  .hint b{color:var(--ink)}
+
+  .disclaimer{margin-top:16px;background:var(--surface);border:1.5px solid var(--brand);
+    border-radius:14px;padding:13px 16px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .disclaimer b{color:var(--ink)}
+
+  /* ── drop zone ── */
+  .drop{border:2px dashed var(--line);border-radius:16px;background:var(--surface2);
+    padding:26px 16px 22px;text-align:center;transition:border-color .15s,background .15s}
+  .drop.over{border-color:var(--brand);background:var(--brand-soft)}
+  .drop-ico{font-size:38px;line-height:1}
+  .drop .big{font-size:16.5px;font-weight:800;margin:8px 0 4px}
+  .drop p{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.6}
+  .drop-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;
+    padding:11px 18px;font-weight:800;font-size:14.5px;background:var(--brand);color:#fff;text-decoration:none;
+    transition:transform .08s ease,filter .15s ease}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+  .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  .btn.sample{background:linear-gradient(100deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.3)}
+  .btn.green{background:var(--green);color:#fff}
+  .btn.zip{background:var(--green);color:#fff;min-height:42px;padding:10px 16px;font-size:14px}
+  .btn.small{min-height:38px;padding:8px 13px;font-size:13px;border-radius:10px;background:var(--brand);color:#fff}
+  .btn.big-cta{min-height:54px;padding:14px 24px;font-size:16.5px;border-radius:14px;width:100%;max-width:420px}
+  .btn.big-cta:not(:disabled){background:linear-gradient(100deg,var(--brand),var(--brand2));box-shadow:0 8px 20px rgba(79,70,229,.32)}
+  .privacy{font-size:12.5px;color:var(--green-d);font-weight:800;margin-top:13px;line-height:1.55}
+
+  .status{margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));transition:width .2s ease;border-radius:999px}
+  .status-txt{margin-top:8px;font-size:13px;color:var(--muted);font-weight:700;word-break:break-all}
+
+  .lib-bar{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+  .lib-bar b{color:var(--ink)}
+  .lib-actions{display:flex;gap:6px;flex-wrap:wrap}
+  .chipbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+    padding:7px 12px;font-size:12.5px;font-weight:800;min-height:36px}
+  .chipbtn:hover{border-color:var(--brand)}
+  .chipbtn.danger{color:var(--red)}
+
+  /* ── insight + folder tabs ── */
+  .insight{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;
+    font-size:13.5px;line-height:1.6;color:var(--muted);margin-bottom:12px}
+  .insight b{color:var(--ink)}
+  .insight .hlg{color:var(--green-d);font-weight:800}
+
+  .ftabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+  @media(max-width:860px){ .ftabs{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media(max-width:460px){ .ftabs{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .ftab{position:relative;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:16px;
+    padding:11px 11px 10px;display:flex;flex-direction:column;gap:3px;color:var(--ink);min-height:104px;
+    transition:border-color .15s,box-shadow .15s,transform .08s}
+  .ftab:hover{border-color:color-mix(in srgb,var(--fc) 55%,var(--line));transform:translateY(-1px)}
+  .ftab.on{border-color:var(--fc);background:var(--fcbg);box-shadow:0 0 0 3px color-mix(in srgb,var(--fc) 22%,transparent)}
+  .ftop{display:flex;justify-content:space-between;align-items:center;gap:4px}
+  .fic{width:34px;height:34px;border-radius:10px;background:var(--fcbg);color:var(--fc);
+    display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+  .ftab.on .fic{background:var(--surface)}
+  .fcount{font-size:19px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--fc);line-height:1}
+  .fcount small{font-size:11px;font-weight:800;color:var(--muted);margin-left:1px}
+  .flbl{font-size:13px;font-weight:800;line-height:1.3;letter-spacing:-.01em;margin-top:4px}
+  .fsub{font-size:11px;color:var(--muted);line-height:1.35;font-weight:600}
+  .ftab.on .fsub{color:var(--ink);opacity:.75}
+
+  /* ── photo grid ── */
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;font-size:14px;line-height:1.75;
+    background:var(--surface2);border-radius:14px;border:1px dashed var(--line)}
+  .empty b{color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+  @media(max-width:560px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} }
+  .photo{background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column;transition:border-color .15s,opacity .15s;animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .photo.keep{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+  .photo.drop{border-color:color-mix(in srgb,var(--red) 40%,var(--line));border-style:dashed}
+  .thumb{position:relative;background:#0c0f18;aspect-ratio:4/3;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .2s,opacity .2s}
+  .photo.drop .thumb img{filter:grayscale(.55) brightness(.72);opacity:.82}
+  .statepill{position:absolute;top:8px;right:8px;font-size:11.5px;font-weight:900;padding:4px 9px;border-radius:999px;
+    background:var(--green);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);letter-spacing:-.01em}
+  .photo.drop .statepill{background:#b91c1c}
+  .pbody{padding:10px 11px 11px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .pname{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pmeta{font-size:11.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 6px;line-height:1.5;white-space:nowrap}
+  .tag.best{background:var(--green-soft);color:var(--green-d)}
+  .tag.blur{background:var(--amber-soft);color:var(--amber)}
+  .tag.dup{background:var(--brand-soft);color:var(--brand)}
+  .tag.shot{background:var(--blue-soft);color:var(--blue)}
+  .tag.ok{background:var(--surface2);color:var(--muted)}
+  .tag.done{background:var(--green);color:#fff}
+  .skill{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);font-weight:700}
+  .skill .meter{flex:1;height:7px;border-radius:999px;background:var(--line);overflow:hidden}
+  .skill .meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34d399,#0f9d63)}
+  .skill.low .meter i{background:linear-gradient(90deg,#fbbf24,#ef4444)}
+  .skill b{font-variant-numeric:tabular-nums;color:var(--ink);font-size:11.5px;min-width:26px;text-align:right}
+  .skill.low b{color:var(--amber)}
+  .pest{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.45}
+  .photo.keep .pest{color:var(--green-d)}
+  .photo.drop .pest{color:var(--red)}
+  .keepbtn{margin-top:auto;border:1.5px solid var(--green);background:var(--green);color:#fff;border-radius:10px;
+    padding:8px 10px;font-size:13px;font-weight:800;min-height:40px}
+  .keepbtn.off{background:transparent;color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+  .keepbtn:active{transform:translateY(1px)}
+
+  /* ── settings ── */
+  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+  @media(max-width:560px){ .qgrid{grid-template-columns:1fr} }
+  .qcard{position:relative;display:flex;flex-direction:column;gap:3px;background:var(--surface2);
+    border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:74px}
+  .qcard input{position:absolute;opacity:0;pointer-events:none}
+  .qcard.on{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 20%,transparent)}
+  .qtop{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .qt{font-size:15px;font-weight:900}
+  .qpct{font-size:17px;font-weight:900;color:var(--brand);font-variant-numeric:tabular-nums}
+  .qd{font-size:12px;color:var(--muted);line-height:1.45;font-weight:600}
+  .qrec{position:absolute;top:-9px;right:12px;background:var(--green);color:#fff;font-size:10.5px;font-weight:900;
+    padding:2px 8px;border-radius:999px}
+  .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){ .opt-row{grid-template-columns:1fr} }
+  .opt{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+  .opt-lbl{font-size:12px;font-weight:800;color:var(--muted);display:block;margin-bottom:7px}
+  .seg{display:flex;gap:6px}
+  .seg button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;
+    padding:8px 8px;font-size:13.5px;font-weight:800;min-height:42px}
+  .seg button small{font-size:10.5px;font-weight:800;color:var(--muted);margin-left:3px}
+  .seg button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .seg button.on small{color:rgba(255,255,255,.85)}
+  select{width:100%;min-height:42px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:10px;padding:8px 10px;font:inherit;font-weight:700;font-size:13.5px}
+  .est-box{margin-top:13px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 30%,var(--line));
+    border-radius:14px;padding:13px 15px;font-size:13.5px;line-height:1.65;color:var(--ink)}
+  .est-main{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+  .est-main span{font-size:12.5px;font-weight:800;color:var(--muted)}
+  .est-main b{font-size:15.5px;font-variant-numeric:tabular-nums}
+  .est-main em{font-style:normal;color:var(--green-d);font-weight:900}
+  .est-sub{font-size:12.5px;color:var(--muted);margin-top:4px;font-weight:600}
+
+  /* ── compress / results ── */
+  .go-row{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .go-note{font-size:12.5px;color:var(--muted);font-weight:700;text-align:center;line-height:1.5}
+  .progress{margin-top:14px}
+  .result-box{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--green) 45%,var(--line));border-radius:16px;
+    background:var(--surface2);padding:14px}
+  .result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .result-head b{font-size:15px;display:block;line-height:1.4}
+  #resultSub{font-size:12.5px;color:var(--muted);font-weight:600}
+  .res-list{display:flex;flex-direction:column;gap:7px}
+  .res-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+  .res-info{min-width:0}
+  .res-info b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .res-info span{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+  .res-info span b{display:inline;font-size:12px;color:var(--ink)}
+  .res-info em{font-style:normal;font-weight:900;color:var(--green-d)}
+
+  /* ── notice / footer ── */
+  .notice{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:17px 20px;font-size:13px;color:var(--muted);line-height:1.75}
+  .notice b{color:var(--ink)}
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+  .features div{background:var(--surface2);border-radius:12px;padding:13px 14px}
+  .features b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:24px;line-height:1.75}
+  footer a{color:var(--muted);font-weight:700}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);z-index:200;background:#111827;color:#fff;
+    font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <span class="badge">🔒 100% 기기 내 처리 · 서버 전송 0% · 무료</span>
+    <h1>흔들린 사진·중복 사진<br><span class="hl">자동으로 골라내고</span> 용량까지</h1>
+    <p class="sub">인스타에서 화제인 AI 사진 정리 도구를 무료 웹앱으로 만들었어요. 사진을 올리면 <b>내 브라우저 안에서만</b> 흔들림·중복을 찾아 폴더처럼 분류하고, 베스트샷만 남겨 한 번에 압축해 드려요. 사진은 어디에도 전송·저장되지 않습니다.</p>
+    <div class="steps">
+      <span class="step"><b>1</b>사진 불러오기</span>
+      <span class="step"><b>2</b>자동 분류(폴더)</span>
+      <span class="step"><b>3</b>정리·압축 설정</span>
+      <span class="step"><b>4</b>압축·다운로드</span>
+    </div>
+  </div>
+</header>
+
+<div class="hud" id="hud">
+  <div class="hud-in">
+    <div class="hud-left">
+      <span class="hud-ico" aria-hidden="true">💾</span>
+      <div>
+        <div class="hud-line" aria-live="polite">확보/절약된 용량: <b id="savedVal">0 MB</b> <span id="savedPct">(-0%)</span></div>
+        <div class="hud-sub" id="hudDetail">사진을 불러오면 실시간으로 계산돼요</div>
+      </div>
+    </div>
+    <span class="hud-priv">🔒 서버 전송 0%</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="disclaimer" role="note">
+    <b>🔒 개인정보 안심 안내</b> — 모든 분석과 압축은 <b>내 기기(브라우저) 안에서만 실행됩니다.</b>
+    사진은 서버로 업로드·저장되지 않고, 인터넷 연결 없이도 동작해요. 원본 파일은 건드리지 않고 <b>압축된 사본</b>만 새로 내려받습니다.
+  </div>
+
+  <div class="ad ad-top" aria-label="광고 영역">
+    <span class="ad-tag">광고</span>
+    <strong>상단 배너 광고 자리</strong>
+    출시 시 애드센스·애드몹 배너가 여기에 노출됩니다
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="card" id="sec-upload">
+    <div class="sec-head"><span class="sec-no">STEP 1</span><h2>사진 불러오기</h2></div>
+    <p class="hint">여러 장을 한 번에 고르거나, 폴더째 끌어다 놓으세요. 휴대폰에서는 아래 버튼으로 갤러리에서 선택하면 돼요.</p>
+
+    <div class="drop" id="drop">
+      <div class="drop-ico" aria-hidden="true">🖼️</div>
+      <div class="big">여기에 사진을 끌어다 놓으세요</div>
+      <p>JPG · PNG · WebP · GIF · AVIF · 폴더 통째로 드래그 가능</p>
+      <div class="drop-btns">
+        <button class="btn" id="pickBtn" type="button">📁 사진 선택 (여러 장)</button>
+        <button class="btn ghost" id="folderBtn" type="button">🗂️ 폴더 선택</button>
+        <button class="btn sample" id="sampleBtn" type="button">✨ 예시 사진으로 먼저 체험하기</button>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <input type="file" id="folderInput" webkitdirectory multiple hidden>
+      <div class="privacy">🔒 사진은 업로드·저장되지 않아요 — 모든 분석과 압축은 내 기기(브라우저) 안에서만 실행됩니다 (서버 전송 0%)</div>
+    </div>
+
+    <div class="status" id="statusWrap" hidden>
+      <div class="bar"><i id="statusBar"></i></div>
+      <div class="status-txt" id="statusText">분석 중…</div>
+    </div>
+
+    <div class="lib-bar" id="libBar" hidden>
+      <div>불러온 사진 <b id="libCount">0</b>장 · 원본 총 <b id="libTotal">0 MB</b></div>
+      <div class="lib-actions">
+        <button class="chipbtn" id="recBtn" type="button">🎯 추천 정리 적용</button>
+        <button class="chipbtn" id="keepAllBtn" type="button">전체 남기기</button>
+        <button class="chipbtn danger" id="clearBtn" type="button">모두 비우기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card" id="sec-analyze">
+    <div class="sec-head"><span class="sec-no">STEP 2</span><h2>기기 내 자동 분류 — 폴더처럼 한눈에</h2></div>
+    <p class="hint">선명도(Laplacian 분산)와 8×8 해시로 <b>흔들림·중복</b>을 찾아 폴더 탭으로 묶었어요. <b>흔들림 의심</b> 사진과 <b>중복 중 베스트샷이 아닌 사진</b>은 기본으로 버리기 선택돼 있어요. 카드의 버튼으로 언제든 바꿀 수 있어요.</p>
+
+    <div class="insight" id="insight">사진을 불러오면 분석 요약이 여기에 나와요.</div>
+
+    <div class="ftabs" id="folderTabs" role="tablist" aria-label="사진 폴더 분류"></div>
+
+    <div class="empty" id="analyzeEmpty">사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진으로 먼저 체험해 보세요.</b></div>
+    <div class="grid" id="photoGrid"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card" id="sec-settings">
+    <div class="sec-head"><span class="sec-no">STEP 3</span><h2>화질 유지 일괄 압축 설정</h2></div>
+    <p class="hint">품질·포맷·최대 해상도를 고르면 <b>예상 절약 용량</b>이 바로 다시 계산돼요. 설정을 바꾸면 위의 실시간 카운터에도 즉시 반영됩니다.</p>
+
+    <div class="qgrid" role="radiogroup" aria-label="압축 품질">
+      <label class="qcard" data-q="85">
+        <input type="radio" name="q" value="85">
+        <span class="qtop"><b class="qt">고화질</b><span class="qpct">85%</span></span>
+        <span class="qd">거의 구분 없는 원본급 화질 · 보관용</span>
+      </label>
+      <label class="qcard on" data-q="75">
+        <input type="radio" name="q" value="75" checked>
+        <span class="qrec">추천</span>
+        <span class="qtop"><b class="qt">균형</b><span class="qpct">75%</span></span>
+        <span class="qd">용량 대비 화질이 가장 좋은 균형점</span>
+      </label>
+      <label class="qcard" data-q="60">
+        <input type="radio" name="q" value="60">
+        <span class="qtop"><b class="qt">초경량</b><span class="qpct">60%</span></span>
+        <span class="qd">SNS 공유·전송용 초경량</span>
+      </label>
+    </div>
+
+    <div class="opt-row">
+      <div class="opt">
+        <span class="opt-lbl">저장 포맷</span>
+        <div class="seg" id="fmtSeg">
+          <button type="button" data-fmt="webp" class="on">WebP <small>추천</small></button>
+          <button type="button" data-fmt="jpeg">JPEG <small>호환</small></button>
+        </div>
+      </div>
+      <div class="opt">
+        <label class="opt-lbl" for="maxDim">최대 해상도 (긴 변 기준)</label>
+        <select id="maxDim">
+          <option value="0" selected>원본 해상도 유지</option>
+          <option value="2048">긴 변 2048px</option>
+          <option value="1600">긴 변 1600px</option>
+          <option value="1080">긴 변 1080px</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="est-box" id="estBox">사진을 불러오면 선택한 설정 기준으로 <b>예상 절약 용량</b>이 여기에 표시돼요.</div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="card" id="sec-compress">
+    <div class="sec-head"><span class="sec-no">STEP 4</span><h2>일괄 압축 &amp; 다운로드</h2></div>
+    <p class="hint">남기기로 선택한 사진만 브라우저 Canvas로 즉시 압축해요. 원본 파일은 그대로 있고, 압축된 <b>사본</b>을 개별 또는 ZIP으로 한 번에 내려받습니다.</p>
+
+    <div class="go-row">
+      <button class="btn big-cta" id="compressBtn" type="button" disabled>⚡ 선택한 0장 압축 시작</button>
+      <div class="go-note" id="goNote">사진을 불러오면 버튼이 활성화됩니다</div>
+    </div>
+
+    <div class="progress" id="progressWrap" hidden>
+      <div class="bar"><i id="progressBar"></i></div>
+      <div class="status-txt" id="progressTxt">압축 중…</div>
+    </div>
+
+    <div class="result-box" id="resultBox" hidden>
+      <div class="result-head">
+        <div>
+          <b id="resultSummary">-</b>
+          <span id="resultSub"></span>
+        </div>
+        <button class="btn zip" id="zipBtn" type="button">📦 ZIP 한 번에 다운로드</button>
+      </div>
+      <div class="res-list" id="resList"></div>
+    </div>
+  </section>
+
+  <div class="ad ad-bottom" aria-label="광고 영역">
+    <span class="ad-tag">광고</span>
+    <strong>하단 배너 광고 자리</strong>
+    결과를 확인한 직후라 노출·클릭률이 가장 높은 위치입니다
+  </div>
+
+  <div class="notice">
+    <b>꼭 알아두세요.</b> 이 앱은 시범 버전이에요. 흔들림(Laplacian 분산)·중복(8×8 평균·차분 해시)·스크린샷(세로 비율·파일명)
+    판정은 기기 안 픽셀 분석에 기반한 <b>참고용 추정</b>이라, 사진에 따라 다르게 보일 수 있어요. 중요한 사진은 다운로드 전에 꼭 확인하세요.
+    압축은 원본을 수정·삭제하지 않고 새 사본 파일만 만들어 냅니다.
+
+    <div class="features">
+      <div><b>🔒 100% 기기 내 처리</b>사진은 서버로 전송·저장되지 않아요. 분석·압축·ZIP 생성 모두 브라우저 메모리 안에서 실행됩니다.</div>
+      <div><b>🧠 자동 분류 원리</b>선명도 점수와 해시로 흔들림·중복·스크린샷을 추정해 폴더 탭으로 묶어 한눈에 보여줘요.</div>
+      <div><b>💾 원본 보존</b>원본 파일은 그대로 두고, 압축된 사본만 새로 내려받아요. ZIP도 외부 라이브러리 없이 직접 생성합니다.</div>
+    </div>
+  </div>
+
+  <footer>📸 AI 사진 정리·용량 압축 · 시범 버전 · 100% 브라우저 내 처리<br>
+    사진은 기기 밖으로 나가지 않습니다 · <a href="../car-fault/">교통사고 과실비율 계산기 →</a></footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ════════════════════ 상수 / 유틸 ════════════════════ */
+const MB = 1048576;
+const ANALYSIS_MAX = 384;
+const BLUR_THRESHOLD = 45;          // Laplacian 분산이 이 값 미만이면 '흔들림 의심'
+const CALIB_WEBP = 0.85;            // 예상 용량 보정 계수
+const CALIB_JPEG = 0.85;
+const WEBP_Q = { 85: 1.45, 75: 1.00, 60: 0.62 };
+const JPEG_Q = { 85: 1.35, 75: 1.00, 60: 0.62 };
+const IMG_RE = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
+
+const $ = (s) => document.querySelector(s);
+const hud = $('#hud'), savedVal = $('#savedVal'), savedPct = $('#savedPct'), hudDetail = $('#hudDetail');
+const dropEl = $('#drop'), fileInput = $('#fileInput'), folderInput = $('#folderInput');
+const pickBtn = $('#pickBtn'), folderBtn = $('#folderBtn'), sampleBtn = $('#sampleBtn');
+const statusWrap = $('#statusWrap'), statusBar = $('#statusBar'), statusText = $('#statusText');
+const libBar = $('#libBar'), libCount = $('#libCount'), libTotal = $('#libTotal');
+const recBtn = $('#recBtn'), keepAllBtn = $('#keepAllBtn'), clearBtn = $('#clearBtn');
+const insightEl = $('#insight'), folderTabs = $('#folderTabs'), analyzeEmpty = $('#analyzeEmpty'), photoGrid = $('#photoGrid');
+const estBox = $('#estBox');
+const compressBtn = $('#compressBtn'), goNote = $('#goNote');
+const progressWrap = $('#progressWrap'), progressBar = $('#progressBar'), progressTxt = $('#progressTxt');
+const resultBox = $('#resultBox'), resultSummary = $('#resultSummary'), resultSub = $('#resultSub'), zipBtn = $('#zipBtn'), resList = $('#resList');
+const maxDimSel = $('#maxDim'), fmtSeg = $('#fmtSeg');
+const toastEl = $('#toast');
+
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function fmtSize(b){
+  if (b === undefined || b === null || isNaN(b)) return '-';
+  if (b >= 1073741824) return (b/1073741824).toFixed(2)+' GB';
+  if (b >= MB) return (b/MB).toFixed(2)+' MB';
+  if (b >= 1024) return Math.max(1, Math.round(b/1024))+' KB';
+  return Math.round(b)+' B';
+}
+function fmtSaved(b){
+  if (!b || b <= 0) return '0 MB';
+  const mb = b/MB;
+  if (mb >= 100) return mb.toFixed(0)+' MB';
+  if (mb >= 10) return mb.toFixed(1)+' MB';
+  return mb.toFixed(2)+' MB';
+}
+function isImageFile(f){ return !!f && ((f.type && f.type.indexOf('image/') === 0) || IMG_RE.test(f.name || '')); }
+function toBlobAsync(canvas, type, q){
+  return new Promise(res => { try { canvas.toBlob(b => res(b), type, q); } catch(e){ res(null); } });
+}
+function loadBitmap(file){
+  if ('createImageBitmap' in window){
+    return createImageBitmap(file, { imageOrientation: 'from-image' })
+      .catch(() => createImageBitmap(file))
+      .catch(() => loadViaImg(file));
+  }
+  return loadViaImg(file);
+}
+function loadViaImg(file){
+  return new Promise((res, rej) => {
+    const img = new Image();
+    const u = URL.createObjectURL(file);
+    img.onload = () => { res(img); };
+    img.onerror = (e) => { URL.revokeObjectURL(u); rej(new Error('이미지를 열 수 없음')); };
+    img.src = u;
+  });
+}
+function triggerDownload(href, name){
+  const a = document.createElement('a');
+  a.href = href; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+let toastTimer = null;
+function toast(msg){
+  toastEl.textContent = msg; toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2600);
+}
+
+/* ════════════════════ 상태 ════════════════════ */
+const state = {
+  photos: [],
+  settings: { quality: 75, format: 'webp', maxDim: 0 },
+  filter: 'all',
+  busy: false,
+  compressing: false,
+  results: [],
+  lastSaved: 0,
+};
+let idSeq = 0;
+
+const FILTERS = [
+  { key:'all',  ico:'📁', label:'전체 사진',       sub:'불러온 모든 사진',     color:'#4f46e5', bg:'#e8e6ff' },
+  { key:'best', ico:'🎯', label:'베스트샷만 남기기', sub:'선명한 최종 추천 컷',   color:'#0f9d63', bg:'#dcfce9' },
+  { key:'dup',  ico:'🫧', label:'중복·유사 묶음',   sub:'비슷한 사진끼리 모음',  color:'#7c3aed', bg:'#efe7ff' },
+  { key:'blur', ico:'😵', label:'흔들림 의심',      sub:'흐리거나 손떨림 사진',  color:'#c2410c', bg:'#ffedd5' },
+  { key:'shot', ico:'📱', label:'스크린샷·문서',    sub:'세로로 긴 캡처·문서 추정', color:'#0369a1', bg:'#e0f2fe' },
+  { key:'done', ico:'🗜️', label:'압축 완료',        sub:'압축된 사본이 준비됨',  color:'#0f766e', bg:'#ccfbf1' },
+];
+function filterByKey(k){ return FILTERS.find(f => f.key === k) || FILTERS[0]; }
+
+function currentSig(){ return state.settings.quality + '|' + state.settings.format + '|' + state.settings.maxDim; }
+
+/* ════════════════════ 이미지 분석 ════════════════════ */
+function laplacianVariance(ctx, w, h){
+  const d = ctx.getImageData(0, 0, w, h).data;
+  const g = new Float32Array(w * h);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++){
+    g[j] = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+  }
+  let sum = 0, sum2 = 0, n = 0;
+  for (let y = 1; y < h - 1; y++){
+    const row = y * w;
+    for (let x = 1; x < w - 1; x++){
+      const i = row + x;
+      const lap = 4*g[i] - g[i-1] - g[i+1] - g[i-w] - g[i+w];
+      sum += lap; sum2 += lap * lap; n++;
+    }
+  }
+  if (!n) return 0;
+  const mean = sum / n;
+  const v = sum2 / n - mean * mean;
+  return Math.round(Math.max(0, v) * 10) / 10;
+}
+
+function computeHashes(srcCanvas){
+  const S = 64;
+  const c = document.createElement('canvas'); c.width = S; c.height = S;
+  const x = c.getContext('2d', { willReadFrequently: true });
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(srcCanvas, 0, 0, S, S);
+  const d = x.getImageData(0, 0, S, S).data;
+  const gray = new Float32Array(S * S);
+  for (let i = 0, j = 0; i < d.length; i += 4, j++){
+    gray[j] = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+  }
+  // aHash: 8×8 block average → 평균 기준 비트
+  const blocks = [];
+  for (let by = 0; by < 8; by++){
+    for (let bx = 0; bx < 8; bx++){
+      let s = 0;
+      for (let y = 0; y < 8; y++) for (let xx = 0; xx < 8; xx++) s += gray[(by*8+y)*S + bx*8 + xx];
+      blocks.push(s / 64);
+    }
+  }
+  const mean = blocks.reduce((a, b) => a + b, 0) / 64;
+  const a = blocks.map(v => v > mean ? 1 : 0);
+  // dHash: 9×8 셀 평균 비교 (가로 차분)
+  const dh = [];
+  for (let r = 0; r < 8; r++){
+    const y0 = Math.floor(r * S / 8), y1 = Math.floor((r + 1) * S / 8);
+    let prev = null;
+    for (let ci = 0; ci < 9; ci++){
+      const x0 = Math.floor(ci * S / 9), x1 = Math.floor((ci + 1) * S / 9);
+      let s = 0, n = 0;
+      for (let y = y0; y < y1; y++) for (let xx = x0; xx < x1; xx++){ s += gray[y*S + xx]; n++; }
+      const v = s / n;
+      if (prev !== null) dh.push(v > prev ? 1 : 0);
+      prev = v;
+    }
+  }
+  // 4×4 RGB 격자 평균 (색 배치 유사도)
+  const grid = [];
+  for (let r = 0; r < 4; r++){
+    for (let cc = 0; cc < 4; cc++){
+      let R = 0, G = 0, B = 0, n = 0;
+      const y0 = r * 16, x0 = cc * 16;
+      for (let y = y0; y < y0 + 16; y++){
+        for (let xx = x0; xx < x0 + 16; xx++){
+          const i = (y*S + xx) * 4;
+          R += d[i]; G += d[i+1]; B += d[i+2]; n++;
+        }
+      }
+      grid.push(R/n, G/n, B/n);
+    }
+  }
+  return { a, d: dh, grid };
+}
+function hamming(a, b){ let s = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) s++; return s; }
+function gridDiff(a, b){ let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
+function isSimilar(p, q){
+  const ha = hamming(p.hash.a, q.hash.a);
+  const hd = hamming(p.hash.d, q.hash.d);
+  const gd = gridDiff(p.hash.grid, q.hash.grid);
+  return (ha <= 8 && hd <= 14) || (gd <= 10 && ha <= 18) || (gd <= 6 && hd <= 22);
+}
+function detectScreenshot(file, w, h){
+  const name = (file.name || '').toLowerCase();
+  if (/screenshot|screen[ _-]?shot|스크린|화면.?캡처|캡처|capture|scan|문서|document/.test(name)) return true;
+  const ratio = Math.max(w, h) / Math.max(1, Math.min(w, h));
+  const minSide = Math.min(w, h);
+  if (ratio >= 1.9 && minSide >= 600) return true;
+  if (file.type === 'image/png' && ratio >= 1.5) return true;
+  return false;
+}
+
+async function analyzePhoto(file){
+  const bmp = await loadBitmap(file);
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  if (!w || !h) throw new Error('크기 확인 불가');
+  const sc = Math.min(1, ANALYSIS_MAX / Math.max(w, h));
+  const aw = Math.max(8, Math.round(w * sc)), ah = Math.max(8, Math.round(h * sc));
+  const c = document.createElement('canvas'); c.width = aw; c.height = ah;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(bmp, 0, 0, aw, ah);
+  const sharpness = laplacianVariance(ctx, aw, ah);
+  const hash = computeHashes(c);
+  const pw = await toBlobAsync(c, 'image/webp', 0.75);
+  const pj = await toBlobAsync(c, 'image/jpeg', 0.75);
+  const probeWebp = (pw && pw.type === 'image/webp') ? pw.size : (pj ? Math.round(pj.size * 0.72) : 0);
+  const probeJpeg = pj ? pj.size : (pw ? Math.round(pw.size * 1.38) : 0);
+  if (bmp.close) bmp.close();
+  const url = URL.createObjectURL(file);
+  return {
+    id: ++idSeq,
+    file,
+    name: file.name || ('photo_' + idSeq + '.jpg'),
+    size: file.size,
+    w, h, aw, ah,
+    url,
+    sharpness,
+    blurred: sharpness < BLUR_THRESHOLD,
+    isScreenshot: detectScreenshot(file, w, h),
+    hash,
+    probe: { webp: probeWebp, jpeg: probeJpeg },
+    groupLabel: null, dup: false, isBest: false,
+    keep: true, autoKeep: true,
+    compressed: null,
+    scale: sc,
+  };
+}
+
+/* ════════════════════ 그룹핑 / 추천 ════════════════════ */
+function computeGroupsAndRecommend(){
+  const ps = state.photos;
+  const parent = ps.map((_, i) => i);
+  const find = (i) => parent[i] === i ? i : (parent[i] = find(parent[i]));
+  const union = (a, b) => { a = find(a); b = find(b); if (a !== b) parent[b] = a; };
+  for (let i = 0; i < ps.length; i++){
+    for (let j = i + 1; j < ps.length; j++){
+      if (isSimilar(ps[i], ps[j])) union(i, j);
+    }
+  }
+  const groups = new Map();
+  ps.forEach((p, i) => {
+    const r = find(i);
+    if (!groups.has(r)) groups.set(r, []);
+    groups.get(r).push(p);
+  });
+  let gi = 0;
+  for (const g of groups.values()){
+    if (g.length > 1){
+      const label = gi < 26 ? String.fromCharCode(65 + gi) : ('G' + (gi + 1));
+      gi++;
+      let best = null;
+      for (const p of g){
+        p.dup = true; p.groupLabel = label;
+        if (!best || p.sharpness > best.sharpness) best = p;
+      }
+      for (const p of g) p.isBest = (p === best);
+    } else {
+      const p = g[0];
+      p.dup = false; p.groupLabel = null; p.isBest = false;
+    }
+  }
+  for (const p of ps){
+    p.autoKeep = !(p.blurred || (p.dup && !p.isBest));
+    p.keep = p.autoKeep;
+  }
+  state.groupCount = gi;
+}
+
+/* ════════════════════ 예상 크기 / 통계 ════════════════════ */
+function targetScaleFor(p){
+  return state.settings.maxDim > 0 ? Math.min(1, state.settings.maxDim / Math.max(p.w, p.h)) : 1;
+}
+function estSize(p){
+  const sig = currentSig();
+  if (p.compressed && p.compressed.sig === sig) return p.compressed.size;
+  const sc = targetScaleFor(p);
+  const px = p.w * p.h * sc * sc;
+  const probePx = Math.max(1, p.aw * p.ah);
+  const probe = state.settings.format === 'webp' ? p.probe.webp : p.probe.jpeg;
+  const qf = state.settings.format === 'webp' ? WEBP_Q[state.settings.quality] : JPEG_Q[state.settings.quality];
+  let est;
+  if (probe > 0){
+    const calib = state.settings.format === 'webp' ? CALIB_WEBP : CALIB_JPEG;
+    est = probe * (px / probePx) * qf * calib;
+  } else {
+    est = p.size * 0.4 * qf;
+  }
+  if (!isFinite(est)) est = p.size;
+  return Math.max(0, Math.min(Math.round(est), p.size));
+}
+function computeStats(){
+  let total = 0, saved = 0, kept = 0, drop = 0;
+  for (const p of state.photos){
+    total += p.size;
+    if (p.keep){ kept++; saved += Math.max(0, p.size - estSize(p)); }
+    else { drop++; saved += p.size; }
+  }
+  return { total, saved, pct: total ? (saved / total * 100) : 0, kept, drop };
+}
+
+/* ════════════════════ 렌더 ════════════════════ */
+function filterCount(key){
+  const ps = state.photos;
+  switch (key){
+    case 'all': return ps.length;
+    case 'best': return ps.filter(p => p.autoKeep).length;
+    case 'dup': return ps.filter(p => p.dup).length;
+    case 'blur': return ps.filter(p => p.blurred).length;
+    case 'shot': return ps.filter(p => p.isScreenshot).length;
+    case 'done': return ps.filter(p => p.compressed && p.compressed.sig === currentSig()).length;
+  }
+  return 0;
+}
+function matchesFilter(p){
+  switch (state.filter){
+    case 'all': return true;
+    case 'best': return p.autoKeep;
+    case 'dup': return p.dup;
+    case 'blur': return p.blurred;
+    case 'shot': return p.isScreenshot;
+    case 'done': return !!(p.compressed && p.compressed.sig === currentSig());
+  }
+  return true;
+}
+
+function renderFolderTabs(){
+  folderTabs.innerHTML = FILTERS.map(f => {
+    const n = filterCount(f.key);
+    return `<button type="button" role="tab" class="ftab ${state.filter === f.key ? 'on' : ''}" data-filter="${f.key}"
+      aria-selected="${state.filter === f.key}" style="--fc:${f.color};--fcbg:${f.bg}">
+      <span class="ftop"><span class="fic" aria-hidden="true">${f.ico}</span><span class="fcount">${n}<small>장</small></span></span>
+      <span class="flbl">${f.label}</span>
+      <span class="fsub">${f.sub}</span>
+    </button>`;
+  }).join('');
+}
+
+function sharpnessPct(s){ return Math.max(5, Math.min(100, Math.round(100 * Math.log10(1 + s) / Math.log10(1 + 1500)))); }
+function pctLabel(diff, base){ // diff = orig - new
+  if (!base) return '0%';
+  const pct = Math.round(diff / base * 100);
+  return pct >= 0 ? ('-' + pct + '%') : ('+' + Math.abs(pct) + '%');
+}
+function pestText(p){
+  const sig = currentSig();
+  if (p.compressed && p.compressed.sig === sig){
+    return `실제 ${fmtSize(p.compressed.size)} (${pctLabel(p.size - p.compressed.size, p.size)})`;
+  }
+  if (p.keep){
+    const est = estSize(p);
+    return `압축 예상 ${fmtSize(est)} (${pctLabel(p.size - est, p.size)})`;
+  }
+  return `용량 확보 +${fmtSize(p.size)}`;
+}
+
+function cardHTML(p){
+  const sig = currentSig();
+  const done = p.compressed && p.compressed.sig === sig;
+  const tags = [];
+  if (p.isBest) tags.push('<span class="tag best">★ 베스트샷 추천</span>');
+  if (p.blurred) tags.push('<span class="tag blur">😵 흔들림 의심</span>');
+  if (p.dup) tags.push(`<span class="tag dup">🫧 중복 ${p.groupLabel}${p.isBest ? '' : ' · 유사컷'}</span>`);
+  if (p.isScreenshot) tags.push('<span class="tag shot">📱 스크린샷·문서</span>');
+  if (!p.dup && !p.blurred && !p.isScreenshot) tags.push('<span class="tag ok">✓ 선명한 단독 컷</span>');
+  if (done) tags.push('<span class="tag done">🗜️ 압축 완료</span>');
+  const cls = ['photo', p.keep ? 'keep' : 'drop', p.blurred ? 'is-blur' : '', p.isBest ? 'is-best' : ''].join(' ');
+  return `<article class="${cls}" data-id="${p.id}">
+    <div class="thumb">
+      <img src="${p.url}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+      <span class="statepill">${p.keep ? '남김 ✓' : '버리기 ✕'}</span>
+    </div>
+    <div class="pbody">
+      <div class="pname" title="${esc(p.name)}">${esc(p.name)}</div>
+      <div class="pmeta">${p.w}×${p.h} · ${fmtSize(p.size)}</div>
+      <div class="tags">${tags.join('')}</div>
+      <div class="skill ${p.blurred ? 'low' : ''}"><span>선명도</span><div class="meter"><i style="width:${sharpnessPct(p.sharpness)}%"></i></div><b>${Math.round(p.sharpness)}</b></div>
+      <div class="pest">${pestText(p)}</div>
+      <button type="button" class="keepbtn ${p.keep ? '' : 'off'}" data-toggle="${p.id}" aria-pressed="${p.keep}">${p.keep ? '남기기 ✓' : '버리기 ✕'}</button>
+    </div>
+  </article>`;
+}
+
+function emptyMessage(key){
+  switch (key){
+    case 'best': return '🎯 추천 정리에 남는 사진이 없어요.<br>모든 사진이 흔들림 의심이거나 중복의 비추천 컷이에요 — 카드에서 <b>남기기</b>로 직접 바꿀 수 있어요.';
+    case 'dup': return '🫧 중복·유사한 사진 묶음이 없어요.<br>모두 서로 다른 사진이에요.';
+    case 'blur': return '😵 흔들림 의심 사진이 없어요.<br>불러온 사진이 모두 또렷해요 ✨';
+    case 'shot': return '📱 스크린샷·문서로 추정되는 사진이 없어요.<br>세로로 긴 휴대폰 캡처(긴 변이 짧은 변의 1.9배 이상)나 파일명에 screenshot·캡처·문서가 들어간 이미지가 여기에 모여요.';
+    case 'done': return '🗜️ 아직 압축 완료된 사진이 없어요.<br>STEP 4에서 <b>압축 시작</b>을 누르면 압축된 사진이 여기에 모여요.';
+    default: return '사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진으로 먼저 체험해 보세요.</b>';
+  }
+}
+
+function renderGrid(){
+  if (!state.photos.length){
+    photoGrid.innerHTML = '';
+    analyzeEmpty.hidden = false;
+    analyzeEmpty.innerHTML = emptyMessage('empty');
+    return;
+  }
+  const list = state.photos.filter(matchesFilter);
+  if (!list.length){
+    photoGrid.innerHTML = '';
+    analyzeEmpty.hidden = false;
+    analyzeEmpty.innerHTML = emptyMessage(state.filter);
+    return;
+  }
+  analyzeEmpty.hidden = true;
+  photoGrid.innerHTML = list.map(cardHTML).join('');
+}
+
+function updateCard(p){
+  const el = photoGrid.querySelector('.photo[data-id="' + p.id + '"]');
+  if (!el) return;
+  el.classList.toggle('keep', p.keep);
+  el.classList.toggle('drop', !p.keep);
+  const pill = el.querySelector('.statepill');
+  if (pill) pill.textContent = p.keep ? '남김 ✓' : '버리기 ✕';
+  const btn = el.querySelector('.keepbtn');
+  if (btn){
+    btn.textContent = p.keep ? '남기기 ✓' : '버리기 ✕';
+    btn.classList.toggle('off', !p.keep);
+    btn.setAttribute('aria-pressed', String(p.keep));
+  }
+  const pest = el.querySelector('.pest');
+  if (pest) pest.textContent = pestText(p);
+}
+function updateAllCards(){ state.photos.forEach(updateCard); }
+
+function updateInsight(){
+  if (!state.photos.length){
+    insightEl.innerHTML = '사진을 불러오면 분석 요약이 여기에 나와요.';
+    return;
+  }
+  const ps = state.photos;
+  const blurN = ps.filter(p => p.blurred).length;
+  const dupGroups = new Set(ps.filter(p => p.dup).map(p => p.groupLabel));
+  const dupN = ps.filter(p => p.dup).length;
+  const shotN = ps.filter(p => p.isScreenshot).length;
+  const st = computeStats();
+  insightEl.innerHTML = `🔎 <b>흔들림 의심 ${blurN}장</b> · <b>중복 묶음 ${dupGroups.size}개(${dupN}장)</b>${shotN ? ` · <b>스크린샷·문서 ${shotN}장</b>` : ''} — 추천 정리 시 <b>${st.kept}장 남기고 ${st.drop}장 버리기</b> → 지금 설정으로 <span class="hlg">약 ${Math.round(st.pct)}% 용량 절약</span> 예상`;
+}
+
+function updateStats(animate){
+  const st = computeStats();
+  savedVal.textContent = fmtSaved(st.saved);
+  savedPct.textContent = `(-${Math.round(st.pct)}%)`;
+  if (state.photos.length){
+    const actual = state.photos.some(p => p.compressed && p.compressed.sig === currentSig());
+    hudDetail.textContent = `원본 ${fmtSize(st.total)} · 남길 ${st.kept}장 / 버릴 ${st.drop}장${actual ? ' · 실제 압축 결과 반영' : ' · 예상 기준'}`;
+  } else {
+    hudDetail.textContent = '사진을 불러오면 실시간으로 계산돼요';
+  }
+  if (animate && st.saved > state.lastSaved){
+    hud.classList.remove('bump'); void hud.offsetWidth; hud.classList.add('bump');
+  }
+  state.lastSaved = st.saved;
+}
+
+function updateEstimateSummary(){
+  const ps = state.photos;
+  if (!ps.length){
+    estBox.innerHTML = '사진을 불러오면 선택한 설정 기준으로 <b>예상 절약 용량</b>이 여기에 표시돼요.';
+    return;
+  }
+  const sig = currentSig();
+  const kept = ps.filter(p => p.keep);
+  const keptOrig = kept.reduce((a, p) => a + p.size, 0);
+  const keptEst = kept.reduce((a, p) => a + estSize(p), 0);
+  const pct = keptOrig ? Math.round((keptOrig - keptEst) / keptOrig * 100) : 0;
+  const dropSum = ps.filter(p => !p.keep).reduce((a, p) => a + p.size, 0);
+  const doneCount = kept.filter(p => p.compressed && p.compressed.sig === sig).length;
+  const sd = state.settings;
+  estBox.innerHTML = `<div class="est-main">
+      <span>${sd.format === 'webp' ? 'WebP' : 'JPEG'} ${sd.quality}% · ${sd.maxDim ? ('최대 ' + sd.maxDim + 'px') : '원본 해상도'}</span>
+      <b>남긴 ${kept.length}장: ${fmtSize(keptOrig)} → ${fmtSize(keptEst)} <em>(${pct}% 절약)</em></b>
+    </div>
+    <div class="est-sub">버린 ${ps.length - kept.length}장은 원본 ${fmtSize(dropSum)} 그대로 확보${doneCount ? ` · ${doneCount}장은 실제 압축 결과 반영` : ''}</div>`;
+}
+
+function updateCompressControls(){
+  const keptCount = state.photos.filter(p => p.keep).length;
+  compressBtn.disabled = keptCount === 0 || state.busy || state.compressing;
+  compressBtn.textContent = state.compressing ? '⏳ 압축 중…' : `⚡ 선택한 ${keptCount}장 압축 시작`;
+  if (!state.photos.length) goNote.textContent = '사진을 불러오면 버튼이 활성화됩니다';
+  else if (keptCount === 0) goNote.textContent = '남기기로 선택한 사진이 없어요 — 카드에서 남길 사진을 골라주세요';
+  else goNote.textContent = `${keptCount}장을 ${state.settings.format === 'webp' ? 'WebP' : 'JPEG'} ${state.settings.quality}%${state.settings.maxDim ? ' · 최대 ' + state.settings.maxDim + 'px' : ' · 원본 해상도'}로 브라우저에서 바로 압축해요`;
+}
+
+function renderLibrary(){
+  const has = state.photos.length > 0;
+  libBar.hidden = !has;
+  if (has){
+    libCount.textContent = state.photos.length;
+    libTotal.textContent = fmtSize(state.photos.reduce((a, p) => a + p.size, 0));
+  }
+}
+
+function renderAll(){
+  renderLibrary();
+  renderFolderTabs();
+  renderGrid();
+  updateInsight();
+  updateEstimateSummary();
+  updateCompressControls();
+  updateStats(false);
+}
+
+/* ════════════════════ 압축 초기화 / 토글 ════════════════════ */
+function invalidateCompression(){
+  let had = false;
+  for (const p of state.photos){
+    if (p.compressed){ URL.revokeObjectURL(p.compressed.url); p.compressed = null; had = true; }
+  }
+  state.results = [];
+  resultBox.hidden = true;
+  resList.innerHTML = '';
+  progressWrap.hidden = true;
+  zipBtn.disabled = false;
+  return had;
+}
+
+function clearPhotosState(){
+  for (const p of state.photos){
+    if (p.url) URL.revokeObjectURL(p.url);
+    if (p.compressed) URL.revokeObjectURL(p.compressed.url);
+  }
+  state.photos = [];
+  state.results = [];
+  state.lastSaved = 0;
+  state.filter = 'all';
+  resList.innerHTML = ''; resultBox.hidden = true; progressWrap.hidden = true;
+}
+
+function toggleKeep(id){
+  if (state.compressing || state.busy) return;
+  const p = state.photos.find(x => x.id === id);
+  if (!p) return;
+  p.keep = !p.keep;
+  invalidateCompression();
+  if (state.filter === 'done'){ renderGrid(); } else { updateAllCards(); }
+  renderFolderTabs();
+  updateInsight(); updateEstimateSummary(); updateCompressControls(); updateStats(true);
+}
+
+function applyRecommendation(){
+  if (state.compressing || state.busy || !state.photos.length) return;
+  invalidateCompression();
+  for (const p of state.photos) p.keep = p.autoKeep;
+  renderAll();
+  toast('추천 정리 적용 — 흔들림·중복 비추천 컷을 버리기로 선택했어요');
+}
+function keepAll(){
+  if (state.compressing || state.busy || !state.photos.length) return;
+  invalidateCompression();
+  for (const p of state.photos) p.keep = true;
+  renderAll();
+  toast('전체 사진을 남기기로 선택했어요');
+}
+
+function onSettingsChange(){
+  if (state.compressing || state.busy) return;
+  invalidateCompression();
+  updateAllCards();
+  renderFolderTabs();
+  updateEstimateSummary();
+  updateCompressControls();
+  updateStats(false);
+}
+
+/* ════════════════════ 업로드 / 분석 ════════════════════ */
+function setDropBusy(b){
+  pickBtn.disabled = b; folderBtn.disabled = b; sampleBtn.disabled = b;
+  dropEl.classList.toggle('busy', b);
+}
+
+async function loadFiles(fileArr, opts){
+  opts = opts || {};
+  if (state.busy || state.compressing) return;
+  const files = [...fileArr].filter(isImageFile);
+  if (!files.length){ toast('이미지 파일을 찾지 못했어요. JPG·PNG·WebP 사진을 올려주세요.'); return; }
+  state.busy = true;
+  setDropBusy(true);
+  if (opts.replace) clearPhotosState();
+  statusWrap.hidden = false;
+  statusBar.style.width = '0%';
+  const failed = [];
+  for (let i = 0; i < files.length; i++){
+    statusText.textContent = `${opts.label || '🔍 기기 안에서 분석 중'} ${i + 1}/${files.length} — ${files[i].name}`;
+    statusBar.style.width = Math.round(i / files.length * 100) + '%';
+    await new Promise(r => setTimeout(r, 0));
+    try {
+      const p = await analyzePhoto(files[i]);
+      state.photos.push(p);
+    } catch (err){
+      console.warn('analyze fail', files[i].name, err);
+      failed.push(files[i].name);
+    }
+  }
+  statusBar.style.width = '100%';
+  state.busy = false;
+  setDropBusy(false);
+  computeGroupsAndRecommend();
+  invalidateCompression();
+  if (!opts.keepFilter) state.filter = 'all';
+  renderAll();
+  statusWrap.hidden = true;
+  if (state.photos.length){
+    toast(failed.length ? `${state.photos.length}장 분석 완료 · ${failed.length}장은 열 수 없었어요` : `${state.photos.length}장 분석 완료 — 폴더 탭으로 분류했어요`);
+    const sec = document.getElementById('sec-analyze');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    toast('열 수 있는 이미지가 없었어요');
+  }
+}
+
+async function collectEntries(entries){
+  const out = [];
+  async function walk(entry){
+    if (entry.isFile){
+      const f = await new Promise((res, rej) => entry.file(res, rej));
+      if (isImageFile(f)) out.push(f);
+    } else if (entry.isDirectory){
+      const reader = entry.createReader();
+      while (true){
+        const batch = await new Promise(res => reader.readEntries(res, () => res([])));
+        if (!batch.length) break;
+        for (const e2 of batch) await walk(e2);
+      }
+    }
+  }
+  for (const e of entries){ try { await walk(e); } catch (err){} }
+  return out;
+}
+
+/* ════════════════════ 압축 ════════════════════ */
+async function compressPhoto(p, sig){
+  const bmp = await loadBitmap(p.file);
+  const w0 = p.w, h0 = p.h;
+  const limit = state.settings.maxDim > 0 ? state.settings.maxDim : Math.max(w0, h0);
+  const sc = Math.min(1, limit / Math.max(w0, h0));
+  const w = Math.max(1, Math.round(w0 * sc)), h = Math.max(1, Math.round(h0 * sc));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  if (state.settings.format === 'jpeg'){ x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); }
+  x.drawImage(bmp, 0, 0, w, h);
+  if (bmp.close) bmp.close();
+  const wanted = state.settings.format === 'webp' ? 'image/webp' : 'image/jpeg';
+  let blob = await toBlobAsync(c, wanted, state.settings.quality / 100);
+  if (blob && blob.type !== wanted && wanted === 'image/webp'){
+    blob = await toBlobAsync(c, 'image/jpeg', state.settings.quality / 100);
+  }
+  if (!blob) throw new Error('압축 실패');
+  const ext = blob.type === 'image/webp' ? 'webp' : 'jpg';
+  const base = (p.name || 'photo').replace(/\.[^.]+$/, '');
+  const name = `${base}_compressed.${ext}`;
+  return { blob, url: URL.createObjectURL(blob), size: blob.size, name, w, h, sig };
+}
+
+function addResultRow(p){
+  const c = p.compressed;
+  const row = document.createElement('div');
+  row.className = 'res-row';
+  row.innerHTML = `<div class="res-info">
+      <b>${esc(c.name)}</b>
+      <span>${fmtSize(p.size)} → <b>${fmtSize(c.size)}</b> · <em>${pctLabel(p.size - c.size, p.size)}</em> · ${c.w}×${c.h}</span>
+    </div>
+    <button type="button" class="btn small" data-dl="${p.id}">⬇ 저장</button>`;
+  resList.appendChild(row);
+}
+
+async function compressAll(){
+  if (state.compressing || state.busy) return;
+  const targets = state.photos.filter(p => p.keep);
+  if (!targets.length) return;
+  invalidateCompression();
+  state.compressing = true;
+  updateCompressControls();
+  progressWrap.hidden = false; resultBox.hidden = true; resList.innerHTML = '';
+  progressBar.style.width = '0%';
+  const sig = currentSig();
+  let before = 0, after = 0, ok = 0;
+  for (let i = 0; i < targets.length; i++){
+    const p = targets[i];
+    progressTxt.textContent = `⚡ 압축 중 ${i + 1}/${targets.length} — ${p.name}`;
+    await new Promise(r => setTimeout(r, 0));
+    try {
+      const comp = await compressPhoto(p, sig);
+      p.compressed = comp;
+      before += p.size; after += comp.size; ok++;
+      addResultRow(p);
+    } catch (err){
+      console.warn('compress fail', p.name, err);
+    }
+    progressBar.style.width = Math.round((i + 1) / targets.length * 100) + '%';
+    updateStats(true);
+  }
+  state.compressing = false;
+  state.results = targets.filter(p => p.compressed).map(p => p.id);
+  progressWrap.hidden = true;
+  if (ok){
+    resultBox.hidden = false;
+    const pct = before ? Math.round((before - after) / before * 100) : 0;
+    resultSummary.textContent = `✅ ${ok}장 압축 완료 · ${fmtSize(before)} → ${fmtSize(after)} (${pct}% 절약)`;
+    resultSub.textContent = `실제 결과 기준 · 원본은 그대로, 압축된 사본 ${ok}장이 준비됐어요 — 개별 저장하거나 ZIP으로 한 번에 받으세요`;
+    zipBtn.disabled = false;
+    zipBtn.textContent = `📦 ZIP 한 번에 다운로드 (${ok}장)`;
+    toast(`압축 완료! ${fmtSize(Math.max(0, before - after))} 절약했어요`);
+  } else {
+    toast('압축에 성공한 사진이 없어요');
+  }
+  updateAllCards();
+  renderFolderTabs();
+  updateInsight();
+  updateStats(false);
+  updateEstimateSummary();
+  updateCompressControls();
+}
+
+/* ════════════════════ 무의존성 ZIP (Store) ════════════════════ */
+let crcTable = null;
+function crc32(u8){
+  if (!crcTable){
+    crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++){
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[n] = c >>> 0;
+    }
+  }
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) crc = crcTable[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(entries){
+  const enc = new TextEncoder();
+  const now = new Date();
+  const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+  const dosDate = (((now.getFullYear() - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+  const parts = [], central = [];
+  let offset = 0;
+  for (const e of entries){
+    const nameBytes = enc.encode(e.name);
+    const data = e.data;
+    const crc = crc32(data);
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const dv = new DataView(lh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, dosTime, true);
+    dv.setUint16(12, dosDate, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, data.length, true);
+    dv.setUint32(22, data.length, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    parts.push(lh, data);
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    central.push(ch);
+    offset += lh.length + data.length;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+  const out = new Uint8Array(offset + cdSize + 22);
+  let pos = 0;
+  for (const part of parts){ out.set(part, pos); pos += part.length; }
+  for (const c of central){ out.set(c, pos); pos += c.length; }
+  out.set(eocd, pos);
+  return out;
+}
+function zipStamp(){
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+}
+async function onZipDownload(){
+  const sig = currentSig();
+  const list = state.photos.filter(p => p.keep && p.compressed && p.compressed.sig === sig);
+  if (!list.length){ toast('먼저 압축을 실행해 주세요'); return; }
+  zipBtn.disabled = true;
+  const origLabel = zipBtn.textContent;
+  zipBtn.textContent = '📦 ZIP 만드는 중…';
+  try {
+    const used = new Set();
+    const entries = [];
+    for (const p of list){
+      let nm = p.compressed.name, i = 2;
+      while (used.has(nm)){ nm = p.compressed.name.replace(/(\.[^.]+)$/, `_${i++}$1`); }
+      used.add(nm);
+      const buf = new Uint8Array(await p.compressed.blob.arrayBuffer());
+      entries.push({ name: nm, data: buf });
+    }
+    const z = makeZip(entries);
+    const blob = new Blob([z], { type: 'application/zip' });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(url, `photo-cleaner_${zipStamp()}.zip`);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    toast(`ZIP ${entries.length}장 (${fmtSize(blob.size)}) 다운로드 시작`);
+  } catch (err){
+    console.error(err);
+    toast('ZIP 만들기에 실패했어요');
+  }
+  zipBtn.disabled = false;
+  zipBtn.textContent = origLabel;
+}
+
+/* ════════════════════ 예시 사진 생성 (Canvas) ════════════════════ */
+function newCanvas(w, h){ const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function rr(x, x0, y0, w, h, r){
+  r = Math.min(r, w / 2, h / 2);
+  x.beginPath();
+  x.moveTo(x0 + r, y0);
+  x.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+  x.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+  x.arcTo(x0, y0 + h, x0, y0, r);
+  x.arcTo(x0, y0, x0 + w, y0, r);
+  x.closePath();
+}
+function seededRnd(seed0){
+  let seed = seed0;
+  return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+}
+
+function renderBeach(W, H){
+  const c = newCanvas(W, H), x = c.getContext('2d');
+  const hz = Math.round(H * 0.56);
+  // sky
+  let g = x.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, '#1b1747'); g.addColorStop(.45, '#7b2d6b'); g.addColorStop(.75, '#e8594b'); g.addColorStop(1, '#ffc36b');
+  x.fillStyle = g; x.fillRect(0, 0, W, hz);
+  // sun glow
+  const sx = W * 0.68, sy = hz - H * 0.12, sr = H * 0.085;
+  let sg = x.createRadialGradient(sx, sy, sr * 0.2, sx, sy, sr * 3.2);
+  sg.addColorStop(0, 'rgba(255,236,170,.95)'); sg.addColorStop(.25, 'rgba(255,170,90,.55)'); sg.addColorStop(1, 'rgba(255,120,80,0)');
+  x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, sr * 3.2, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#fff1bf'; x.beginPath(); x.arc(sx, sy, sr, 0, Math.PI * 2); x.fill();
+  // clouds
+  for (const cl of [[0.18,0.2,0.26,0.035,.55],[0.42,0.12,0.2,0.025,.4],[0.82,0.27,0.22,0.03,.5],[0.58,0.31,0.16,0.02,.35]]){
+    x.fillStyle = `rgba(255,214,190,${cl[4]})`;
+    x.beginPath(); x.ellipse(W * cl[0], H * cl[1], W * cl[2], H * cl[3], 0, 0, Math.PI * 2); x.fill();
+  }
+  // sea
+  let sea = x.createLinearGradient(0, hz, 0, H);
+  sea.addColorStop(0, '#4a3c86'); sea.addColorStop(.25, '#252b66'); sea.addColorStop(1, '#0a1030');
+  x.fillStyle = sea; x.fillRect(0, hz, W, H - hz);
+  // sun glitter
+  for (let i = 0; i < 70; i++){
+    const t = i / 70;
+    const y = hz + Math.pow(t, 1.6) * (H - hz) * 0.82;
+    const ww = (0.03 + t * 0.16) * W * (0.5 + ((i * 37) % 10) / 10);
+    const off = Math.sin(i * 12.9898) * W * 0.035 * (1 - t);
+    x.fillStyle = `rgba(255,${Math.round(190 - 60 * t)},${Math.round(120 - 60 * t)},${0.75 - 0.5 * t})`;
+    x.fillRect(sx + off - ww / 2, y, ww, 2 + t * 4);
+  }
+  // wave lines
+  for (let i = 0; i < 24; i++){
+    const y = hz + (i / 24) * (H - hz) * 0.7 + Math.sin(i) * 4;
+    x.strokeStyle = `rgba(200,220,255,${0.05 + 0.1 * ((i * 7) % 5) / 5})`; x.lineWidth = 1.5;
+    x.beginPath();
+    for (let px = 0; px <= W; px += 40){
+      const py = y + Math.sin((px / W) * Math.PI * 6 + i) * 3;
+      if (px === 0) x.moveTo(px, py); else x.lineTo(px, py);
+    }
+    x.stroke();
+  }
+  // palm tree
+  x.strokeStyle = '#0a0716'; x.fillStyle = '#0a0716'; x.lineWidth = H * 0.022; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(W * 0.12, H * 0.98); x.quadraticCurveTo(W * 0.09, H * 0.62, W * 0.15, H * 0.36); x.stroke();
+  const px0 = W * 0.15, py0 = H * 0.36;
+  for (let i = 0; i < 9; i++){
+    const ang = -Math.PI * 0.95 + i * (Math.PI * 1.0 / 8) + 0.25;
+    const len = H * (0.16 + (i % 2) * 0.05);
+    const ex = px0 + Math.cos(ang) * len, ey = py0 + Math.sin(ang) * len * 0.62 + len * 0.3;
+    x.lineWidth = H * 0.012;
+    x.beginPath(); x.moveTo(px0, py0);
+    x.quadraticCurveTo(px0 + Math.cos(ang) * len * 0.6, py0 + Math.sin(ang) * len * 0.6 * 0.4 - len * 0.08, ex, ey);
+    x.stroke();
+  }
+  // island
+  x.beginPath(); x.moveTo(W * 0.72, hz); x.quadraticCurveTo(W * 0.8, hz - H * 0.07, W * 0.9, hz); x.fill();
+  // foreground silhouette
+  x.fillStyle = '#06040d';
+  x.beginPath(); x.moveTo(0, H); x.lineTo(W, H); x.lineTo(W, H * 0.9);
+  x.quadraticCurveTo(W * 0.6, H * 0.85, W * 0.3, H * 0.93);
+  x.quadraticCurveTo(W * 0.12, H * 0.97, 0, H * 0.9); x.closePath(); x.fill();
+  // birds
+  x.strokeStyle = 'rgba(20,10,30,.8)'; x.lineWidth = 4;
+  for (const b of [[0.5,0.24,30],[0.56,0.2,24],[0.63,0.26,22],[0.44,0.3,20]]){
+    const bx = W * b[0], by = H * b[1], bs = b[2];
+    x.beginPath(); x.moveTo(bx - bs, by); x.quadraticCurveTo(bx - bs * 0.4, by - bs * 0.5, bx, by);
+    x.quadraticCurveTo(bx + bs * 0.4, by - bs * 0.5, bx + bs, by); x.stroke();
+  }
+  return c;
+}
+
+function renderCity(W, H){
+  const c = newCanvas(W, H), x = c.getContext('2d');
+  const rnd = seededRnd(7);
+  let g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#05081a'); g.addColorStop(.5, '#0d1738'); g.addColorStop(.72, '#1c2a55'); g.addColorStop(1, '#0a0f22');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  // stars
+  for (let i = 0; i < 260; i++){
+    const sx = rnd() * W, sy = rnd() * H * 0.5, r = rnd() * 1.8 + 0.4;
+    x.fillStyle = `rgba(255,255,255,${0.3 + rnd() * 0.7})`;
+    x.beginPath(); x.arc(sx, sy, r, 0, Math.PI * 2); x.fill();
+  }
+  // moon
+  x.fillStyle = 'rgba(243,240,216,.15)'; x.beginPath(); x.arc(W * 0.84, H * 0.14, H * 0.1, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#f3f0d8'; x.beginPath(); x.arc(W * 0.84, H * 0.14, H * 0.055, 0, Math.PI * 2); x.fill();
+  // buildings
+  const base = H * 0.8;
+  const colors = ['#101a33', '#0c1428', '#15203f', '#0f1830', '#1a2748'];
+  let bx = 0, idx = 0;
+  while (bx < W){
+    const bw = W * (0.055 + ((idx * 37) % 10) / 100 * 0.5);
+    const bh = H * (0.16 + ((idx * 53) % 11) / 11 * 0.42) * (idx % 3 === 0 ? 1.2 : 1);
+    const top = base - bh;
+    x.fillStyle = colors[idx % colors.length];
+    x.fillRect(bx, top, bw, bh + H * 0.2);
+    x.fillStyle = '#0a1124'; x.fillRect(bx + bw * 0.15, top - H * 0.02, bw * 0.7, H * 0.02);
+    if (idx % 4 === 0){
+      x.strokeStyle = '#0a1124'; x.lineWidth = 3;
+      x.beginPath(); x.moveTo(bx + bw * 0.5, top - H * 0.02); x.lineTo(bx + bw * 0.5, top - H * 0.09); x.stroke();
+      x.fillStyle = '#ff5a5a'; x.beginPath(); x.arc(bx + bw * 0.5, top - H * 0.09, 4, 0, Math.PI * 2); x.fill();
+    }
+    const cols = Math.floor(bw / 22), rows = Math.floor(bh / 28);
+    for (let r = 0; r < rows; r++){
+      for (let cc = 0; cc < cols; cc++){
+        const lit = rnd();
+        if (lit < 0.42) x.fillStyle = rnd() < 0.72 ? '#ffd76a' : '#9fe8ff';
+        else x.fillStyle = 'rgba(120,150,220,.12)';
+        x.fillRect(bx + 8 + cc * 22, top + 12 + r * 28, 13, 17);
+      }
+    }
+    bx += bw + 2; idx++;
+  }
+  // neon sign
+  x.shadowColor = '#ff3ea5'; x.shadowBlur = 25;
+  x.fillStyle = '#ff5ab5'; x.fillRect(W * 0.5, H * 0.5, W * 0.12, H * 0.045);
+  x.shadowBlur = 0;
+  x.fillStyle = '#fff'; x.font = `900 ${Math.round(H * 0.032)}px sans-serif`; x.textBaseline = 'middle';
+  x.fillText('CAFE', W * 0.508, H * 0.523);
+  // river / road
+  let rg = x.createLinearGradient(0, base + H * 0.02, 0, H);
+  rg.addColorStop(0, '#111a36'); rg.addColorStop(1, '#03050e');
+  x.fillStyle = rg; x.fillRect(0, base + H * 0.02, W, H - base);
+  for (let i = 0; i < 90; i++){
+    const rx = rnd() * W, ry = base + H * 0.03 + rnd() * (H - base - H * 0.05);
+    x.fillStyle = `rgba(${rnd() < 0.5 ? 255 : 140},${rnd() < 0.5 ? 200 : 220},${rnd() < 0.5 ? 100 : 255},${0.08 + rnd() * 0.22})`;
+    x.fillRect(rx, ry, 2 + rnd() * 4, 12 + rnd() * 26);
+  }
+  // cars
+  for (const car of [[0.24,0.9,0.1],[0.68,0.86,0.13],[0.46,0.94,0.08]]){
+    const cx = W * car[0], cy = H * car[1], cwpx = W * car[2], chh = cwpx * 0.36;
+    x.fillStyle = '#0a0f1e';
+    rr(x, cx - cwpx / 2, cy - chh / 2, cwpx, chh, 10); x.fill();
+    rr(x, cx - cwpx * 0.3, cy - chh / 2 - chh * 0.42, cwpx * 0.6, chh * 0.6, 8); x.fill();
+    for (const side of [-1, 1]){
+      const hx = cx + side * cwpx * 0.42, hy = cy + chh * 0.05;
+      let hg = x.createRadialGradient(hx, hy, 2, hx, hy, cwpx * 0.55);
+      hg.addColorStop(0, 'rgba(255,245,200,.95)'); hg.addColorStop(.3, 'rgba(255,230,140,.4)'); hg.addColorStop(1, 'rgba(255,230,140,0)');
+      x.fillStyle = hg; x.beginPath(); x.arc(hx, hy, cwpx * 0.55, 0, Math.PI * 2); x.fill();
+    }
+  }
+  // lane lines
+  x.strokeStyle = 'rgba(255,255,255,.5)'; x.lineWidth = 4; x.setLineDash([30, 26]);
+  x.beginPath(); x.moveTo(0, H * 0.965); x.lineTo(W, H * 0.965); x.stroke(); x.setLineDash([]);
+  return c;
+}
+
+function renderCafe(W, H){
+  const c = newCanvas(W, H), x = c.getContext('2d');
+  const rnd = seededRnd(11);
+  let g = x.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#c9935f'); g.addColorStop(.5, '#b47b4a'); g.addColorStop(1, '#9c6438');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 420; i++){
+    const y0 = rnd() * H, x0 = rnd() * W, len = 60 + rnd() * 300;
+    x.strokeStyle = `rgba(80,45,20,${0.05 + rnd() * 0.12})`;
+    x.lineWidth = 1 + rnd() * 2.5;
+    x.beginPath(); x.moveTo(x0, y0);
+    x.bezierCurveTo(x0 + len * 0.3, y0 + (rnd() - .5) * 14, x0 + len * 0.6, y0 + (rnd() - .5) * 14, x0 + len, y0 + (rnd() - .5) * 8);
+    x.stroke();
+  }
+  x.strokeStyle = 'rgba(60,30,10,.35)'; x.lineWidth = 4;
+  x.beginPath(); x.moveTo(0, H * 0.33); x.lineTo(W, H * 0.33 - 8); x.stroke();
+  x.beginPath(); x.moveTo(0, H * 0.66); x.lineTo(W, H * 0.66 + 8); x.stroke();
+
+  // notebook
+  x.save();
+  x.translate(W * 0.2, H * 0.78); x.rotate(-0.14);
+  x.fillStyle = 'rgba(40,20,5,.28)'; rr(x, -W * 0.135 + 10, -H * 0.17 + 12, W * 0.27, H * 0.34, 16); x.fill();
+  x.fillStyle = '#fbf7ee'; rr(x, -W * 0.135, -H * 0.17, W * 0.27, H * 0.34, 16); x.fill();
+  x.strokeStyle = '#d9cfbd'; x.lineWidth = 3;
+  for (let i = 0; i < 7; i++){
+    x.beginPath(); x.moveTo(-W * 0.1, -H * 0.08 + i * H * 0.033); x.lineTo(W * 0.1, -H * 0.08 + i * H * 0.033); x.stroke();
+  }
+  x.fillStyle = '#3b2a1c'; x.font = `italic 800 ${Math.round(H * 0.036)}px Georgia, serif`;
+  x.fillText('TODAY', -W * 0.1, -H * 0.105);
+  x.fillStyle = '#c2532b'; x.beginPath(); x.arc(W * 0.085, -H * 0.115, H * 0.014, 0, Math.PI * 2); x.fill();
+  x.restore();
+
+  // plate + croissant
+  const px = W * 0.45, py = H * 0.5, pr = H * 0.27;
+  x.fillStyle = 'rgba(40,20,5,.25)'; x.beginPath(); x.arc(px + 12, py + 16, pr, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#f7f4ee'; x.beginPath(); x.arc(px, py, pr, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#ddd6c8'; x.lineWidth = 5; x.beginPath(); x.arc(px, py, pr * 0.86, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = '#cfc6b4'; x.lineWidth = 3; x.beginPath(); x.arc(px, py, pr * 0.63, 0, Math.PI * 2); x.stroke();
+  x.save(); x.translate(px, py); x.rotate(-0.35);
+  const cr = pr * 0.62;
+  for (let i = 0; i < 9; i++){
+    const t = (i / 8 - 0.5) * Math.PI * 1.05;
+    const ex = Math.sin(t) * cr * 0.72, ey = -Math.cos(t) * cr * 0.62 + cr * 0.5;
+    const ew = cr * (0.42 - Math.abs(t) * 0.16), eh = cr * 0.36;
+    const gg = x.createLinearGradient(ex - ew, ey - eh, ex + ew, ey + eh);
+    gg.addColorStop(0, '#e6a04d'); gg.addColorStop(.55, '#c9742a'); gg.addColorStop(1, '#96501a');
+    x.fillStyle = gg;
+    x.beginPath(); x.ellipse(ex, ey, ew, eh, t * 0.6, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = 'rgba(110,55,15,.55)'; x.lineWidth = 3; x.stroke();
+    x.fillStyle = 'rgba(255,225,160,.35)';
+    x.beginPath(); x.ellipse(ex - ew * 0.2, ey - eh * 0.35, ew * 0.45, eh * 0.3, t * 0.6, 0, Math.PI * 2); x.fill();
+  }
+  x.restore();
+
+  // coffee cup
+  const cx = W * 0.75, cy = H * 0.32, cr2 = H * 0.145;
+  x.fillStyle = 'rgba(40,20,5,.28)'; x.beginPath(); x.arc(cx + 12, cy + 16, cr2 * 1.55, 0, Math.PI * 2); x.fill();
+  x.fillStyle = '#f3efe7'; x.beginPath(); x.arc(cx, cy, cr2 * 1.55, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#d8d1c3'; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, cr2 * 1.55, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx, cy, cr2, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#e2dccf'; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, cr2 * 0.93, 0, Math.PI * 2); x.stroke();
+  x.fillStyle = '#5a3217'; x.beginPath(); x.arc(cx, cy, cr2 * 0.8, 0, Math.PI * 2); x.fill();
+  let cg = x.createRadialGradient(cx - cr2 * 0.25, cy - cr2 * 0.25, 4, cx, cy, cr2 * 0.8);
+  cg.addColorStop(0, '#a86a36'); cg.addColorStop(.7, '#7a4a22'); cg.addColorStop(1, '#4a2810');
+  x.fillStyle = cg; x.beginPath(); x.arc(cx, cy, cr2 * 0.76, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = 'rgba(248,232,205,.9)'; x.lineWidth = Math.max(4, cr2 * 0.09); x.lineCap = 'round';
+  for (let i = 0; i < 6; i++){
+    const t = i / 5, yy = cy - cr2 * 0.5 + t * cr2 * 0.85;
+    x.beginPath(); x.moveTo(cx, yy);
+    x.quadraticCurveTo(cx - cr2 * (0.32 + t * 0.22), yy - cr2 * 0.05, cx - cr2 * (0.36 + t * 0.25), yy + cr2 * 0.1 * (1 - t)); x.stroke();
+    x.beginPath(); x.moveTo(cx, yy);
+    x.quadraticCurveTo(cx + cr2 * (0.32 + t * 0.22), yy - cr2 * 0.05, cx + cr2 * (0.36 + t * 0.25), yy + cr2 * 0.1 * (1 - t)); x.stroke();
+  }
+  x.beginPath(); x.moveTo(cx, cy - cr2 * 0.55); x.lineTo(cx, cy + cr2 * 0.55); x.stroke();
+
+  // spoon
+  x.save(); x.translate(W * 0.89, H * 0.4); x.rotate(0.25);
+  x.fillStyle = '#cfd3d8'; rr(x, -18, -H * 0.16, 36, H * 0.24, 16); x.fill();
+  x.beginPath(); x.ellipse(0, H * 0.12, 44, 64, 0, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 5; x.beginPath(); x.ellipse(-6, H * 0.1, 26, 44, 0, 0, Math.PI * 2); x.stroke();
+  x.restore();
+
+  // plant
+  x.save(); x.translate(W * 0.8, H * 0.74);
+  x.fillStyle = 'rgba(40,20,5,.25)'; x.beginPath(); x.arc(14, 18, H * 0.115, 0, Math.PI * 2); x.fill();
+  for (let i = 0; i < 11; i++){
+    const a = (i / 11) * Math.PI * 2 + 0.3, L = H * (0.1 + ((i * 5) % 4) * 0.022);
+    x.save(); x.rotate(a);
+    x.fillStyle = i % 2 ? '#2f6b3b' : '#4b9157';
+    x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(-L * 0.35, -L * 0.6, 0, -L); x.quadraticCurveTo(L * 0.35, -L * 0.6, 0, 0); x.fill();
+    x.strokeStyle = 'rgba(20,60,30,.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -L * 0.9); x.stroke();
+    x.restore();
+  }
+  x.fillStyle = '#e9e1d3'; x.beginPath(); x.arc(0, 0, H * 0.085, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#b9ad99'; x.lineWidth = 5; x.stroke();
+  x.restore();
+
+  // beans
+  for (let i = 0; i < 14; i++){
+    const bx = W * (0.08 + rnd() * 0.84), by = H * (0.08 + rnd() * 0.84);
+    if (Math.hypot(bx - px, by - py) < pr * 1.1 || Math.hypot(bx - cx, by - cy) < cr2 * 1.6) continue;
+    x.save(); x.translate(bx, by); x.rotate(rnd() * Math.PI);
+    x.fillStyle = '#4a2a14'; x.beginPath(); x.ellipse(0, 0, 17, 11, 0, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = '#2a160a'; x.lineWidth = 3; x.beginPath(); x.moveTo(-12, 0); x.quadraticCurveTo(0, 5, 12, 0); x.stroke();
+    x.restore();
+  }
+  return c;
+}
+
+function makeShaken(src, dx, dy, blurPx){
+  const trail = newCanvas(src.width, src.height);
+  const tx = trail.getContext('2d');
+  tx.fillStyle = '#141414'; tx.fillRect(0, 0, trail.width, trail.height);
+  tx.filter = `blur(${blurPx}px)`;
+  for (const tr of [[-1.6, 0.28], [-0.8, 0.55], [0, 1], [0.8, 0.55], [1.6, 0.28]]){
+    tx.globalAlpha = tr[1];
+    tx.drawImage(src, tr[0] * dx, tr[0] * dy);
+  }
+  tx.globalAlpha = 1; tx.filter = 'none';
+  const out = newCanvas(src.width, src.height);
+  const ox = out.getContext('2d');
+  ox.filter = `blur(${Math.max(2, blurPx * 0.7)}px)`;
+  ox.drawImage(trail, 0, 0);
+  ox.filter = 'none';
+  return out;
+}
+function makeDupVariant(src, zoom, softPx, tint){
+  const out = newCanvas(src.width, src.height);
+  const x = out.getContext('2d');
+  const w = out.width, h = out.height;
+  const sw = w / zoom, sh = h / zoom;
+  x.filter = `blur(${softPx}px)`;
+  x.drawImage(src, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, w, h);
+  x.filter = 'none';
+  x.fillStyle = tint; x.fillRect(0, 0, w, h);
+  return out;
+}
+function canvasToFile(canvas, name, type, q){
+  return new Promise((res, rej) => {
+    canvas.toBlob(b => b ? res(new File([b], name, { type })) : rej(new Error('toBlob 실패')), type, q);
+  });
+}
+async function makeSampleFiles(){
+  const W = 1600, H = 1200;
+  const beach = renderBeach(W, H);
+  const city = renderCity(W, H);
+  const cafe = renderCafe(W, H);
+  const out = [];
+  out.push(await canvasToFile(beach, 'sunset_beach_best.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(makeShaken(beach, 20, 6, 7), 'sunset_beach_shaken.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(makeDupVariant(beach, 1.04, 0.8, 'rgba(255,240,220,0.05)'), 'sunset_beach_dup.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(city, 'city_night_best.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(makeShaken(city, 22, -6, 7), 'city_night_shaken.jpg', 'image/jpeg', 0.94));
+  out.push(await canvasToFile(makeDupVariant(cafe, 1.0, 0, 'rgba(0,0,0,0)'), 'cafe_flatlay.jpg', 'image/jpeg', 0.94));
+  return out;
+}
+
+async function runSample(){
+  if (state.busy || state.compressing) return;
+  state.busy = true;
+  setDropBusy(true);
+  statusWrap.hidden = false;
+  statusBar.style.width = '30%';
+  statusText.textContent = '✨ 예시 사진 6장을 기기 안에서 만들고 있어요… (선명·흔들림·중복)';
+  await new Promise(r => setTimeout(r, 30));
+  try {
+    const files = await makeSampleFiles();
+    state.busy = false; // loadFiles가 진행 상태를 다시 잡도록
+    await loadFiles(files, { replace: true, label: '🔍 예시 사진 분석 중' });
+  } catch (err){
+    console.error(err);
+    state.busy = false; setDropBusy(false);
+    statusWrap.hidden = true;
+    toast('예시 사진을 만들지 못했어요');
+  }
+}
+
+/* ════════════════════ 이벤트 연결 ════════════════════ */
+pickBtn.addEventListener('click', () => fileInput.click());
+folderBtn.addEventListener('click', () => folderInput.click());
+sampleBtn.addEventListener('click', runSample);
+fileInput.addEventListener('change', () => {
+  const files = [...fileInput.files];
+  fileInput.value = '';
+  if (files.length) loadFiles(files);
+});
+folderInput.addEventListener('change', () => {
+  const files = [...folderInput.files];
+  folderInput.value = '';
+  if (files.length) loadFiles(files);
+});
+
+['dragenter', 'dragover'].forEach(ev => dropEl.addEventListener(ev, (e) => {
+  e.preventDefault(); e.stopPropagation();
+  dropEl.classList.add('over');
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+}));
+dropEl.addEventListener('dragleave', (e) => {
+  e.preventDefault();
+  if (!dropEl.contains(e.relatedTarget)) dropEl.classList.remove('over');
+});
+dropEl.addEventListener('drop', (e) => {
+  e.preventDefault(); e.stopPropagation();
+  dropEl.classList.remove('over');
+  if (state.busy || state.compressing) return;
+  const items = (e.dataTransfer && e.dataTransfer.items) ? [...e.dataTransfer.items] : [];
+  const entries = [];
+  for (const it of items){
+    if (it && it.webkitGetAsEntry){
+      const en = it.webkitGetAsEntry();
+      if (en) entries.push(en);
+    }
+  }
+  if (entries.length){
+    statusWrap.hidden = false; statusBar.style.width = '20%';
+    statusText.textContent = '📂 드롭한 폴더에서 사진을 찾고 있어요…';
+    collectEntries(entries).then(files => {
+      statusWrap.hidden = true;
+      if (files.length) loadFiles(files);
+      else toast('드롭한 항목에 이미지 파일이 없어요');
+    });
+  } else if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length){
+    loadFiles([...e.dataTransfer.files]);
+  }
+});
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('drop', (e) => e.preventDefault());
+
+recBtn.addEventListener('click', applyRecommendation);
+keepAllBtn.addEventListener('click', keepAll);
+clearBtn.addEventListener('click', () => {
+  if (state.busy || state.compressing) return;
+  clearPhotosState();
+  renderAll();
+  toast('사진을 모두 비웠어요');
+});
+
+folderTabs.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-filter]');
+  if (!b) return;
+  state.filter = b.dataset.filter;
+  renderFolderTabs();
+  renderGrid();
+});
+
+photoGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-toggle]');
+  if (!btn) return;
+  toggleKeep(Number(btn.dataset.toggle));
+});
+
+document.querySelectorAll('.qcard').forEach(card => {
+  card.addEventListener('click', () => {
+    if (state.compressing || state.busy) return;
+    const val = Number(card.dataset.q);
+    state.settings.quality = val;
+    document.querySelectorAll('.qcard').forEach(c => c.classList.toggle('on', c === card));
+    const radio = card.querySelector('input');
+    if (radio) radio.checked = true;
+    onSettingsChange();
+  });
+});
+
+fmtSeg.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-fmt]');
+  if (!b || state.compressing || state.busy) return;
+  state.settings.format = b.dataset.fmt;
+  fmtSeg.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  onSettingsChange();
+});
+maxDimSel.addEventListener('change', () => {
+  if (state.compressing || state.busy) return;
+  state.settings.maxDim = Number(maxDimSel.value) || 0;
+  onSettingsChange();
+});
+
+compressBtn.addEventListener('click', compressAll);
+zipBtn.addEventListener('click', onZipDownload);
+resList.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-dl]');
+  if (!b) return;
+  const p = state.photos.find(x => x.id === Number(b.dataset.dl));
+  if (p && p.compressed) triggerDownload(p.compressed.url, p.compressed.name);
+});
+
+/* 디버그 노출 (검증용) */
+window.__pc = {
+  debug(){
+    const st = computeStats();
+    return {
+      filter: state.filter, sig: currentSig(), settings: { ...state.settings },
+      savedText: savedVal.textContent + ' ' + savedPct.textContent,
+      savedBytes: st.saved, pct: Math.round(st.pct * 10) / 10, totalBytes: st.total,
+      hudDetail: hudDetail.textContent,
+      photos: state.photos.map(p => ({
+        id: p.id, name: p.name, size: p.size, w: p.w, h: p.h,
+        sharpness: p.sharpness, blurred: p.blurred, dup: p.dup, group: p.groupLabel,
+        isBest: p.isBest, autoKeep: p.autoKeep, keep: p.keep, isShot: p.isScreenshot,
+        est: estSize(p), comp: p.compressed ? p.compressed.size : null,
+        compName: p.compressed ? p.compressed.name : null,
+        probe: p.probe,
+      })),
+    };
+  },
+  makeSampleFiles,
+};
+
+/* 초기 렌더 */
+renderAll();
+})();
+</script>
+</body>
+</html>
