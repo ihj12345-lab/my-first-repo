@@ -1,79 +1,7 @@
 {
-  "updated_at": "2026-12-20T15:50:00+09:00",
+  "updated_at": "2026-12-21T15:56:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "양평군",
-      "title": "2026 스마트 양평톡톡 만족도 조사",
-      "prize": "네이버페이 3만원권 (30명)·1만원권 (300명)",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://form.naver.com/response/CUle9X7sxYG"
-    },
-    {
-      "brand": "지방시대위원회",
-      "title": "국민 의견 수렴 설문조사",
-      "prize": "우수 응답 상금 30만~5만원·네이버페이 5천원",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://forms.gle/y8seVd2prmHmaRTo9"
-    },
-    {
-      "brand": "신세계까사",
-      "title": "REST HERE, SANTA 유튜브 댓글",
-      "prize": "신세계상품권 3만원 (5명)·네이버페이 1만원 (15명)",
-      "deadline": "2026-12-20",
-      "channel": "web",
-      "url": "https://www.youtube.com/watch?v=Phj01RBzkKw"
-    },
-    {
-      "brand": "인천광역시의회",
-      "title": "12월 이모지 퀴즈",
-      "prize": "다이소 모바일금액권 1만원권 (80명)",
-      "deadline": "2026-12-20",
-      "channel": "web",
-      "url": "https://www.threads.com/@incheon.council/post/Dgtuv63COJL/"
-    },
-    {
-      "brand": "한국건강가정진흥원",
-      "title": "가족친화경영 우수사례 만족도 조사",
-      "prize": "CU 모바일 상품권 5,000원권 (100명)",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://form.naver.com/response/EBjpd7nubty"
-    },
-    {
-      "brand": "완주문화관광재단",
-      "title": "완주공예오픈스튜디오 네이밍 공모전",
-      "prize": "완주사랑상품권 20만원 (1명)",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://form.naver.com/response/5Zh8ATO8Ca9"
-    },
-    {
-      "brand": "성평등가족부",
-      "title": "대표 누리집 이용만족도 조사",
-      "prize": "커피·제과상품권 1만원 (300명)",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://forms.gle/qBqAYrDdLrEm7ANK9"
-    },
-    {
-      "brand": "안성시",
-      "title": "2026년 10대 뉴스 선정 투표",
-      "prize": "네이버페이 1만원권 (100명)",
-      "deadline": "2026-12-20",
-      "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfb6L46RLEPiC2uz_7Ztna0Bs-S5PGouR_qCChmIweQ5ateYA/viewform"
-    },
-    {
-      "brand": "한국농어촌공사",
-      "title": "SNS 만족도 조사",
-      "prize": "네이버페이 1만원 (70명)",
-      "deadline": "2026-12-20",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/DgY37_MH44z/"
-    },
     {
       "brand": "국립중앙도서관",
       "title": "코리안메모리·온나루 만족도 조사",
@@ -81,14 +9,6 @@
       "deadline": "2026-12-21",
       "channel": "form",
       "url": "https://forms.gle/cV9t8FCJhVwjMgQj8"
-    },
-    {
-      "brand": "부산영어방송",
-      "title": "BeFM Kids 유튜브 만족도 조사",
-      "prize": "에어팟프로3·네이버페이 1만원 (35명)",
-      "deadline": "2026-12-21",
-      "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSevGmzGUZfY7jrhma-7IF3nOha7YJpZ1MGTUp_BwIatFcnBTw/viewform"
     },
     {
       "brand": "aT 더술닷컴",
@@ -113,6 +33,22 @@
       "deadline": "2026-12-21",
       "channel": "instagram",
       "url": "https://www.instagram.com/p/Dg9jMHfk9GR/"
+    },
+    {
+      "brand": "행정안전부",
+      "title": "지진안전 누리집 12월 OX 퀴즈",
+      "prize": "모바일 상품권 5,000원권 (30명)",
+      "deadline": "2026-12-22",
+      "channel": "form",
+      "url": "https://forms.gle/3VBYRpbVJTVwHKQz6"
+    },
+    {
+      "brand": "국립낙동강생물자원관",
+      "title": "나만의 담수생물 시상식 댓글 이벤트",
+      "prize": "올리브영 모바일상품권 1만원권 (50명)",
+      "deadline": "2026-12-22",
+      "channel": "instagram",
+      "url": "https://www.instagram.com/p/DhFIgu2j6Vd/"
     },
     {
       "brand": "순천시",
@@ -163,6 +99,22 @@
       "url": "https://www.instagram.com/p/Dg9JvJSPrcM/"
     },
     {
+      "brand": "국가유산진흥원",
+      "title": "국가무형유산 공개행사 설문조사",
+      "prize": "네이버페이 2만원권 (400명)",
+      "deadline": "2026-12-24",
+      "channel": "instagram",
+      "url": "https://www.instagram.com/p/DhFbs8vkVkB/"
+    },
+    {
+      "brand": "기획예산처",
+      "title": "2026 정책 MVP 국민투표",
+      "prize": "기프티콘 2만원 상당 (100명)",
+      "deadline": "2026-12-24",
+      "channel": "web",
+      "url": "https://mpb.opentest.kr/"
+    },
+    {
       "brand": "제주관광공사",
       "title": "제주 관광 데이터 한 판!",
       "prize": "네이버페이 1만원 (50명)",
@@ -177,6 +129,22 @@
       "deadline": "2026-12-31",
       "channel": "web",
       "url": "https://kr.enewsstory.com/131/sub3_7.html"
+    },
+    {
+      "brand": "한국환경공단 에어코리아",
+      "title": "2026 고객만족도 조사",
+      "prize": "GS25 5,000원권 (200명)",
+      "deadline": "2026-12-31",
+      "channel": "web",
+      "url": "https://www.airkorea.or.kr/web/eventPopup"
+    },
+    {
+      "brand": "서울시교육청",
+      "title": "서울, 모두를 위한 기본교육 공익캠페인 3종",
+      "prize": "기프티콘 총 495명 (BHC·커피·케이크 등)",
+      "deadline": "2026-12-31",
+      "channel": "web",
+      "url": "https://campaign.daum-kg.net/edu4all/"
     }
   ]
 }
