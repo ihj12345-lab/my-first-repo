@@ -1,39 +1,7 @@
 {
-  "updated_at": "2026-12-21T15:56:00+09:00",
+  "updated_at": "2026-12-22T15:50:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "국립중앙도서관",
-      "title": "코리안메모리·온나루 만족도 조사",
-      "prize": "커피 상품권 (100명)",
-      "deadline": "2026-12-21",
-      "channel": "form",
-      "url": "https://forms.gle/cV9t8FCJhVwjMgQj8"
-    },
-    {
-      "brand": "aT 더술닷컴",
-      "title": "채널 이용자 만족도 조사",
-      "prize": "네이버페이 5,000원권 (120명)",
-      "deadline": "2026-12-21",
-      "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfS-5HoZ1e7IwYzDIHXnVUz_8XmH5_TPGEI_pfabdebPp3nNA/viewform"
-    },
-    {
-      "brand": "얼라맘마",
-      "title": "연말감사제",
-      "prize": "네이버페이 최대 10만원 등",
-      "deadline": "2026-12-21",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/DhCLppon-Zc/"
-    },
-    {
-      "brand": "목우촌",
-      "title": "크리스마스 메뉴 이벤트",
-      "prize": "네이버페이 1만원권 (15명)",
-      "deadline": "2026-12-21",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/Dg9jMHfk9GR/"
-    },
     {
       "brand": "행정안전부",
       "title": "지진안전 누리집 12월 OX 퀴즈",
@@ -65,6 +33,14 @@
       "deadline": "2026-12-22",
       "channel": "instagram",
       "url": "https://www.instagram.com/p/Dg9QhcxC6JU/"
+    },
+    {
+      "brand": "KNCAP",
+      "title": "2027 EV5 자동차 안전도 평가 설문",
+      "prize": "배달의민족 1만원권 (50명)",
+      "deadline": "2026-12-22",
+      "channel": "web",
+      "url": "https://newsletter1.cafe24.com/kncap/kia-ev5.html"
     },
     {
       "brand": "한국소비자원",
@@ -123,6 +99,22 @@
       "url": "https://data.ijto.or.kr/bbs/BBSMSTR_000000000080/view.do?nttId=H000000000980Hm1qC2e"
     },
     {
+      "brand": "교육부",
+      "title": "청년의 오늘이 더 빛날 수 있도록 캠페인",
+      "prize": "투썸 아메리카노 (100명)",
+      "deadline": "2026-12-27",
+      "channel": "web",
+      "url": "https://campaign.daum-kg.net/shineyouth/"
+    },
+    {
+      "brand": "해양환경공단",
+      "title": "국가해양환경 온라인 교육센터 설문",
+      "prize": "커피 90명·케이크 10명 (100명)",
+      "deadline": "2026-12-29",
+      "channel": "form",
+      "url": "https://form.naver.com/response/AfJ4VwFUBhq"
+    },
+    {
       "brand": "국가철도공단",
       "title": "12월호 OX 퀴즈",
       "prize": "네이버페이 2만원권 (10명)",
@@ -145,6 +137,22 @@
       "deadline": "2026-12-31",
       "channel": "web",
       "url": "https://campaign.daum-kg.net/edu4all/"
+    },
+    {
+      "brand": "한국철도공사",
+      "title": "2026 베스트 서비스 국민투표",
+      "prize": "아메리카노 1잔 (500명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/1sMoU0ZbSt3"
+    },
+    {
+      "brand": "한국농어촌공사",
+      "title": "웹진 흙사랑 물사랑 11+12월호 퀴즈",
+      "prize": "배민 5만원·투썸 5천원 (22명)",
+      "deadline": "2026-12-31",
+      "channel": "web",
+      "url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html"
     }
   ]
 }
