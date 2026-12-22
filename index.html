@@ -6,9 +6,12 @@
 <meta name="theme-color" content="#0b1220">
 <title>월십만더 · 오늘의 경품 | 공모전 정보</title>
 <meta name="description" content="매달 10만 원 더! 오늘 바로 응모할 수 있는 경품·공모전 링크를 마감 임박 순으로 모았습니다. 월십만더 (@ihj123456)">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="월십만더 · 오늘의 경품 | 공모전 정보">
 <meta property="og:description" content="매달 10만 원 더 · 마감 임박 순 · 눌러서 바로 응모. 월십만더의 오늘의 경품·공모전 링크 모음 (@ihj123456)">
+<meta property="og:image" content="https://ihj12345-lab.github.io/my-first-repo/avatar.png">
 <style>
   :root {
     --bg: #0b1220;
@@ -42,8 +45,8 @@
   .brand-row { display: flex; align-items: center; gap: 10px; }
   .logo {
     width: 42px; height: 42px; border-radius: 13px;
-    display: grid; place-items: center; font-size: 22px;
-    background: linear-gradient(140deg, #23407a, #16223c);
+    display: block; object-fit: cover; flex: 0 0 auto;
+    background: #0d1b45;
     border: 1px solid var(--line);
     box-shadow: 0 6px 18px rgba(0,0,0,.25);
   }
@@ -170,7 +173,7 @@
 <div class="wrap">
   <header>
     <div class="brand-row">
-      <div class="logo" aria-hidden="true">🎁</div>
+      <img class="logo" src="avatar.png" alt="월십만더 캐릭터 프로필 이미지" width="42" height="42">
       <div>
         <h1 class="brand-name">월십만더</h1>
         <p class="tagline">매달 10만 원 더 · 오늘의 경품 | 공모전 정보</p>
