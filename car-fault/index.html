@@ -43,13 +43,6 @@
   .step b{width:26px;height:26px;border-radius:50%;background:var(--amber);color:#171b21;
     display:grid;place-items:center;font-size:14px}
 
-  /* ad slot */
-  .ad{margin:18px 0 0;border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
-    color:var(--muted);text-align:center;padding:14px 16px;font-size:13px;line-height:1.55}
-  .ad .ad-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;
-    border:1px solid var(--line);border-radius:5px;padding:2px 7px;margin-bottom:6px;color:var(--muted)}
-  .ad strong{color:var(--ink);display:block;font-size:15px}
-
   section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:22px;margin-top:18px}
   .sec-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
@@ -144,9 +137,6 @@
   .notice{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
     padding:18px 22px;font-size:13.5px;color:var(--muted);line-height:1.75}
   .notice b{color:var(--ink)}
-  .money{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
-  .money div{background:var(--surface2);border-radius:12px;padding:14px}
-  .money b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
   footer{text-align:center;color:var(--muted);font-size:13px;margin-top:26px;line-height:1.7}
   @media(max-width:560px){section.card{padding:18px 16px}.frame{width:calc(50% - 5px)}}
   .disclaimer{margin-top:18px;background:var(--surface);border:1.5px solid var(--amber);border-radius:14px;
@@ -195,12 +185,6 @@
     실제 비율은 보험사 협의·과실비율분쟁심의위원회 심의·법원 판단에 따라 달라질 수 있어요.
     업로드한 영상과 캡처 이미지는 <b>서버로 전송·저장되지 않고 이 기기 안에서만</b> 재생·표시됩니다.
     번호판·얼굴이 담긴 영상을 외부에 공유할 때는 개인정보가 드러나지 않게 가려주세요.
-  </div>
-
-  <div class="ad" aria-label="광고 영역">
-    <span class="ad-tag">광고</span>
-    <strong>상단 배너 광고 자리</strong>
-    출시 시 애드센스·애드몹 배너가 여기에 노출됩니다
   </div>
 
   <!-- 1. 영상 -->
@@ -302,23 +286,11 @@
     </ul>
   </section>
 
-  <div class="ad" aria-label="광고 영역">
-    <span class="ad-tag">광고</span>
-    <strong>결과 하단 광고 자리</strong>
-    결과를 본 직후라 노출·클릭률이 가장 높은 위치입니다
-  </div>
-
   <div class="notice">
     <b>꼭 알아두세요.</b> 이 앱은 시범 버전으로, 영상을 자동 분석하지 않습니다. 영상 속 상황을 직접 보고 고른 유형·요소를
     손해보험협회 「과실비율 인정기준」의 일반 기준에 대입해 계산합니다. 실제 보험사·법원 판단은
     속도, 신호, 도로 상황 등 세부 사정에 따라 달라질 수 있으니 참고용으로만 사용하세요.
     분쟁이 크면 보험사 과실비율 분쟁심의위원회나 전문가 상담을 권합니다.
-
-    <div class="money">
-      <div><b>💰 수익 모델 (구상)</b>상단 배너 + 결과 하단 광고, 무료 판단 후 전면 광고 1회</div>
-      <div><b>🤖 다음 단계</b>AI 영상 분석으로 유형·신호·차선 자동 인식 연동</div>
-      <div><b>📄 확장 기능</b>결과 리포트 PDF, 보험사 제출용 캡처 모음, 변호사 상담 연결</div>
-    </div>
   </div>
 
   <footer>교통사고 과실비율 계산기 · 시범 버전 (참고용)<br>영상은 기기 밖으로 나가지 않습니다</footer>
