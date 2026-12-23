@@ -256,7 +256,8 @@
   .ex-reback:active{transform:translateY(1px)}
 
   /* ── settings ── */
-  .qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}
+  @media(max-width:860px){ .qgrid{grid-template-columns:repeat(2,1fr)} }
   @media(max-width:560px){ .qgrid{grid-template-columns:1fr} }
   .qcard{position:relative;display:flex;flex-direction:column;gap:3px;background:var(--surface2);
     border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:74px}
@@ -400,7 +401,7 @@
       <div class="drop-btns">
         <button class="btn" id="pickBtn" type="button">📁 사진 선택 (여러 장)</button>
         <button class="btn ghost" id="folderBtn" type="button">🗂️ 폴더 선택</button>
-        <button class="btn sample" id="sampleBtn" type="button">✨ 예시 사진으로 먼저 체험하기</button>
+        <button class="btn sample" id="sampleBtn" type="button">✨ 예시 사진 6장으로 먼저 체험하기</button>
       </div>
       <input type="file" id="fileInput" accept="image/*" multiple hidden>
       <input type="file" id="folderInput" webkitdirectory multiple hidden>
@@ -448,7 +449,7 @@
 
     <div class="ftabs" id="folderTabs" role="tablist" aria-label="사진 폴더 분류"></div>
 
-    <div class="empty" id="analyzeEmpty">사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진으로 먼저 체험해 보세요.</b></div>
+    <div class="empty" id="analyzeEmpty">사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진 6장으로 먼저 체험해 보세요.</b> (내 사진이 아닌 예시 사진이에요)</div>
     <div class="grid" id="photoGrid"></div>
   </section>
 
@@ -473,6 +474,11 @@
         <input type="radio" name="q" value="60">
         <span class="qtop"><b class="qt">초경량</b><span class="qpct">60%</span></span>
         <span class="qd">SNS 공유·전송용 초경량</span>
+      </label>
+      <label class="qcard" data-q="50">
+        <input type="radio" name="q" value="50">
+        <span class="qtop"><b class="qt">절반</b><span class="qpct">50%</span></span>
+        <span class="qd">용량 절반 목표 · 최고 압축 · 전송용</span>
       </label>
     </div>
 
@@ -580,8 +586,8 @@ const ANALYSIS_MAX = 384;
 const BLUR_SENS_DEFAULT = 45;       // 기본 흔들림 판정 임계값 (Laplacian 분산 미만이면 '흔들림 의심') — UI에서 느슨20/보통45/엄격80 조절
 const CALIB_WEBP = 0.75;            // 원본 해상도 크롭 프로브 → 실제 용량 보정 계수
 const CALIB_JPEG = 0.87;
-const WEBP_Q = { 85: 1.40, 75: 1.00, 60: 0.86 };
-const JPEG_Q = { 85: 1.35, 75: 1.00, 60: 0.76 };
+const WEBP_Q = { 85: 1.40, 75: 1.00, 60: 0.86, 50: 0.79 };
+const JPEG_Q = { 85: 1.35, 75: 1.00, 60: 0.76, 50: 0.68 };
 const IMG_RE = /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i;
 
 const $ = (s) => document.querySelector(s);
@@ -1018,7 +1024,7 @@ function emptyMessage(key){
     case 'blur': return '😵 흔들림 의심 사진이 없어요.<br>불러온 사진이 모두 또렷해요 ✨';
     case 'shot': return '📱 스크린샷·문서로 추정되는 사진이 없어요.<br>세로로 긴 휴대폰 캡처(긴 변이 짧은 변의 1.9배 이상)나 파일명에 screenshot·캡처·문서가 들어간 이미지가 여기에 모여요.';
     case 'done': return '🗜️ 아직 압축 완료된 사진이 없어요.<br>STEP 4에서 <b>압축 시작</b>을 누르면 압축된 사진이 여기에 모여요.';
-    default: return '사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진으로 먼저 체험해 보세요.</b>';
+    default: return '사진을 불러오면 여기에 카드가 나와요.<br>위 STEP 1에서 사진을 올리거나 <b>✨ 예시 사진 6장으로 먼저 체험해 보세요.</b> (내 사진이 아닌 예시 사진이에요)';
   }
 }
 
