@@ -89,6 +89,63 @@
     padding: 7px 11px; border-radius: 10px; white-space: nowrap;
   }
 
+  /* quick nav */
+  .quicknav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 6px; margin: 8px -2px 0; padding: 8px 2px;
+    background: linear-gradient(180deg, rgba(11,18,32,.97), rgba(11,18,32,.88));
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .quicknav a {
+    flex: 1; text-align: center; text-decoration: none;
+    font-size: 12px; font-weight: 800; color: var(--sub);
+    background: rgba(157,176,214,.08); border: 1px solid var(--line);
+    border-radius: 999px; padding: 7px 4px; white-space: nowrap;
+  }
+  .quicknav a:active { color: var(--text); border-color: rgba(110,231,183,.45); }
+  .section-label .hint { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+  /* benefits from videos */
+  .benefit-note { margin: -2px 2px 10px; font-size: 12px; color: var(--sub); line-height: 1.55; }
+  .benefit-note b { color: var(--accent); }
+  .benefit-list { display: flex; flex-direction: column; gap: 10px; }
+  .benefit-card {
+    background: linear-gradient(180deg, #15283b 0%, #101f2f 100%);
+    border: 1px solid #27455d;
+    border-radius: 15px; padding: 12px 13px 11px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.18);
+  }
+  .benefit-top { display: flex; align-items: center; gap: 7px; }
+  .benefit-ico { font-size: 17px; line-height: 1; }
+  .benefit-title { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+  .benefit-badge {
+    margin-left: auto; font-size: 10.5px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    background: rgba(125,211,252,.14); color: var(--accent-2); border: 1px solid rgba(125,211,252,.3);
+  }
+  .benefit-badge.hot { background: rgba(255,107,107,.16); color: #ff8f8f; border-color: rgba(255,107,107,.45); }
+  .benefit-badge.warm { background: rgba(255,180,84,.14); color: var(--warm); border-color: rgba(255,180,84,.38); }
+  .benefit-desc { margin: 5px 0 0; font-size: 12.5px; color: var(--sub); line-height: 1.45; }
+  .benefit-actions { display: flex; gap: 7px; margin-top: 10px; }
+  .benefit-go {
+    flex: 1; display: block; text-align: center; text-decoration: none;
+    font-size: 12.5px; font-weight: 800; color: #06201a;
+    background: linear-gradient(120deg, var(--accent), #9be7ff);
+    padding: 8px 10px; border-radius: 9px;
+  }
+  .benefit-go:active { transform: scale(.985); }
+  .benefit-video {
+    display: inline-block; text-decoration: none; font-size: 12px; font-weight: 700;
+    color: var(--sub); border: 1px solid var(--line); background: rgba(157,176,214,.07);
+    padding: 8px 10px; border-radius: 9px; white-space: nowrap;
+  }
+  .yt-link {
+    display: block; margin-top: 12px; text-align: center; text-decoration: none;
+    font-size: 12.5px; font-weight: 800; color: #ff9d9d;
+    background: rgba(255,107,107,.08); border: 1px solid rgba(255,107,107,.3);
+    border-radius: 12px; padding: 11px 10px;
+  }
+
   /* list */
   .section-label {
     display: flex; align-items: center; justify-content: space-between;
@@ -186,6 +243,17 @@
     </div>
   </header>
 
+  <nav class="quicknav" aria-label="바로가기">
+    <a href="#tools">🛠️ 도구·상품</a>
+    <a href="#benefits">🎬 영상 혜택</a>
+    <a href="#prizes">🎁 오늘의 경품</a>
+  </nav>
+
+  <div class="section-label" id="tools">
+    <span>🛠️ 도구·상품</span>
+    <span class="hint">무료 앱 · 디지털 상품</span>
+  </div>
+
   <a class="app-link" href="car-fault/">
     <span class="ico" aria-hidden="true">🚗</span>
     <span><b>교통사고 과실비율 계산기 (무료)</b><span class="desc">블랙박스 영상 보며 직접 17개 유형 체크 · 설치 없음</span></span>
@@ -204,8 +272,239 @@
     <span class="go">열기 →</span>
   </a>
 
-  <div class="section-label">
-    <span>진행 중인 경품</span>
+  <div class="section-label" id="benefits">
+    <span>🎬 영상 속 혜택 신청 링크</span>
+    <span><b>17</b>개</span>
+  </div>
+  <p class="benefit-note">월십만더 유튜브(@10moreKR) 쇼츠·롱폼에 소개된 정책·혜택의 <b>공식 신청·안내 페이지</b>예요. 마감일은 영상 공개일(2026.12.22) 기준이라 바뀔 수 있으니 꼭 공식 안내에서 최신 조건을 확인하세요.</p>
+  <div class="benefit-list">
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🧓</span>
+        <span class="benefit-title">2027 노인일자리 신청</span>
+        <span class="benefit-badge hot">12/24 마감</span>
+      </div>
+      <p class="benefit-desc">역량활용형 월 77만 원 · 공익활동형 월 29만 원 · 지역별 마감 상이</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.seniorro.or.kr/" target="_blank" rel="noopener noreferrer">노인일자리 여기에서 신청 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/S0EZgpzKCzA" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">⚡</span>
+        <span class="benefit-title">에너지바우처</span>
+        <span class="benefit-badge hot">12/31 마감</span>
+      </div>
+      <p class="benefit-desc">1인 29만 5,200원 ~ 4인 이상 70만 1,300원 · 생계·의료 등 수급 세대</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.energyv.or.kr/" target="_blank" rel="noopener noreferrer">에너지바우처 공식 안내 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/1CYczApy2vw" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">💡</span>
+        <span class="benefit-title">한전 주택용 에너지캐시백</span>
+        <span class="benefit-badge warm">12월 검침분</span>
+      </div>
+      <p class="benefit-desc">1kWh당 최대 120원 · 다음 달 전기요금 차감 (한시 확대 기준)</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.korea.kr/news/policyNewsView.do?newsId=148965983" target="_blank" rel="noopener noreferrer">정책브리핑 공식 안내 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/lX4oJzIIkoA" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🎭</span>
+        <span class="benefit-title">문화누리카드 잔액 사용</span>
+        <span class="benefit-badge hot">12/31 23:59</span>
+      </div>
+      <p class="benefit-desc">1인 15만 원(청소년·준고령 +1만 원) · 남은 잔액은 자동 반납</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.mnuri.kr/" target="_blank" rel="noopener noreferrer">문화누리카드 잔액 확인 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/ZH0uTVLh764" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🎫</span>
+        <span class="benefit-title">청년문화예술패스</span>
+        <span class="benefit-badge hot">12/31 결제</span>
+      </div>
+      <p class="benefit-desc">2006~2007년생 · 수도권 15만·비수도권 20만 원 · 공연·전시·영화·도서</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://youthculturepass.or.kr/" target="_blank" rel="noopener noreferrer">청년문화예술패스 공식 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/watch?v=azH7icB9Iaw" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏦</span>
+        <span class="benefit-title">청약통장 소득공제</span>
+        <span class="benefit-badge hot">12/31 납입분</span>
+      </div>
+      <p class="benefit-desc">연 300만 원의 40% · 최대 120만 원 소득공제 · 무주택확인서 2월 말까지</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239022" target="_blank" rel="noopener noreferrer">국세청 안내 보기 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/9CHZxKPzZQg" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏠</span>
+        <span class="benefit-title">월세 세액공제</span>
+        <span class="benefit-badge warm">연말정산</span>
+      </div>
+      <p class="benefit-desc">총급여 8,000만 원 이하 · 최대 170만 원 · 전입 주소 일치 필요</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?mi=40613&amp;cntntsId=239025" target="_blank" rel="noopener noreferrer">국세청 안내 보기 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/Jgtu5DpgqX8" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">📈</span>
+        <span class="benefit-title">연금저축·IRP 세액공제</span>
+        <span class="benefit-badge hot">12/31 납입</span>
+      </div>
+      <p class="benefit-desc">합산 900만 원까지 · 최대 148만 5천 원 · 총급여 5,500만 원 이하 16.5%</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875" target="_blank" rel="noopener noreferrer">국세청 안내 보기 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/QxOX5cgodh0" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🎁</span>
+        <span class="benefit-title">고향사랑기부제</span>
+        <span class="benefit-badge hot">12/31 기부분</span>
+      </div>
+      <p class="benefit-desc">20만 원 기부 시 세액공제 14만 4천 + 답례품 6만 원 · 거주지 제외</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://ilovegohyang.go.kr/main.html" target="_blank" rel="noopener noreferrer">고향사랑e음에서 기부 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/WjL1jgdi2gw" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏪</span>
+        <span class="benefit-title">소상공인 경영안정 바우처</span>
+        <span class="benefit-badge hot">12/31 18시</span>
+      </div>
+      <p class="benefit-desc">1인 1사업체 25만 원 · 예산 소진 시 조기 종료 · 사용기한 2027.2.26</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://voucher.sbiz24.kr/" target="_blank" rel="noopener noreferrer">바우처 공식 신청 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/xIpEuM1rHko" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🩺</span>
+        <span class="benefit-title">국가건강검진</span>
+        <span class="benefit-badge hot">12/31 마감</span>
+      </div>
+      <p class="benefit-desc">만 20세 이상 짝수년도 출생자 · 일반검진 본인 부담 0원</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.nhis.or.kr/" target="_blank" rel="noopener noreferrer">국민건강보험공단 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/PTyDuJvAt_w" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🚌</span>
+        <span class="benefit-title">모두의카드 시차시간 교통비 환급</span>
+        <span class="benefit-badge warm">12월 이용분</span>
+      </div>
+      <p class="benefit-desc">최대 83.3% 환급 · 월 15회 이상 이용 · 출퇴근 시차시간에 탑승</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://korea-pass.kr/" target="_blank" rel="noopener noreferrer">모두의카드 공식 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/xZ68bOsZ8gQ" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏡</span>
+        <span class="benefit-title">전세보증금반환보증 보증료 지원</span>
+        <span class="benefit-badge">상시</span>
+      </div>
+      <p class="benefit-desc">최대 40만 원 · 보증금 3억 원 이하 무주택 임차인 (지자체 예산 소진 시 마감)</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.gov.kr/portal/rcvfvrSvc/dtlEx/161300000103" target="_blank" rel="noopener noreferrer">정부24에서 신청 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/CE2kFBAO3ak" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">👨‍👩‍👧</span>
+        <span class="benefit-title">다자녀 혜택 (취득세·KTX)</span>
+        <span class="benefit-badge">2027.12.31까지</span>
+      </div>
+      <p class="benefit-desc">자녀 2명부터 자동차 취득세 50% · KTX 어른 운임 30% 할인</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.gov.kr/portal/service/serviceInfo/131200000008" target="_blank" rel="noopener noreferrer">정부24 안내 보기 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/3AgxoNph2P0" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏘️</span>
+        <span class="benefit-title">정읍 민생지원금</span>
+        <span class="benefit-badge warm">1.11~2.5 신청</span>
+      </div>
+      <p class="benefit-desc">1인 30만 원 · 주소지 행정복지센터 방문 · 무기명 선불카드 지급</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.jeongeup.go.kr/" target="_blank" rel="noopener noreferrer">정읍시청 공식 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/zvaEIWxbdik" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏘️</span>
+        <span class="benefit-title">횡성 민생지원금</span>
+        <span class="benefit-badge warm">1월 중 지급</span>
+      </div>
+      <p class="benefit-desc">1인 20만 원 · 세부 신청 기간은 공고 확인 필요</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.hsg.go.kr/" target="_blank" rel="noopener noreferrer">횡성군청 공식 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/zvaEIWxbdik" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+    <div class="benefit-card">
+      <div class="benefit-top">
+        <span class="benefit-ico" aria-hidden="true">🏦</span>
+        <span class="benefit-title">주택연금 (한국주택금융공사)</span>
+        <span class="benefit-badge">상시</span>
+      </div>
+      <p class="benefit-desc">가입 가구 월수입 263만 원 · 예상 연금액은 나이·집값 따라 달라요</p>
+      <div class="benefit-actions">
+        <a class="benefit-go" href="https://www.hf.go.kr/" target="_blank" rel="noopener noreferrer">한국주택금융공사 →</a>
+        <a class="benefit-video" href="https://www.youtube.com/shorts/_NG-kIYJB9A" target="_blank" rel="noopener noreferrer">영상</a>
+      </div>
+    </div>
+
+  </div>
+  <a class="yt-link" href="https://www.youtube.com/@10moreKR" target="_blank" rel="noopener noreferrer">▶ 월십만더 유튜브 @10moreKR 새 영상 보기</a>
+
+  <div class="section-label" id="prizes">
+    <span>🎁 오늘의 경품·공모전</span>
     <span><b id="open-count">-</b>개</span>
   </div>
   <main id="list" class="list">
