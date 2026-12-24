@@ -1,39 +1,7 @@
 {
-  "updated_at": "2026-12-23T15:55:00+09:00",
+  "updated_at": "2026-12-24T15:55:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "aT 식생활교실",
-      "title": "FLTI 식생활 유형 찾기",
-      "prize": "신세계상품권 1만원권 (300명)",
-      "deadline": "2026-12-23",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/Dg9JvJSPrcM/"
-    },
-    {
-      "brand": "hy 한국야쿠르트",
-      "title": "이벤트",
-      "prize": "네이버페이 1만원 (50명)",
-      "deadline": "2026-12-23",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/DhCO5zmyIzc/"
-    },
-    {
-      "brand": "한국소비자원",
-      "title": "KCA 혁신과제 국민 체감도 조사",
-      "prize": "디지털 온누리상품권 2만원 (60명)",
-      "deadline": "2026-12-23",
-      "channel": "form",
-      "url": "https://form.naver.com/response/78Jo0sCkMwQ"
-    },
-    {
-      "brand": "한국소비자원",
-      "title": "KCA 국정과제 국민체감도 조사",
-      "prize": "디지털 온누리상품권 2만원 (50명)",
-      "deadline": "2026-12-23",
-      "channel": "form",
-      "url": "https://form.naver.com/response/IT7o18tHJUg"
-    },
     {
       "brand": "SH 서울주택도시개발공사",
       "title": "청렴일보 도전! 시민 팩트체커",
@@ -59,12 +27,36 @@
       "url": "https://mpb.opentest.kr/"
     },
     {
+      "brand": "농림축산식품부",
+      "title": "농식품 공공데이터 활용 만족도·수요조사",
+      "prize": "모바일 커피 쿠폰 5,000원 (100명)",
+      "deadline": "2026-12-24",
+      "channel": "form",
+      "url": "https://forms.gle/XTnEtYx66NSn94hB6"
+    },
+    {
+      "brand": "광주도시관리공사",
+      "title": "SNS 만족도 조사 이벤트",
+      "prize": "네이버페이 1만원 (20명)",
+      "deadline": "2026-12-25",
+      "channel": "instagram",
+      "url": "https://www.instagram.com/p/DhEvFYsRzVg/"
+    },
+    {
       "brand": "교육부",
       "title": "2026년도 교육시설 이용자 만족도 조사",
       "prize": "모바일 기프티콘 (1,000명)",
       "deadline": "2026-12-26",
       "channel": "form",
       "url": "https://forms.gle/TDAKVjyeWMfMhgnXA"
+    },
+    {
+      "brand": "NIA 한국지능정보사회진흥원",
+      "title": "원-윈도우 홈페이지 만족도 조사",
+      "prize": "모바일 상품권 5,000원 (100명)",
+      "deadline": "2026-12-27",
+      "channel": "form",
+      "url": "https://forms.gle/1bMQJ13RPqagvbxS8"
     },
     {
       "brand": "교육부",
@@ -89,6 +81,14 @@
       "deadline": "2026-12-29",
       "channel": "form",
       "url": "https://form.naver.com/response/AfJ4VwFUBhq"
+    },
+    {
+      "brand": "광주관광공사 비짓전남광주",
+      "title": "2026 비짓전남광주 SNS 만족도 조사",
+      "prize": "신세계 5만원·배민 3만원·메가커피 120 (133명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/4IyIhfQp9cF"
     },
     {
       "brand": "국가철도공단",
@@ -145,6 +145,14 @@
       "deadline": "2026-12-31",
       "channel": "form",
       "url": "https://form.naver.com/response/1sMoU0ZbSt3"
+    },
+    {
+      "brand": "한국투자 ACE ETF",
+      "title": "미국AI TOP6 Plus 초성 퀴즈",
+      "prize": "투썸 케이크 50·음료 50 (100명)",
+      "deadline": "2026-12-31",
+      "channel": "web",
+      "url": "https://www.aceetf.co.kr/cs/notice/7544"
     },
     {
       "brand": "한국환경공단 에어코리아",
