@@ -1,38 +1,22 @@
 {
-  "updated_at": "2026-12-24T15:55:00+09:00",
+  "updated_at": "2026-12-25T15:50:00+09:00",
   "account": "@ihj123456",
   "events": [
     {
-      "brand": "SH 서울주택도시개발공사",
-      "title": "청렴일보 도전! 시민 팩트체커",
-      "prize": "메가커피 카페라떼 (100명)",
-      "deadline": "2026-12-24",
+      "brand": "KTX매거진",
+      "title": "KTX매거진 독자 설문 조사",
+      "prize": "숙박권 2·카디건 2·티슈세트 10 (14명)",
+      "deadline": "2026-12-25",
       "channel": "form",
-      "url": "https://form.naver.com/response/IMG7wP92VsG"
+      "url": "https://form.naver.com/response/6eFCHQ72qRf"
     },
     {
-      "brand": "국가유산진흥원",
-      "title": "국가무형유산 공개행사 설문조사",
-      "prize": "네이버페이 2만원권 (400명)",
-      "deadline": "2026-12-24",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/DhFbs8vkVkB/"
-    },
-    {
-      "brand": "기획예산처",
-      "title": "2026 정책 MVP 국민투표",
-      "prize": "기프티콘 2만원 상당 (100명)",
-      "deadline": "2026-12-24",
+      "brand": "광명시",
+      "title": "5만 석 돔구장 응원 댓글 이벤트",
+      "prize": "네이버페이 1만원 (35~38명)",
+      "deadline": "2026-12-25",
       "channel": "web",
-      "url": "https://mpb.opentest.kr/"
-    },
-    {
-      "brand": "농림축산식품부",
-      "title": "농식품 공공데이터 활용 만족도·수요조사",
-      "prize": "모바일 커피 쿠폰 5,000원 (100명)",
-      "deadline": "2026-12-24",
-      "channel": "form",
-      "url": "https://forms.gle/XTnEtYx66NSn94hB6"
+      "url": "https://www.youtube.com/shorts/O-hUScoNUL8"
     },
     {
       "brand": "광주도시관리공사",
@@ -43,12 +27,36 @@
       "url": "https://www.instagram.com/p/DhEvFYsRzVg/"
     },
     {
+      "brand": "국민연금공단",
+      "title": "웹진 206호 OX 퀴즈",
+      "prize": "편의점 기프티콘 (15명)",
+      "deadline": "2026-12-25",
+      "channel": "web",
+      "url": "https://www.npswebzine.kr/html/vol206/event-03.php"
+    },
+    {
+      "brand": "국민연금공단",
+      "title": "웹진 206호 초성 퀴즈",
+      "prize": "커피 기프티콘 (15명)",
+      "deadline": "2026-12-25",
+      "channel": "web",
+      "url": "https://www.npswebzine.kr/html/vol206/event-02.php"
+    },
+    {
       "brand": "교육부",
       "title": "2026년도 교육시설 이용자 만족도 조사",
       "prize": "모바일 기프티콘 (1,000명)",
       "deadline": "2026-12-26",
       "channel": "form",
       "url": "https://forms.gle/TDAKVjyeWMfMhgnXA"
+    },
+    {
+      "brand": "인천 도시재생지원센터",
+      "title": "2026 홈페이지 이용자 만족도 조사",
+      "prize": "메가커피 아메리카노 (참여자 전원)",
+      "deadline": "2026-12-26",
+      "channel": "form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform"
     },
     {
       "brand": "NIA 한국지능정보사회진흥원",
