@@ -1,54 +1,16 @@
 {
-  "updated_at": "2026-12-25T15:50:00+09:00",
+  "updated_at": "2026-12-26T15:50:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "KTX매거진",
-      "title": "KTX매거진 독자 설문 조사",
-      "prize": "숙박권 2·카디건 2·티슈세트 10 (14명)",
-      "deadline": "2026-12-25",
-      "channel": "form",
-      "url": "https://form.naver.com/response/6eFCHQ72qRf"
-    },
-    {
-      "brand": "광명시",
-      "title": "5만 석 돔구장 응원 댓글 이벤트",
-      "prize": "네이버페이 포인트 1만원 (40명)",
-      "deadline": "2026-12-25",
-      "channel": "web",
-      "url": "https://www.youtube.com/shorts/O-hUScoNUL8"
-    },
-    {
-      "brand": "광주도시관리공사",
-      "title": "SNS 만족도 조사 이벤트",
-      "prize": "네이버페이 1만원 (20명)",
-      "deadline": "2026-12-25",
-      "channel": "instagram",
-      "url": "https://www.instagram.com/p/DhEvFYsRzVg/"
-    },
-    {
-      "brand": "국민연금공단",
-      "title": "웹진 206호 OX 퀴즈",
-      "prize": "편의점 기프티콘 (15명)",
-      "deadline": "2026-12-25",
-      "channel": "web",
-      "url": "https://www.npswebzine.kr/html/vol206/event-03.php"
-    },
-    {
-      "brand": "국민연금공단",
-      "title": "웹진 206호 초성 퀴즈",
-      "prize": "커피 기프티콘 (15명)",
-      "deadline": "2026-12-25",
-      "channel": "web",
-      "url": "https://www.npswebzine.kr/html/vol206/event-02.php"
-    },
     {
       "brand": "교육부",
       "title": "2026년도 교육시설 이용자 만족도 조사",
       "prize": "모바일 기프티콘 5,000원 상당 (1,000명)",
       "deadline": "2026-12-26",
       "channel": "form",
-      "url": "https://forms.gle/TDAKVjyeWMfMhgnXA"
+      "url": "https://forms.gle/TDAKVjyeWMfMhgnXA",
+      "condition": "구글폼 20문항 설문·대학생·교직원 대상 (로그인 없음)",
+      "announce": "발표일 미기재 · 당첨자 개별 안내"
     },
     {
       "brand": "인천 도시재생지원센터",
@@ -56,7 +18,9 @@
       "prize": "메가커피 아메리카노 (참여자 전원·조기마감 가능)",
       "deadline": "2026-12-26",
       "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform"
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
+      "condition": "구글폼 12문항 설문 (로그인 없음·이용 경험 없어도 가능)",
+      "announce": "2027-01-04(월) 개별 지급 안내 (공식 미기재)"
     },
     {
       "brand": "NIA 한국지능정보사회진흥원",
@@ -64,7 +28,9 @@
       "prize": "모바일 상품권 5,000원 (100명)",
       "deadline": "2026-12-27",
       "channel": "form",
-      "url": "https://forms.gle/1bMQJ13RPqagvbxS8"
+      "url": "https://forms.gle/1bMQJ13RPqagvbxS8",
+      "condition": "구글폼 설문 (로그인 없음)",
+      "announce": "2026-12-29(화)"
     },
     {
       "brand": "교육부",
@@ -72,7 +38,9 @@
       "prize": "투썸 아메리카노 (100명)",
       "deadline": "2026-12-27",
       "channel": "web",
-      "url": "https://campaign.daum-kg.net/shineyouth/"
+      "url": "https://campaign.daum-kg.net/shineyouth/",
+      "condition": "청년정책 카드 1건 확인 후 이름·연락처 제출 (로그인 없음)",
+      "announce": "2026-12-31(목)"
     },
     {
       "brand": "제주관광공사",
@@ -80,7 +48,19 @@
       "prize": "네이버페이 1만원 (50명)",
       "deadline": "2026-12-27",
       "channel": "web",
-      "url": "https://data.ijto.or.kr/bbs/BBSMSTR_000000000080/view.do?nttId=H000000000980Hm1qC2e"
+      "url": "https://data.ijto.or.kr/bbs/BBSMSTR_000000000080/view.do?nttId=H000000000980Hm1qC2e",
+      "condition": "네이버폼 5문항 퀴즈 만점자 추첨 (로그인 없음)",
+      "announce": "2026-12-28(월) 홈페이지"
+    },
+    {
+      "brand": "국가미세먼지정보센터",
+      "title": "2026 SNS 만족도 조사 이벤트",
+      "prize": "네이버페이 상품권 5,000원 (20명)",
+      "deadline": "2026-12-28",
+      "channel": "instagram",
+      "url": "https://www.instagram.com/p/DhMeEVkS3Wr/",
+      "condition": "@airgokr 인스타 팔로우·좋아요 + '참여완료' 댓글 + 구글폼 설문",
+      "announce": "2026-12-30(수)"
     },
     {
       "brand": "해양환경공단",
@@ -88,7 +68,19 @@
       "prize": "커피 90명·케이크 10명 (100명)",
       "deadline": "2026-12-29",
       "channel": "form",
-      "url": "https://form.naver.com/response/AfJ4VwFUBhq"
+      "url": "https://form.naver.com/response/AfJ4VwFUBhq",
+      "condition": "네이버폼 25문항 설문 (로그인 없음)",
+      "announce": "2026-12-30(수) 홈페이지 공지"
+    },
+    {
+      "brand": "한국콘텐츠진흥원",
+      "title": "2026 SNS 이용 만족도 및 정책사업 체감도 조사",
+      "prize": "네이버페이 포인트 1만원권 (250명)",
+      "deadline": "2026-12-30",
+      "channel": "form",
+      "url": "https://form.naver.com/response/9y1ZKj5HJeS",
+      "condition": "@kocca_official 인스타 팔로우 + 네이버폼 설문 17문항 (로그인 없음)",
+      "announce": "2027-01-07(목) 개별 안내 (공식 폼 미기재)"
     },
     {
       "brand": "광주관광공사 비짓전남광주",
@@ -96,7 +88,9 @@
       "prize": "신세계 5만원·배민 3만원·메가커피 120 (133명)",
       "deadline": "2026-12-31",
       "channel": "form",
-      "url": "https://form.naver.com/response/4IyIhfQp9cF"
+      "url": "https://form.naver.com/response/4IyIhfQp9cF",
+      "condition": "@gwangju_city 인스타 팔로우(발표일까지 유지) + 네이버폼 설문",
+      "announce": "2026-12-31(목) 게시물·개별 안내"
     },
     {
       "brand": "국가철도공단",
@@ -104,7 +98,9 @@
       "prize": "네이버페이 2만원권 (10명)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://kr.enewsstory.com/131/sub3_7.html"
+      "url": "https://kr.enewsstory.com/131/sub3_7.html",
+      "condition": "웹진 5문항 OX 퀴즈 (캡차 입력)",
+      "announce": "2027년 1+2월호 매거진 공지·개별 통보"
     },
     {
       "brand": "대한민국 정부",
@@ -112,7 +108,9 @@
       "prize": "장보기 1만·문화 5천·편의점 2천 (200명)",
       "deadline": "2026-12-31",
       "channel": "form",
-      "url": "https://form.naver.com/response/ELzF1DEjgGU"
+      "url": "https://form.naver.com/response/ELzF1DEjgGU",
+      "condition": "캠페인 영상 3편 시청 후 네이버폼 설문 (로그인 없음)",
+      "announce": "2027-01-08(금) 개별 안내"
     },
     {
       "brand": "서울시교육청",
@@ -120,7 +118,9 @@
       "prize": "기프티콘 총 495명 (BHC·커피·케이크 등)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://campaign.daum-kg.net/edu4all/"
+      "url": "https://campaign.daum-kg.net/edu4all/",
+      "condition": "공익캠페인 3종 퀴즈 참여 (로그인 없음·이름·연락처)",
+      "announce": "2027-01-08(금) 11:00 캠페인 페이지"
     },
     {
       "brand": "재정경제부",
@@ -128,7 +128,9 @@
       "prize": "문화상품권 2만원 (200명)",
       "deadline": "2026-12-31",
       "channel": "form",
-      "url": "https://form.naver.com/response/Gd9NxO7tNxg"
+      "url": "https://form.naver.com/response/Gd9NxO7tNxg",
+      "condition": "네이버폼 설문·정책제안 (15세 이상, 로그인 없음)",
+      "announce": "발표일 미기재 (2027-01-08 전후 확인)"
     },
     {
       "brand": "한국농어촌공사",
@@ -136,7 +138,9 @@
       "prize": "배민 5만원·투썸 5천원 (22명)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html"
+      "url": "https://www.ekr.or.kr/Kkrpub/webzine/2026/11+12/event2.html",
+      "condition": "구글폼 퀴즈 정답 제출",
+      "announce": "2027년 1+2월호 웹진 게재"
     },
     {
       "brand": "한국전력공사",
@@ -144,7 +148,9 @@
       "prize": "투썸플레이스 아메리카노 (100명)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://kepcoquiz.kr/"
+      "url": "https://kepcoquiz.kr/",
+      "condition": "자체 페이지 3문항 퀴즈 (로그인 없음)",
+      "announce": "2027-01-07(목) 개별 문자"
     },
     {
       "brand": "한국철도공사",
@@ -152,7 +158,9 @@
       "prize": "아메리카노 1잔 (500명)",
       "deadline": "2026-12-31",
       "channel": "form",
-      "url": "https://form.naver.com/response/1sMoU0ZbSt3"
+      "url": "https://form.naver.com/response/1sMoU0ZbSt3",
+      "condition": "네이버폼 3개 선택 (로그인 없음)",
+      "announce": "2027-01-08(금) 예정·개별 안내"
     },
     {
       "brand": "한국투자 ACE ETF",
@@ -160,7 +168,9 @@
       "prize": "투썸 케이크 50·음료 50 (100명)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://www.aceetf.co.kr/cs/notice/7544"
+      "url": "https://www.aceetf.co.kr/cs/notice/7544",
+      "condition": "홈페이지 초성 퀴즈 (로그인 없음)",
+      "announce": "2027-01-07(목) 홈페이지"
     },
     {
       "brand": "한국환경공단 에어코리아",
@@ -168,7 +178,39 @@
       "prize": "GS25 5,000원권 (200명)",
       "deadline": "2026-12-31",
       "channel": "web",
-      "url": "https://www.airkorea.or.kr/web/eventPopup"
+      "url": "https://www.airkorea.or.kr/web/eventPopup",
+      "condition": "자체 설문 15문항 (로그인 없음)",
+      "announce": "발표일 미기재 (외부 2027-01-08 표기)"
+    },
+    {
+      "brand": "국립항공박물관",
+      "title": "홈페이지 오픈 기념 응원 댓글 이벤트",
+      "prize": "투썸플레이스 아메리카노 (100명)",
+      "deadline": "2026-12-31",
+      "channel": "web",
+      "url": "https://www.aviation.or.kr/kor/51/event",
+      "condition": "이벤트 페이지에 응원 댓글(이름·휴대폰·100자) + 개인정보 동의 (로그인 없음)",
+      "announce": "2027-01-06(수) 당첨자 개별 안내"
+    },
+    {
+      "brand": "통일플러스센터",
+      "title": "홈페이지 2026년도 만족도 설문조사",
+      "prize": "스타벅스 아메리카노 Tall (50명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/59eD6Nhi0bG",
+      "condition": "네이버폼 설문 (로그인 없음·홈페이지 방문자 누구나)",
+      "announce": "2027-01-04(월) 홈페이지 공지"
+    },
+    {
+      "brand": "산업통상부",
+      "title": "월간 통상 12월호 퀴즈 이벤트",
+      "prize": "커피 기프티콘 (10명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://forms.gle/XLTfK7MViU1tvqmx5",
+      "condition": "통상 12월호 낱말 퍼즐(가로·세로)+4지선다 정답 구글폼 제출 (로그인 없음)",
+      "announce": "2027-01-08(금) 예정 (폼 미기재)"
     }
   ]
 }

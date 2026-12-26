@@ -198,6 +198,7 @@
     background: rgba(255,224,138,.08); border: 1px solid rgba(255,224,138,.2);
     padding: 5px 10px; border-radius: 9px;
   }
+  .cond, .ann { margin-top: 6px; font-size: 12.5px; color: var(--sub); line-height: 1.42; }
   .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; }
   .deadline { font-size: 12px; color: var(--sub); }
   .cta {
@@ -602,6 +603,8 @@
       '</div>' +
       '<h2 class="title">' + esc(ev.title) + '</h2>' +
       '<div class="prize">🎁 ' + esc(ev.prize) + '</div>' +
+      (ev.condition ? '<div class="cond">✅ ' + esc(ev.condition) + '</div>' : '') +
+      (ev.announce ? '<div class="ann">📅 발표 ' + esc(ev.announce) + '</div>' : '') +
       '<div class="card-bottom">' +
         '<span class="deadline">' + fmtDeadline(ev.deadline) + ' 마감</span>' +
         '<span class="cta">공식 페이지에서 응모하기 ↗</span>' +
