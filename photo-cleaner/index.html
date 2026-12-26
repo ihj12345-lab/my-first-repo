@@ -114,6 +114,10 @@
   .btn:active{transform:translateY(1px)}
   .btn:disabled{opacity:.45;cursor:not-allowed;filter:none;transform:none}
   .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+  /* 모바일: 폴더 선택은 지원되지 않아 숨기고 사진 선택·예시 버튼만 꽉 차게 */
+  html.is-mobile #folderBtn{display:none}
+  html.is-mobile .drop-btns{flex-direction:column;align-items:stretch}
+  html.is-mobile .drop-btns .btn{width:100%}
   .btn.sample{background:linear-gradient(100deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.3)}
   .btn.green{background:var(--green);color:#fff}
   .btn.zip{background:var(--green);color:#fff;min-height:42px;padding:10px 16px;font-size:14px}
@@ -594,6 +598,18 @@ const $ = (s) => document.querySelector(s);
 const hud = $('#hud'), savedVal = $('#savedVal'), savedPct = $('#savedPct'), hudDetail = $('#hudDetail');
 const dropEl = $('#drop'), fileInput = $('#fileInput'), folderInput = $('#folderInput');
 const pickBtn = $('#pickBtn'), folderBtn = $('#folderBtn'), sampleBtn = $('#sampleBtn');
+/* 모바일 환경 감지: 모바일 브라우저에서는 폴더 선택(webkitdirectory)이 동작하지 않음 */
+const IS_MOBILE_ENV = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+  || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+  || !('webkitdirectory' in document.createElement('input'))
+  || (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+if (IS_MOBILE_ENV){
+  document.documentElement.classList.add('is-mobile');
+  const dropBig = dropEl.querySelector('.big');
+  const dropFmt = dropBig ? dropBig.nextElementSibling : null;
+  if (dropBig) dropBig.textContent = '아래 버튼으로 사진을 골라 주세요';
+  if (dropFmt && dropFmt.tagName === 'P') dropFmt.textContent = 'JPG · PNG · WebP · GIF · AVIF';
+}
 const statusWrap = $('#statusWrap'), statusBar = $('#statusBar'), statusText = $('#statusText');
 const libBar = $('#libBar'), libCount = $('#libCount'), libTotal = $('#libTotal');
 const recBtn = $('#recBtn'), keepAllBtn = $('#keepAllBtn'), clearBtn = $('#clearBtn');
@@ -656,10 +672,10 @@ function triggerDownload(href, name){
   document.body.appendChild(a); a.click(); a.remove();
 }
 let toastTimer = null;
-function toast(msg){
+function toast(msg, dur){
   toastEl.textContent = msg; toastEl.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2600);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), dur || 2600);
 }
 
 /* ════════════════════ 상태 ════════════════════ */
@@ -2099,7 +2115,14 @@ async function runSample(){
 
 /* ════════════════════ 이벤트 연결 ════════════════════ */
 pickBtn.addEventListener('click', () => fileInput.click());
-folderBtn.addEventListener('click', () => folderInput.click());
+folderBtn.addEventListener('click', () => {
+  if (IS_MOBILE_ENV){
+    toast("모바일에서는 폴더 선택이 지원되지 않아 '사진 선택(여러 장)'으로 갤러리에서 골라 주세요.", 4500);
+    fileInput.click();
+    return;
+  }
+  folderInput.click();
+});
 sampleBtn.addEventListener('click', runSample);
 fileInput.addEventListener('change', () => {
   const files = [...fileInput.files];
