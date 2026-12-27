@@ -1,27 +1,7 @@
 {
-  "updated_at": "2026-12-26T15:50:00+09:00",
+  "updated_at": "2026-12-27T15:55:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "교육부",
-      "title": "2026년도 교육시설 이용자 만족도 조사",
-      "prize": "모바일 기프티콘 5,000원 상당 (1,000명)",
-      "deadline": "2026-12-26",
-      "channel": "form",
-      "url": "https://forms.gle/TDAKVjyeWMfMhgnXA",
-      "condition": "구글폼 20문항 설문·대학생·교직원 대상 (로그인 없음)",
-      "announce": "발표일 미기재 · 당첨자 개별 안내"
-    },
-    {
-      "brand": "인천 도시재생지원센터",
-      "title": "2026 홈페이지 이용자 만족도 조사",
-      "prize": "메가커피 아메리카노 (참여자 전원·조기마감 가능)",
-      "deadline": "2026-12-26",
-      "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdzwkwUrIJh2NfisZKHkHhlDrXH4zSYcRmJUzfjItnSk8-xfQ/viewform",
-      "condition": "구글폼 12문항 설문 (로그인 없음·이용 경험 없어도 가능)",
-      "announce": "2027-01-04(월) 개별 지급 안내 (공식 미기재)"
-    },
     {
       "brand": "NIA 한국지능정보사회진흥원",
       "title": "원-윈도우 홈페이지 만족도 조사",
@@ -81,6 +61,16 @@
       "url": "https://form.naver.com/response/9y1ZKj5HJeS",
       "condition": "@kocca_official 인스타 팔로우 + 네이버폼 설문 17문항 (로그인 없음)",
       "announce": "2027-01-07(목) 개별 안내 (공식 폼 미기재)"
+    },
+    {
+      "brand": "국민통합위원회",
+      "title": "웹진 《마음을 잇다》 12월호 퀴즈",
+      "prize": "네이버페이 1만원 50명·편의점 5천원 100명",
+      "deadline": "2026-12-30",
+      "channel": "form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
+      "condition": "웹진 읽고 4지선다 퀴즈 정답 제출 (구글폼·로그인 없음)",
+      "announce": "2026-12-31(목) 위원회 SNS·블로그 공지"
     },
     {
       "brand": "광주관광공사 비짓전남광주",
@@ -211,6 +201,46 @@
       "url": "https://forms.gle/XLTfK7MViU1tvqmx5",
       "condition": "통상 12월호 낱말 퍼즐(가로·세로)+4지선다 정답 구글폼 제출 (로그인 없음)",
       "announce": "2027-01-08(금) 예정 (폼 미기재)"
+    },
+    {
+      "brand": "NH농협카드",
+      "title": "NH pay X 박지훈 광고 온에어 이벤트",
+      "prize": "iPhone DUO 1·LG 스탠바이미2 MAX 1·닌텐도 스위치2 1·마샬 윌렌2 20 (23명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://nhpay-action.kr/",
+      "condition": "공식 영상에서 박지훈 손바닥 장면 초 맞히기 → 구글폼 정답·정보 제출 (로그인 없음)",
+      "announce": "2027-01-08(금) 개별 안내"
+    },
+    {
+      "brand": "군산시",
+      "title": "2026 공식 홍보채널 이용 만족도 조사",
+      "prize": "CJ상품권 1만원권 (100명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/K2yehtXILkv",
+      "condition": "네이버폼 31문항 설문 (로그인 없음·타지역 가능)",
+      "announce": "2027-01-08(금) 군산시 홈페이지"
+    },
+    {
+      "brand": "순천시",
+      "title": "2026 순천소식지 만족도 설문조사",
+      "prize": "모바일 기프티콘 1만원 상당 (50명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/KR6kMKBvSHQ",
+      "condition": "네이버폼 12문항 설문 (로그인 없음·순천시민 아니어도 가능)",
+      "announce": "2027-01-08(금)까지 개별 연락"
+    },
+    {
+      "brand": "광주인재평생교육진흥원",
+      "title": "웹진 무돌씨의 마르지 않는 샘 만족도 조사",
+      "prize": "배민 5만원 10명·올리브영 1만원 10명·커피 200명",
+      "deadline": "2027-01-05",
+      "channel": "form",
+      "url": "https://form.naver.com/response/KPHI7f3KADj",
+      "condition": "네이버폼 5쪽·31문항 설문 (로그인 없음·타지역 가능)",
+      "announce": "2027-01-11(월) 개별 문자"
     }
   ]
 }
