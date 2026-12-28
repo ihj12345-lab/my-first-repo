@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ihj12345-lab.github.io/my-first-repo/sitemap.xml
