@@ -40,7 +40,8 @@ input:focus,select:focus{border-color:var(--gold)}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
 .chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
-.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}.hint b{color:#cbd5e1}
+.warnbox{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#3a1b22;border:1px solid #7f3040;color:#fecaca;font-size:12px;line-height:1.55}
 .btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
 .btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
 #result{display:none}
@@ -79,14 +80,14 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <label for="gross">2026년 총급여<span class="h">비과세(식대 등) 뺀 연간 급여</span></label>
 <div class="u"><input id="gross" class="m" inputmode="numeric" placeholder="예: 50,000,000"><span>원</span></div>
 <div class="quick" id="quick"><button data-v="30000000">3천만</button><button data-v="40000000">4천만</button><button data-v="50000000">5천만</button><button data-v="70000000">7천만</button><button data-v="100000000">1억</button></div>
-<label for="paid">올해 미리 낸 소득세(기납부세액)<span class="h">지방소득세 빼고 1~12월 합계</span></label>
+<label for="paid">올해 미리 낸 소득세(기납부세액)<span class="h">소득세만 · 지방소득세 제외</span></label>
 <div class="u"><input id="paid" class="m" inputmode="numeric" placeholder="모르면 비워 두세요"><span>원</span></div>
-<p class="hint">급여명세서의 '소득세'를 12달 더하면 돼요. 비워 두면 카드·연금·의료비 같은 추가 공제 없이 세금을 떼었다고 보고 추정해요. 실제와 차이가 크니 가능하면 꼭 넣어 주세요.</p>
+<p class="hint"><b>원천징수영수증이 있으면</b> '기납부세액' 칸의 <b>소득세</b>(주(현)근무지 + 종(전)근무지 합계)를 넣어요. 같은 서류의 '산출세액'이나 '차감징수세액'이 아니에요. <b>급여명세서로 계산하면</b> 1~12월 급여명세서의 '소득세'(징수분)를 모두 더한 금액이에요. 4대보험료·지방소득세는 빼고 넣고, 지방소득세 10%는 결과에 자동으로 더해요. 비워 두면 카드·연금·의료비 같은 추가 공제 없이 뗐다고 보고 추정해요.</p>
 <div class="row">
 <div><label for="np">국민연금 연 납부액</label><div class="u"><input id="np" class="m" inputmode="numeric"><span>원</span></div></div>
 <div><label for="ins4">건강·장기요양·고용보험</label><div class="u"><input id="ins4" class="m" inputmode="numeric"><span>원</span></div></div>
 </div>
-<p class="hint">총급여를 넣으면 2026년 요율로 자동 채워져요. 원천징수영수증 숫자가 있으면 바꿔 넣으세요.</p>
+<p class="hint">총급여를 넣으면 2026년 요율로 자동 채워져요(국민연금은 1~6월 상한 637만·하한 40만 원, 7~12월 상한 659만·하한 41만 원을 나눠 반영). 원천징수영수증 숫자가 있으면 바꿔 넣으세요.</p>
 </div>
 
 <div class="card">
@@ -96,11 +97,12 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <div><label for="elder">그중 70세 이상</label><div class="u"><input id="elder" inputmode="numeric" value="0"><span>명</span></div></div>
 </div>
 <div class="row">
-<div><label for="kidsAll">자녀 수<span class="h">기본공제 대상</span></label><div class="u"><input id="kidsAll" inputmode="numeric" value="0"><span>명</span></div></div>
+<div><label for="kidsAll">자녀 수<span class="h">기본공제 대상 · 0~20세</span></label><div class="u"><input id="kidsAll" inputmode="numeric" value="0"><span>명</span></div></div>
 <div><label for="kids">그중 9~20세</label><div class="u"><input id="kids" inputmode="numeric" value="0"><span>명</span></div></div>
 </div>
-<p class="hint">자녀세액공제는 2026년 귀속부터 9세 이상 20세 이하 자녀가 대상이에요(첫째 25만·둘째 30만·셋째부터 40만 원). 자녀 수는 카드 공제 한도 계산에도 써요.</p>
-<label for="birth">2026년에 출산·입양한 아이</label>
+<p class="hint">기본공제 인원 = 본인 1명 + 배우자 + 자녀(자녀 수) + 70세 이상 부양가족이에요. 자녀세액공제는 기본공제 대상 자녀 중 2026년 귀속 9세 이상 20세 이하가 대상(첫째 25만·둘째 30만·셋째부터 40만 원)이고, <b>2017년생은 경과규정으로 제외</b>돼요. 자녀 수는 카드 공제 한도 계산에도 써요.</p>
+<div class="warnbox" id="famWarn"></div>
+<label for="birth">2026년에 출산·입양한 아이<span class="h">기본공제 대상 자녀에 포함</span></label>
 <select id="birth"><option value="0">없음</option><option value="300000">첫째 (30만 원)</option><option value="500000">둘째 (50만 원)</option><option value="700000">셋째 이상 (70만 원)</option></select>
 <label class="chk"><input type="checkbox" id="marry">2026년에 혼인신고를 했어요 (결혼세액공제 50만 원, 생애 1번)</label>
 </div>
@@ -165,7 +167,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <div class="note">
 <b>계산 순서</b> 총급여 − 근로소득공제 − 인적공제(1명 150만, 70세 이상 100만 추가) − 국민연금 − 건강·고용보험 − 주택청약 − 카드 소득공제 = 과세표준 → 기본세율(6~45%) → 근로소득·자녀·출산·결혼·연금계좌·보험·의료비·교육비·기부금·월세 세액공제를 빼서 결정세액을 구해요. 특별공제 대신 표준세액공제(13만 원)가 더 유리하면 그쪽을 써요. 환급액은 기납부세액과 결정세액의 차이에 지방소득세 10%를 더한 금액이에요.<br>
 <b>카드 공제</b> 신용카드 15%, 체크카드·현금영수증·도서공연 등 30%, 전통시장·대중교통 40%. 기본 한도는 총급여 7천만 원 이하 300만 원(자녀 1명 350만, 2명 이상 400만), 초과 250만 원(자녀 1명 275만, 2명 이상 300만)이고, 전통시장·대중교통·도서공연 등은 추가 한도(7천만 이하 300만, 초과 200만)가 있어요.<br>
-<b>빠진 것</b> 주택담보대출 이자, 고향사랑기부금, 장애인·한부모 추가공제, 중소기업 취업자 감면, 이월된 기부금 등은 넣지 않았어요. 부양가족 소득·나이 요건은 직접 확인하세요.<br><br>
+<b>빠진 것</b> 주택담보대출 이자, 고향사랑기부금(2026년부터 10만~20만 원 구간 44%, 20만 원 초과 16.5% 세액공제·지방소득세 포함 — 20만 원 기부 시 14만 4천 원 공제), 장애인·한부모 추가공제, 중소기업 취업자 감면, 이월된 기부금 등은 넣지 않았어요. 부양가족 소득·나이 요건과 월세·주택청약의 맞벌이 배우자 특례는 직접 확인하세요. 국민연금 상·하한은 2026년 1~6월 637만·40만 원, 7~12월 659만·41만 원 기준이에요.<br><br>
 <span class="tag">기준일 2026.12.28.</span><span class="tag">예상 계산</span><span class="tag">세무 자문 아님</span><br>
 출처: 국세청 「2026년 귀속 연말정산 달라지는 점」, 소득세법 제47조·제50조·제51조·제55조·제59조·제59조의2·제59조의3·제59조의4, 조세특례제한법 제87조·제95조의2·제126조의2. 실제 환급액은 회사 연말정산 결과와 다를 수 있어요. 정확한 금액은 국세청 홈택스 연말정산 간소화·모의계산이나 국세상담센터(126)로 확인하세요.
 </div>
@@ -191,8 +193,11 @@ document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{
 document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{$('gross').value=(+b.dataset.v).toLocaleString('ko-KR');autoIns()}));
 const T=window.YT=window.YT||{};
 // 2026년 근로자 부담 요율
-const NP=.0475,HI=.03595,LTC=.1314,EI=.009,NP_MAX=6590000,NP_MIN=410000;
-function ins4(g){const m=g/12;const np=Math.floor(Math.min(Math.max(m,NP_MIN),NP_MAX)*NP/10)*10*12;const hi=Math.floor(m*HI/10)*10;const ltc=Math.floor(hi*LTC/10)*10;const ei=Math.floor(m*EI/10)*10;return{np,other:(hi+ltc+ei)*12}}
+const NP=.0475,HI=.03595,LTC=.1314,EI=.009;
+// 국민연금 기준소득월액 상·하한: 2026년 1~6월 637만·40만 원, 7~12월 659만·41만 원(2026.7.1. 개정 고시)
+function ins4(g){const m=g/12;const npHalf=(lo,hi)=>Math.floor(Math.min(Math.max(m,lo),hi)*NP/10)*10;
+ const np=npHalf(400000,6370000)*6+npHalf(410000,6590000)*6;
+ const hi=Math.floor(m*HI/10)*10;const ltc=Math.floor(hi*LTC/10)*10;const ei=Math.floor(m*EI/10)*10;return{np,other:(hi+ltc+ei)*12}}
 function autoIns(){const g=num($('gross').value);if(!g)return;const r=ins4(g);if(!$('np').dataset.edited)$('np').value=r.np.toLocaleString('ko-KR');if(!$('ins4').dataset.edited)$('ins4').value=r.other.toLocaleString('ko-KR')}
 function basicTax(x){const B=[[14e6,.06,0],[50e6,.15,1.26e6],[88e6,.24,5.76e6],[150e6,.35,15.44e6],[300e6,.38,19.94e6],[500e6,.40,25.94e6],[1e9,.42,35.94e6],[Infinity,.45,65.94e6]];for(const [lim,r,d] of B){if(x<=lim)return Math.max(0,x*r-d)}}
 function earnDeduct(g){let d;if(g<=5e6)d=g*.7;else if(g<=15e6)d=3.5e6+(g-5e6)*.4;else if(g<=45e6)d=7.5e6+(g-15e6)*.15;else if(g<=100e6)d=12e6+(g-45e6)*.05;else d=14.75e6+(g-100e6)*.02;return Math.min(d,20e6)}
@@ -242,10 +247,28 @@ function estPaid(v){ // 카드·연금·특별공제 등 추가 공제가 없다
 T.compute=compute;T.estPaid=estPaid;
 let last='';
 function read(){const k=['gross','paid','np','ins4','credit','debit','market','transit','culture','psave','irp','sub','rent','ins','edu','medS','medG','don'];const v={};k.forEach(x=>v[x]=num($(x).value));
- v.fam=Math.max(1,Math.round(num($('fam').value)||1));v.elder=Math.round(num($('elder').value));v.kidsAll=Math.round(num($('kidsAll').value));v.kids=Math.min(Math.round(num($('kids').value)),v.kidsAll||99);
+ v.fam=Math.max(1,Math.round(num($('fam').value)||1));v.elder=Math.max(0,Math.round(num($('elder').value)));v.kidsAll=Math.max(0,Math.round(num($('kidsAll').value)));v.kids=Math.min(Math.max(0,Math.round(num($('kids').value))),v.kidsAll);
  v.birth=+$('birth').value;v.marry=$('marry').checked;v.homeless=$('homeless').checked;v.paidBlank=!$('paid').value.trim();return v}
+function famState(){return{fam:Math.max(1,Math.round(num($('fam').value)||1)),elder:Math.max(0,Math.round(num($('elder').value))),kidsAll:Math.max(0,Math.round(num($('kidsAll').value))),kids:Math.max(0,Math.round(num($('kids').value))),birth:+$('birth').value}}
+function famIssues(v){const e=[];
+ if(v.kids>v.kidsAll)e.push(`9~20세 자녀(${v.kids}명)가 기본공제 대상 자녀(${v.kidsAll}명)보다 많아요. 자녀 수를 먼저 맞춰 주세요.`);
+ if(v.birth>0&&v.kidsAll<1)e.push('2026년 출산·입양한 아이도 기본공제 대상 자녀예요. 자녀 수에 1명 이상 넣어 주세요.');
+ const minFam=1+v.kidsAll+v.elder;
+ if(v.fam<minFam)e.push(`기본공제 인원이 ${v.fam}명인데 본인 1명 + 자녀 ${v.kidsAll}명 + 70세 이상 ${v.elder}명이면 최소 ${minFam}명이에요. 배우자가 있으면 그만큼 더 넣어 주세요.`);
+ return e}
+function showFamWarn(msgs){const box=$('famWarn');if(!msgs.length){box.style.display='none';box.innerHTML='';return}box.innerHTML=msgs.map(m=>'⚠ '+m).join('<br>');box.style.display='block'}
+function refreshFam(notes){const v=famState();showFamWarn((notes||[]).concat(famIssues(v)))}
+function onFamCountChange(){const v=famState();const notes=[];let k=v.kids,kAll=v.kidsAll,e=v.elder,f=v.fam;
+ if(k>kAll){k=kAll;$('kids').value=String(k);notes.push(`9~20세 자녀 수를 기본공제 대상 자녀 수(${kAll}명)에 맞췄어요.`)}
+ const minFam=1+kAll+e;if(f<minFam){f=minFam;$('fam').value=String(f);notes.push(`기본공제 인원을 본인+자녀+70세 이상에 맞춰 ${f}명으로 조정했어요(배우자가 있으면 직접 늘려 주세요).`)}
+ refreshFam(notes)}
+['kidsAll','elder'].forEach(id=>$(id).addEventListener('input',onFamCountChange));
+$('kids').addEventListener('input',()=>{const v=famState();if(v.kids>v.kidsAll){$('kids').value=String(v.kidsAll);refreshFam([`9~20세 자녀 수는 기본공제 대상 자녀 수(${v.kidsAll}명)를 넘을 수 없어 ${v.kidsAll}명으로 맞췄어요.`])}else refreshFam()});
+$('fam').addEventListener('input',()=>refreshFam());
+$('birth').addEventListener('change',()=>refreshFam());
 function calc(){
  const v=read();if(!v.gross){alert('총급여를 넣어 주세요.');return}
+ const issues=famIssues(v);if(issues.length){refreshFam();alert('가족 인원을 확인해 주세요.\n• '+issues.join('\n• '));$('famWarn').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(!$('np').value||!$('ins4').value){const r=ins4(v.gross);if(!$('np').value)v.np=r.np;if(!$('ins4').value)v.ins4=r.other}
  const R=compute(v);const paid=v.paidBlank?estPaid(v):v.paid;const b=R.best;
  const diff=(paid-b.det)*1.1;

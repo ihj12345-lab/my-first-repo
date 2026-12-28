@@ -41,6 +41,7 @@ input:focus,select:focus{border-color:var(--gold)}
 .quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
 .chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
 .hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.warnbox{display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#3a1b22;border:1px solid #7f3040;color:#fecaca;font-size:12px;line-height:1.55}
 .btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
 .btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
 #result{display:none}
@@ -84,6 +85,8 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 </div>
 <label for="grace">거치기간<span class="h">이자만 내는 기간, 대출 기간에 포함</span></label>
 <div class="u"><input id="grace" inputmode="numeric" value="0"><span>개월</span></div>
+<p class="hint">거치기간은 대출 기간보다 짧아야 해요(예: 30년 대출에 거치 36개월이면 3년은 이자만 내고 남은 27년 동안 원금을 갚아요). 거치기간이 대출 기간 이상이면 계산하지 않고 경고를 보여 줘요.</p>
+<div class="warnbox" id="graceWarn"></div>
 <label>상환 방식 (상환표 기준)</label>
 <div class="seg seg3" id="mSeg"><button data-m="ann" class="on">원리금균등</button><button data-m="prin">원금균등</button><button data-m="bullet">만기일시</button></div>
 </div>
@@ -105,7 +108,8 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <div class="note"><b>원리금균등</b> 매달 같은 금액(원금+이자)을 내요. 처음엔 이자 비중이 크고 갈수록 원금 비중이 커져요. 월 부담이 일정해 계획 세우기 쉬워요.<br>
 <b>원금균등</b> 원금을 매달 똑같이 나눠 갚고, 남은 원금에 이자가 붙어요. 첫 달 부담이 가장 크고 점점 줄어들며, 총이자는 원리금균등보다 적어요.<br>
 <b>만기일시</b> 기간 동안 이자만 내고 원금은 마지막 달에 한꺼번에 갚아요. 총이자가 가장 많아요.<br>
-<b>계산 방식</b> 월 이자율 = 연 금리 ÷ 12, 원리금균등 월 상환액 = 대출금 × r(1+r)ⁿ ÷ ((1+r)ⁿ − 1). 거치기간에는 이자만 내고 남은 기간에 나눠 갚아요. 원 단위 반올림이라 은행 금액과 몇 원 다를 수 있어요.<br><br>
+<b>계산 방식</b> 월 이자율 = 연 금리 ÷ 12, 원리금균등 월 상환액 = 대출금 × r(1+r)ⁿ ÷ ((1+r)ⁿ − 1). 거치기간에는 이자만 내고 남은 기간에 나눠 갚아요. 원 단위 반올림이라 은행 금액과 몇 원 다를 수 있어요.<br>
+<b>참고 제도</b> 2025년 7월부터 스트레스 DSR 3단계가 시행돼 변동금리·혼합형 주택담보대출 한도를 심사할 때 스트레스 금리(기본 1.5%p, 수도권 규제지역 주담대는 상향 적용)를 더해요 — 실제 내는 이자가 아니라 한도 심사용이에요. 중도상환수수료는 2025년 1월부터 은행권, 2026년 1월 1일부터 상호금융권까지 실제 비용만 반영하도록 개편됐고, 대출 후 3년이 지나면 면제돼요.<br><br>
 <span class="tag">고정금리 가정</span><span class="tag">예상 계산</span><span class="tag">중도상환수수료 제외</span><br>
 변동금리는 금리가 바뀌면 상환액도 달라져요. 실제 상환액은 대출받은 은행의 상환 스케줄로 확인하세요.</div>
 </div>
@@ -125,7 +129,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(n)?0:n};
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
-const man=n=>{n=Math.round(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원'};
+const man=n=>{n=Math.round(n);let e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);if(m===10000){e+=1;m=0}return (e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원'};
 document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
 document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{$('amt').value=(+b.dataset.v).toLocaleString('ko-KR')}));
 let method='ann';
@@ -143,10 +147,19 @@ function schedule(P,annual,n,grace,m){
 const sum=(rows,c)=>rows.reduce((s,x)=>s+x[c],0);
 window.LOAN={schedule,sum};
 let last='';
+function graceCheck(){
+ const Y=num($('years').value),G=Math.max(0,Math.round(num($('grace').value))),n=Math.round(Y*12),box=$('graceWarn');
+ if(n>=1&&G>=n){box.textContent=`⚠ 거치기간(${G}개월)이 대출기간(${n}개월) 이상이면 계산할 수 없어요. 거치기간을 ${n-1}개월 이하로 넣어 주세요.`;box.style.display='block';return false}
+ box.style.display='none';box.textContent='';return true;
+}
+['years','grace'].forEach(id=>$(id).addEventListener('input',graceCheck));
 function calc(){
- const P=num($('amt').value),R=num($('rate').value),Y=num($('years').value),G=Math.round(num($('grace').value));
+ const P=num($('amt').value),R=num($('rate').value),Y=num($('years').value),G=Math.max(0,Math.round(num($('grace').value)));
  if(!P||!Y){alert('대출금과 기간을 넣어 주세요.');return}
- const n=Math.round(Y*12);const all={ann:schedule(P,R,n,G,'ann'),prin:schedule(P,R,n,G,'prin'),bullet:schedule(P,R,n,G,'bullet')};
+ const n=Math.round(Y*12);
+ if(n<1){alert('대출 기간은 최소 1개월(예: 0.1년) 이상이어야 해요.');return}
+ if(G>=n){graceCheck();alert(`거치기간(${G}개월)이 대출기간(${n}개월) 이상이면 계산할 수 없어요.\n거치기간을 ${n-1}개월 이하로 줄여 주세요.`);$('graceWarn').scrollIntoView({behavior:'smooth',block:'center'});return}
+ const all={ann:schedule(P,R,n,G,'ann'),prin:schedule(P,R,n,G,'prin'),bullet:schedule(P,R,n,G,'bullet')};
  const names={ann:'원리금균등',prin:'원금균등',bullet:'만기일시'};
  const rows=all[method];const first=rows[Math.min(G,n-1)];const tot=sum(rows,3);
  $('rTitle').textContent=`${names[method]} · ${G?'거치 후 ':''}첫 달 상환액`;
