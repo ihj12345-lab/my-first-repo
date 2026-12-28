@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>청약가점 계산기 2026 (84점 만점, 배우자 통장 합산) | 월십만더</title>
+<meta name="description" content="무주택기간·부양가족 수·청약통장 가입기간을 날짜로 넣으면 모집공고일 기준 청약가점(84점 만점)을 자동 계산합니다. 배우자 청약통장 가입기간 최대 3점 합산 반영.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/subscription-score-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/subscription-score-calculator/">
+<meta property="og:title" content="청약가점 계산기 2026 (84점 만점, 배우자 통장 합산) | 월십만더">
+<meta property="og:description" content="내 청약가점은 몇 점? 날짜만 넣으면 84점 만점 기준으로 바로 계산.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"청약가점 계산기 2026 (84점 만점, 배우자 통장 합산)","url":"https://ihj12345-lab.github.io/my-first-repo/subscription-score-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>청약가점</b> 계산기<br>84점 만점, 내 점수는?</h1>
+<p class="lead">무주택기간(32점)·부양가족 수(35점)·청약통장 가입기간(17점)을 날짜만 넣으면 모집공고일 기준으로 계산해요. 2024년부터 더해지는 배우자 통장 가입기간(최대 3점)도 반영했어요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<h2>기준일</h2>
+<label for="base">입주자 모집공고일<span class="h">모르면 오늘 날짜</span></label>
+<input type="date" id="base">
+</div>
+
+<div class="card">
+<h2>1. 무주택기간 (최대 32점)</h2>
+<div class="seg" id="ownSeg"><button data-v="1" class="on">세대원 모두 무주택</button><button data-v="0">집 있는 세대원 있음</button></div>
+<div id="ownBox">
+<label for="birth">본인 생년월일</label><input type="date" id="birth" value="1990-01-01">
+<label for="marry">혼인신고일<span class="h">미혼이면 비워 두기</span></label><input type="date" id="marry">
+<label for="sold">마지막으로 집을 판 날<span class="h">집을 가진 적 없으면 비워 두기</span></label><input type="date" id="sold">
+<p class="hint">무주택기간은 만 30세가 된 날부터 세요. 30세 전에 혼인신고를 했다면 혼인신고일부터, 집을 판 적이 있다면 무주택이 된 날(가장 최근)부터예요. 전용 60㎡ 이하·공시가격 수도권 1억 3천만 원(지방 8천만 원) 이하 주택 1채만 가진 경우는 무주택으로 봐요.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>2. 부양가족 수 (최대 35점)</h2>
+<label for="fam">본인을 뺀 부양가족 수</label>
+<div class="u"><input id="fam" inputmode="numeric" value="0"><span>명</span></div>
+<div class="quick" id="famQuick"><button data-v="0">0명</button><button data-v="1">1명</button><button data-v="2">2명</button><button data-v="3">3명</button><button data-v="4">4명</button><button data-v="6">6명 이상</button></div>
+<p class="hint">배우자, 미혼 자녀, 같은 주민등록표에 3년 이상 함께 올라 있는 부모·조부모(본인이 세대주, 부모가 무주택일 때)가 들어가요. 30세 이상 미혼 자녀는 1년 이상 함께 올라 있어야 해요. 배우자와 세대가 분리돼 있어도 배우자는 들어가요.</p>
+</div>
+
+<div class="card">
+<h2>3. 청약통장 가입기간 (최대 17점)</h2>
+<label for="join">본인 청약통장 가입일</label><input type="date" id="join" value="2015-01-01">
+<label for="sjoin">배우자 청약통장 가입일<span class="h">없으면 비워 두기 · 민영주택 가점제</span></label><input type="date" id="sjoin">
+<p class="hint">배우자 통장 가입기간은 절반만 인정해 최대 3점(1년 미만 1점, 1~2년 2점, 2년 이상 3점)을 더하고, 본인 점수와 합쳐 17점을 넘지 않아요. 예전 청약예금·부금에서 전환했다면 처음 가입한 날을 넣으세요.</p>
+</div>
+
+<button class="btn" id="calc">가점 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t">내 청약가점</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div>
+<div class="bar" id="rBar"></div><div class="legend"><span><b style="background:#ffbe28"></b>무주택기간</span><span><b style="background:#2dd4bf"></b>부양가족</span><span><b style="background:#60a5fa"></b>통장 가입기간</span></div></div>
+<div class="card"><h2>항목별 점수</h2><table id="rTable"></table><p class="note" id="rNote"></p></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>배점표</h2>
+<table>
+<tr><th>항목</th><th>기준</th><th>점수</th></tr>
+<tr><td>무주택기간</td><td>1년 미만 2점, 1년마다 +2점</td><td>15년 이상 32</td></tr>
+<tr><td>부양가족 수</td><td>0명 5점, 1명마다 +5점</td><td>6명 이상 35</td></tr>
+<tr><td>통장 가입기간</td><td>6개월 미만 1, 1년 미만 2, 1년마다 +1</td><td>15년 이상 17</td></tr>
+</table>
+<div class="note" style="margin-top:10px">만 30세 전 미혼이거나 집을 가진 세대원이 있으면 무주택기간은 0점이에요. 2018년 12월 이후 계약한 분양권·입주권은 주택으로 봐요.<br><br>
+<span class="tag">기준일 2026.12.28.</span><span class="tag">예상 계산</span><span class="tag">당첨 보장 아님</span><br>
+출처: 주택공급에 관한 규칙 별표1(가점제 적용기준), 청약홈 청약가점 안내. 가점을 잘못 넣고 당첨되면 부적격 처리되고 일정 기간 청약이 제한될 수 있어요. 신청 전에 꼭 청약홈(www.applyhome.co.kr)의 청약가점 계산과 입주자 모집공고문으로 확인하세요.</div>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기 (원리금균등·원금균등)</a>
+<a class="mini" href="../yearend-tax-calculator/">🧾 2026 연말정산 환급액 계산기</a>
+<a class="mini" href="../salary-calculator/">💰 연봉 실수령액·건보료 계산기</a>
+</div>
+
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 청약·부동산 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const pd=s=>{if(!s)return null;const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+// 날짜 a부터 b까지 꽉 찬 해·달 수
+function fullMonths(a,b){let m=(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth());if(b.getDate()<a.getDate())m--;return m}
+function addYears(d,n){return new Date(d.getFullYear()+n,d.getMonth(),d.getDate())}
+function score(v){
+ const base=v.base;let hs=0,hYears=null,hStart=null,why='';
+ if(v.homeless){
+  const b30=addYears(v.birth,30);
+  let start=b30;if(v.marry&&v.marry<b30)start=v.marry;
+  if(v.sold&&v.sold>start)start=v.sold;
+  if(start>base){hs=0;why=v.marry?'':'만 30세 전 미혼이라 무주택기간은 0점이에요.'}
+  else{hYears=Math.floor(fullMonths(start,base)/12);hs=Math.min(32,2+2*hYears);hStart=start}
+ }else why='집을 가진 세대원이 있어 무주택기간은 0점이에요.';
+ const fs=Math.min(35,5+5*Math.max(0,v.fam));
+ let js=0,jm=null;
+ if(v.join&&v.join<=base){jm=fullMonths(v.join,base);js=jm<6?1:jm<12?2:Math.min(17,2+Math.floor(jm/12))}
+ let ss=0;if(v.sjoin&&v.sjoin<=base){const sm=fullMonths(v.sjoin,base);ss=sm<12?1:sm<24?2:3}
+ const jt=Math.min(17,js+ss);
+ return{hs,hYears,hStart,why,fs,js,ss,jt,jm,total:hs+fs+jt};
+}
+window.SUB={score};
+const today=new Date();$('base').value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+let homeless=1;
+document.querySelectorAll('#ownSeg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ownSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');homeless=+b.dataset.v;$('ownBox').style.display=homeless?'block':'none'}));
+document.querySelectorAll('#famQuick button').forEach(b=>b.addEventListener('click',()=>{$('fam').value=b.dataset.v}));
+const ymd=d=>`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}.`;
+let last='';
+function calc(){
+ const v={base:pd($('base').value)||today,homeless:!!homeless,birth:pd($('birth').value),marry:pd($('marry').value),sold:pd($('sold').value),fam:Math.round(parseFloat($('fam').value)||0),join:pd($('join').value),sjoin:pd($('sjoin').value)};
+ if(v.homeless&&!v.birth){alert('생년월일을 넣어 주세요.');return}
+ const r=score(v);
+ $('rVal').textContent=r.total+'점';
+ $('rSub').textContent=`84점 만점 기준 · ${ymd(v.base)} 공고 기준`;
+ $('rBar').innerHTML=`<i style="width:${r.hs/84*100}%;background:#ffbe28"></i><i style="width:${r.fs/84*100}%;background:#2dd4bf"></i><i style="width:${r.jt/84*100}%;background:#60a5fa"></i>`;
+ $('rTable').innerHTML=`<tr><th>항목</th><th>내 기간</th><th>점수</th></tr>
+ <tr><td>무주택기간</td><td>${r.hYears===null?'-':r.hYears+'년'}</td><td>${r.hs} / 32</td></tr>
+ <tr><td>부양가족 수</td><td>${v.fam}명</td><td>${r.fs} / 35</td></tr>
+ <tr><td>통장 가입기간</td><td>${r.jm===null?'-':Math.floor(r.jm/12)+'년 '+(r.jm%12)+'개월'}</td><td>${r.js} / 17</td></tr>
+ ${r.ss?`<tr><td>배우자 통장</td><td>합산</td><td>+${r.ss}${r.js+r.ss>17?' (17점까지)':''}</td></tr>`:''}
+ <tr class="tot"><td>합계</td><td></td><td>${r.total} / 84</td></tr>`;
+ const tips=[];if(r.why)tips.push(r.why);if(r.hStart)tips.push(`무주택기간은 ${ymd(r.hStart)}부터 셌어요.`);
+ if(r.hs<32&&r.hYears!==null){const next=addYears(r.hStart,r.hYears+1);tips.push(`${ymd(next)}부터 무주택 점수가 2점 올라요.`)}
+ if(r.js<17&&r.jm!==null&&r.jm>=12){const next=addYears(v.join,Math.floor(r.jm/12)+1);tips.push(`${ymd(next)}부터 통장 점수가 1점 올라요.`)}
+ $('rNote').textContent=tips.join(' ');
+ last=`[월십만더 청약가점 계산기]\n내 청약가점 ${r.total}점 / 84점\n무주택 ${r.hs} · 부양가족 ${r.fs} · 통장 ${r.jt}\n※ 예상 계산, 청약홈에서 꼭 확인`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+$('share').addEventListener('click',async()=>{const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title:'청약가점 계산기 | 월십만더',text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}});
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+
+</body>
+</html>
