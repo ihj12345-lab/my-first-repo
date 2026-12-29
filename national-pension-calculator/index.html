@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국민연금 예상 수령액 계산기 2026 | 소득대체율 43% 개편 반영 | 월십만더</title>
+<meta name="description" content="출생연도, 가입 시작·종료 연도, 월 소득을 넣으면 2026년 연금개혁(소득대체율 43%, 보험료율 9.5%)을 반영한 국민연금 노령연금 예상 월 수령액과 조기·연기 수령액을 계산합니다.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/national-pension-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/national-pension-calculator/">
+<meta property="og:title" content="국민연금 예상 수령액 계산기 2026 | 소득대체율 43% 개편 반영 | 월십만더">
+<meta property="og:description" content="소득대체율 43% 개편 반영, 내 국민연금 한 달에 얼마 받을까?">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"국민연금 예상 수령액 계산기 2026","url":"https://ihj12345-lab.github.io/my-first-repo/national-pension-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>국민연금</b> 예상 수령액<br>한 달에 얼마 받을까?</h1>
+<p class="lead">출생연도와 가입 기간, 월 소득만 넣으면 2026년 연금개혁을 반영한 노령연금 예상 월 수령액을 오늘 돈 가치로 보여 줘요. 일찍 받거나 늦게 받을 때 금액도 비교해요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<div class="row">
+<div><label for="birth">출생연도</label><div class="u"><input id="birth" inputmode="numeric" value="1982"><span>년</span></div></div>
+<div><label for="inc">월 소득 (세전)</label><div class="u"><input id="inc" class="m" inputmode="numeric" value="3,500,000"><span>원</span></div></div>
+</div>
+<div class="row">
+<div><label for="from">가입 시작 연도</label><div class="u"><input id="from" inputmode="numeric" value="2008"><span>년</span></div></div>
+<div><label for="to">납부 끝 연도</label><div class="u"><input id="to" inputmode="numeric" value="2041"><span>년</span></div></div>
+</div>
+<label for="gap">그 사이 안 낸 기간<span class="h">휴직·실직·납부예외 등</span></label>
+<div class="u"><input id="gap" inputmode="numeric" value="0"><span>개월</span></div>
+<label for="start">연금 받기 시작할 나이</label>
+<select id="start"></select>
+<p class="hint">납부는 만 60세가 되는 해까지 가정이 일반적이에요. 1969년생 이후는 만 65세부터 받아요.</p>
+</div>
+
+<button class="btn" id="calc">예상 연금 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="rTitle">예상 월 연금액 (오늘 돈 가치)</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>받는 나이별 비교</h2><table id="cmp"></table><p class="note" id="cmpNote"></p></div>
+<div class="card"><h2>계산 내역</h2><table id="tb"></table></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>계산 방식</h2>
+<div class="note"><b>기본연금액</b> = 비례상수 × (A값 + B값) × (1 + 0.05 × 20년 넘는 가입월수 ÷ 12). 가입기간이 20년보다 짧으면 가입연수 ÷ 20만큼 받아요. 10년(120개월) 이상 내야 노령연금을 받을 수 있어요.<br>
+<b>비례상수</b> 가입한 해마다 달라요. 1988~1998년 2.4, 1999~2007년 1.8, 2008년 1.5, 2009년부터 해마다 0.015씩 내려 2025년 1.245, 2026년부터 1.29(소득대체율 43%)예요. 이 계산기는 가입한 해별 상수를 가입월수로 평균 내요.<br>
+<b>A값</b> 전체 가입자의 최근 3년 평균소득월액, 2026년 적용 3,193,511원. <b>B값</b> 내 가입기간 평균소득월액이에요. 실제로는 과거 소득을 오늘 가치로 다시 계산(재평가)하는데, 이 계산기는 지금 월 소득이 가입기간 내내 같은 수준이었다고 가정해요(기준소득월액 상한 659만원, 하한 41만원 적용).<br>
+<b>조기·연기</b> 일찍 받으면 1년에 6%씩(최대 5년 30%) 줄고, 늦게 받으면 1년에 7.2%씩(최대 5년 36%) 늘어요.<br><br>
+<span class="tag">오늘 돈 가치</span><span class="tag">부양가족연금 제외</span><span class="tag">크레딧 제외</span><br>
+실제 연금은 해마다 물가만큼 올라요. 정확한 예상액은 국민연금공단 「내 연금 알아보기」나 1355로 확인하세요.</div>
+<p class="src">기준일 2026년 12월 29일 · 출처: 국민연금공단 연금액 산정식(A값 3,193,511원, 비례상수 1.29), 보건복지부 「2026년부터 달라지는 연금제도」(2025. 12. 29., 뉴시스·정책브리핑), 2026년 7월 기준소득월액 상·하한 조정, 국민연금법 제51·61·62·63조의2</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../severance-calculator/">📦 퇴직금·연차수당 계산기</a>
+<a class="mini" href="../salary-calculator/">💰 연봉 실수령액·건보료 계산기</a>
+<a class="mini" href="../unemployment-benefit-calculator/">💼 실업급여(구직급여) 계산기</a>
+<a class="mini" href="../home-tax-calculator/">🏢 주택 취득세·양도세 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+const A=3193511,CAPB=6590000,FLOORB=410000;
+function coef(y){if(y<=1998)return 2.4;if(y<=2007)return 1.8;if(y<=2025)return Math.round((1.5-0.015*(y-2008))*1000)/1000;return 1.29}
+function normalAge(b){if(b<=1952)return 60;if(b<=1956)return 61;if(b<=1960)return 62;if(b<=1964)return 63;if(b<=1968)return 64;return 65}
+function pension(birth,inc,from,to,gap,startAge){
+ const B=Math.min(CAPB,Math.max(FLOORB,inc));const yrs=[];for(let y=Math.max(1988,from);y<=to;y++)yrs.push(y);
+ const totalM=yrs.length*12;const P=Math.max(0,totalM-gap);
+ // 안 낸 기간은 가입 기간 전체에 고르게 뺐다고 보고 가중평균 상수 계산
+ const c=yrs.reduce((s,y)=>s+coef(y)*12,0)/Math.max(1,totalM);
+ const n=Math.max(0,P-240);
+ let annual=c*(A+B)*(1+0.05*n/12);if(P<240)annual=c*(A+B)*(P/240);
+ const na=normalAge(birth);const diff=startAge-na;const f=diff<0?1+0.06*diff:1+0.072*diff;
+ return {B,P,c,annual,monthly:annual/12,na,f,eligible:P>=120,pay:annual/12*f};
+}
+window.NPS={pension,coef,normalAge};
+function fillStart(){const na=normalAge(num($('birth').value)||1982);const sel=$('start');const cur=+sel.value;sel.innerHTML='';
+ for(let a=na-5;a<=na+5;a++){const o=document.createElement('option');o.value=a;o.textContent=`만 ${a}세${a===na?' (정상 수령)':a<na?` (조기 ${na-a}년)`:` (연기 ${a-na}년)`}`;if(a===(cur&&cur>=na-5&&cur<=na+5?cur:na))o.selected=true;sel.appendChild(o)}}
+fillStart();$('birth').addEventListener('change',fillStart);
+function calc(){
+ const b=num($('birth').value),inc=num($('inc').value),fr=num($('from').value),to=num($('to').value),gap=Math.max(0,num($('gap').value)),sa=+$('start').value;
+ if(!b||!inc||!fr||!to||to<fr){alert('출생연도, 월 소득, 가입 연도를 확인해 주세요.');return}
+ const r=pension(b,inc,fr,to,gap,sa);
+ if(!r.eligible){$('rVal').textContent='가입기간 부족';$('rSub').textContent=`가입 ${r.P}개월 · 노령연금은 120개월(10년) 이상 내야 받아요. 반환일시금이나 추가 납부(임의계속가입)를 알아보세요.`;$('cmp').innerHTML='';$('cmpNote').textContent='';$('tb').innerHTML='';$('result').style.display='block';return}
+ $('rTitle').textContent=`만 ${sa}세부터 받는 예상 월 연금액 (오늘 돈 가치)`;
+ $('rVal').textContent=man(r.pay);
+ $('rSub').textContent=`가입 ${Math.floor(r.P/12)}년 ${r.P%12}개월 · 정상 수령 나이 만 ${r.na}세 · 연 ${man(r.pay*12)}`;
+ let h='<tr><th>받기 시작</th><th>월 연금액</th><th>비율</th></tr>';
+ [-5,-3,-1,0,1,3,5].forEach(d=>{const a=r.na+d;const f=d<0?1+0.06*d:1+0.072*d;h+=`<tr${a===sa?' class="tot"':''}><td>만 ${a}세</td><td>${won(r.monthly*f)}</td><td>${Math.round(f*1000)/10}%</td></tr>`});
+ $('cmp').innerHTML=h;
+ const be=(()=>{const e=r.monthly*0.7,n=r.monthly;return Math.ceil(5*e/(n-e))})();
+ $('cmpNote').textContent=`5년 일찍 받으면 정상 수령보다 매달 30% 적고, 정상 수령 시작 뒤 약 ${be}년이 지나면 정상 수령 쪽 총액이 더 많아져요.`;
+ $('tb').innerHTML=`<tr><td>A값 (2026년)</td><td>${won(A)}</td></tr><tr><td>B값 (내 월 소득, 상·하한 적용)</td><td>${won(r.B)}</td></tr><tr><td>가입월수</td><td>${r.P}개월</td></tr><tr><td>평균 비례상수</td><td>${r.c.toFixed(3)}</td></tr><tr><td>기본연금액 (연)</td><td>${won(r.annual)}</td></tr><tr class="tot"><td>월 연금액 (만 ${sa}세 기준)</td><td>${won(r.pay)}</td></tr>`;
+ last=`[월십만더 국민연금 예상 수령액]\n${b}년생 · 월 소득 ${man(inc)} · ${fr}~${to}년 가입\n만 ${sa}세부터 월 ${man(r.pay)} (오늘 돈 가치)\n※ 예상 계산, 정확한 금액은 국민연금공단 확인`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('국민연금 예상 수령액 계산기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+
+})();
+</script>
+</body>
+</html>

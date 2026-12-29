@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다자녀 혜택 체크기 2026·2027 | 아동수당·자녀세액공제·통행료·취득세 | 월십만더</title>
+<meta name="description" content="자녀 생년월만 넣으면 우리 집이 받을 수 있는 다자녀 혜택을 골라 줍니다. 아동수당, 부모급여, 자녀세액공제, 자동차 취득세 감면, 고속도로 통행료 할인, 전기요금 할인, 카드 소득공제 한도, 다자녀 특별공급까지.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/multi-child-benefit-checker/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/multi-child-benefit-checker/">
+<meta property="og:title" content="다자녀 혜택 체크기 2026·2027 | 아동수당·자녀세액공제·통행료·취득세 | 월십만더">
+<meta property="og:description" content="자녀 생년월만 넣으면 받을 수 있는 다자녀 혜택과 예상 금액을 한 번에.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"다자녀 혜택 체크기 2026·2027","url":"https://ihj12345-lab.github.io/my-first-repo/multi-child-benefit-checker/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>다자녀 혜택</b> 체크기<br>우리 집은 뭘 받을까?</h1>
+<p class="lead">아이들 생년월만 넣으면 아동수당·자녀세액공제부터 자동차 취득세, 고속도로 통행료, 전기요금 할인까지 우리 집에 해당하는 혜택을 골라 보여 줘요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<label>기준 연도</label>
+<div class="seg" id="ySeg"><button data-y="2026" class="on">2026년</button><button data-y="2027">2027년</button></div>
+<label>자녀 생년월</label>
+<div id="kids"></div>
+<button class="btn2" id="addKid" type="button">+ 자녀 추가</button>
+<label for="area">사는 곳</label>
+<select id="area"><option value="0">수도권 (서울·경기·인천)</option><option value="5000">비수도권</option><option value="10000">인구감소지역 (우대)</option><option value="20000">인구감소지역 (특별)</option></select>
+<label class="chk"><input type="checkbox" id="lowPay" checked> 근로자 총급여 7천만원 이하예요 (카드 소득공제 한도 계산용)</label>
+</div>
+
+<button class="btn" id="calc">받을 수 있는 혜택 보기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="rTitle">현금성 지원 연간 예상액</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>해당하는 혜택</h2><ul class="blist" id="on"></ul></div>
+<div class="card"><h2>아직 해당하지 않는 혜택</h2><ul class="blist" id="off"></ul></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>알아두세요</h2>
+<div class="note"><b>나이 기준</b> 아동수당은 만 나이(생일 기준), 세금 혜택은 그해 12월 31일 기준 나이로 봐요. 이 체크기는 기준 연도 말 나이로 간단히 계산해요.<br>
+<b>2017년생 예외</b> 개정 소득세법(법률 제21548호) 부칙 제2조 제3항에 따라 2017년생은 2026~2029년 귀속 자녀세액공제 대상에서 빠져요.<br>
+<b>현금성 지원 합계</b> 아동수당·부모급여는 기준 연도에 받는 달 수만큼, 자녀세액공제는 연 금액으로 더했어요. 통행료·전기요금처럼 쓰는 만큼 깎아 주는 혜택은 합계에서 뺐어요.<br>
+<b>지역 혜택</b> 다둥이카드, 공영주차장·문화시설 할인, 출산지원금 등은 시·군·구마다 달라요. 사는 곳 시청·구청 누리집에서 확인하세요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">소득 기준 미반영</span><br>
+국가장학금 다자녀 지원처럼 소득 구간에 따라 달라지는 혜택은 금액을 표시하지 않았어요. 실제 대상 여부는 신청 기관에서 확인하세요.</div>
+<p class="src">기준일 2026년 12월 29일 · 출처: 보건복지부(아동수당 대상 확대, 2026. 3. 30. 정책브리핑), 「2026년 부모급여」(정책브리핑), 정책브리핑 「다자녀 근로자 가구 세금 걱정 덜고」(2026. 2. 2.), 「다자녀 가구 주말·공휴일 고속도로 통행료 할인」(2026. 7. 21.), 「2자녀 가구도 자동차 취득세 감면」(2024. 12. 31.), 소득세법 제59조의2, 한국전력공사 다자녀 요금 할인</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../yearend-tax-calculator/">🧾 2026 연말정산 환급액 계산기</a>
+<a class="mini" href="../unemployment-benefit-calculator/">💼 실업급여(구직급여) 계산기</a>
+<a class="mini" href="../home-tax-calculator/">🏢 주택 취득세·양도세 계산기</a>
+<a class="mini" href="../national-pension-calculator/">👵 국민연금 예상 수령액 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+let yr=2026;
+document.querySelectorAll('#ySeg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ySeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');yr=+b.dataset.y;if($('result').style.display==='block')calc()}));
+function addKid(y,m){const d=document.createElement('div');d.className='kid';
+ d.innerHTML=`<div class="u"><input class="ky" inputmode="numeric" value="${y||''}" placeholder="2020"><span>년</span></div><div class="u"><input class="km" inputmode="numeric" value="${m||''}" placeholder="5"><span>월</span></div><button type="button">삭제</button>`;
+ d.querySelector('button').addEventListener('click',()=>{if(document.querySelectorAll('#kids .kid').length>1)d.remove()});$('kids').appendChild(d)}
+addKid(2016,3);addKid(2020,7);addKid(2024,11);
+$('addKid').addEventListener('click',()=>addKid());
+// 기준 연도에 만 N세 미만인 달 수 (생월 다음 달부터 지급 가정 없이, 그 달 기준 만 나이)
+function monthsUnder(by,bm,limitAge,Y){let c=0;for(let m=1;m<=12;m++){const age=(Y-by)-(m<bm?1:0);const born=(Y>by)||(Y===by&&m>=bm);if(born&&age<limitAge)c++}return c}
+function monthsAge(by,bm,age,Y){let c=0;for(let m=1;m<=12;m++){const a=(Y-by)-(m<bm?1:0);const born=(Y>by)||(Y===by&&m>=bm);if(born&&a===age)c++}return c}
+function evaluate(kids,Y,area,low){
+ const yAge=k=>Y-k.y; // 연 나이(연말 기준 만 나이)
+ const minors=kids.filter(k=>yAge(k)<19).length; // 미성년(만 19세 미만)
+ const u18=kids.filter(k=>yAge(k)<18).length;
+ const n=kids.length;const res=[];
+ // 아동수당
+ const caLimit=Y===2026?9:10;let caM=0;kids.forEach(k=>caM+=monthsUnder(k.y,k.m,caLimit,Y));
+ const caAmt=caM*(100000+area);
+ res.push({on:caM>0,name:`아동수당 (만 ${caLimit}세 미만, 월 ${(10+area/10000).toLocaleString()}만원)`,amt:caAmt,cash:true,d:`${Y}년 받는 달 합계 ${caM}개월. 다자녀 조건 없이 아이마다 받아요.`});
+ // 부모급여
+ let pg=0,pgM0=0,pgM1=0;kids.forEach(k=>{const a=monthsAge(k.y,k.m,0,Y),b=monthsAge(k.y,k.m,1,Y);pgM0+=a;pgM1+=b;pg+=a*1e6+b*5e5});
+ res.push({on:pg>0,name:'부모급여 (0세 월 100만원, 1세 월 50만원)',amt:pg,cash:true,d:`${Y}년 0세 ${pgM0}개월, 1세 ${pgM1}개월 기준.`});
+ // 첫만남이용권
+ const born=kids.filter(k=>k.y===Y).map(k=>kids.filter(x=>x.y<k.y||(x.y===k.y&&x.m<k.m)).length+1);
+ const fm=born.reduce((s,o)=>s+(o===1?2e6:3e6),0);
+ res.push({on:fm>0,name:'첫만남이용권 (첫째 200만원, 둘째부터 300만원)',amt:fm,cash:true,d:`${Y}년에 태어난 아이 기준 바우처예요. 출생신고 뒤 1년 안에 써요.`});
+ // 자녀세액공제
+ const ctLimit=Y===2026?9:10;const ctN=kids.filter(k=>{const a=yAge(k);return a>=ctLimit&&k.y!==2017&&a<=20}).length;
+ const ct=ctN===0?0:ctN===1?25e4:ctN===2?55e4:55e4+(ctN-2)*40e4;
+ res.push({on:ctN>0,name:`자녀세액공제 (${ctLimit}세 이상~20세 자녀 ${ctN}명)`,amt:ct,cash:true,d:`1명 25만원, 2명 55만원, 3명부터 1명당 40만원 추가. ${Y}년 귀속 연말정산(${Y+1}년 1월) 기준. 2017년생은 2026~2029년 귀속분에서 제외돼요(소득세법 부칙 제2조 제3항).`});
+ // 출산·입양 세액공제
+ const bc=born.reduce((s,o)=>s+(o===1?3e5:o===2?5e5:7e5),0);
+ res.push({on:bc>0,name:'출산·입양 세액공제 (첫째 30만, 둘째 50만, 셋째 이상 70만원)',amt:bc,cash:true,d:`${Y}년에 태어난 아이만 해당. 정부가 폐지·재정지원 전환안을 내놓아 바뀔 수 있어요.`});
+ // 보육수당 비과세
+ const u6=kids.filter(k=>yAge(k)<=6).length;
+ res.push({on:u6>0,name:`회사 보육수당 비과세 (6세 이하 ${u6}명 × 월 20만원)`,amt:0,cash:false,d:'회사에서 받는 보육수당이 아이 1명당 월 20만원까지 세금이 안 붙어요(2026년부터 자녀별로 적용).'});
+ // 카드 소득공제 한도
+ const cardUp=n>=2?(low?1e6:5e5):n===1?(low?5e5:25e4):0;
+ res.push({on:n>0,name:`신용카드 소득공제 기본한도 +${cardUp/1e4}만원`,amt:0,cash:false,d:`자녀 1명당 ${low?'50':'25'}만원, 최대 ${low?'100':'50'}만원 한도가 늘어요(2026~2028년 사용분).`});
+ // 예체능 학원비
+ const art=kids.filter(k=>yAge(k)<9).length;
+ res.push({on:art>0,name:`예체능 학원비 교육비 세액공제 (만 9세 미만 ${art}명)`,amt:0,cash:false,d:'초등 2학년까지 태권도·피아노·미술 학원비도 15% 세액공제돼요(2026년 지출분부터).'});
+ // 자동차 취득세
+ const carOn=u18>=2&&Y<=2027;
+ res.push({on:carOn,name:u18>=3?'자동차 취득세 면제 (18세 미만 3자녀 이상)':'자동차 취득세 50% 감면 (18세 미만 2자녀)',amt:0,cash:false,d:'18세 미만 자녀를 키우는 가구의 차 1대가 대상이에요. 6인승 이하 승용차는 감면 한도가 있어요(3자녀 140만원, 2자녀 70만원). 2027년 12월 31일 취득분까지.'});
+ // 고속도로 통행료
+ res.push({on:minors>=2,name:`고속도로 통행료 ${minors>=3?'20':'10'}% 할인 (미성년 ${minors>=3?'3자녀 이상':'2자녀'})`,amt:0,cash:false,d:'주말·공휴일에 등록한 차로 한국도로공사 고속도로를 하이패스로 지날 때 할인돼요. 부모가 함께 타야 하고, 민자고속도로는 빠져요. 2029년 8월 21일까지. 통행료 누리집이나 영업소에서 등록해요.'});
+ // 전기요금
+ res.push({on:n>=3,name:'전기요금 다자녀 할인 30% (월 최대 1만 6천원)',amt:0,cash:false,d:'자녀 3명 이상 가구가 한전에 신청하면 월 전기요금의 30%를 깎아 줘요.'});
+ // 다자녀 특별공급
+ res.push({on:minors>=2,name:'아파트 다자녀 특별공급 (미성년 2자녀 이상)',amt:0,cash:false,d:'청약홈에서 다자녀 특별공급으로 청약할 수 있어요. 자녀 수·무주택 기간 등으로 배점해요.'});
+ // 국가장학금
+ const third=kids.length>=3;
+ res.push({on:third,name:'국가장학금 다자녀 지원',amt:0,cash:false,d:'다자녀 가구 대학생은 셋째 이상 등록금 전액 등 지원이 커요. 소득 구간에 따라 금액이 달라 한국장학재단에서 확인하세요.'});
+ return {res,minors,n};
+}
+window.CHILD={evaluate,monthsUnder};
+function calc(){
+ const kids=[...document.querySelectorAll('#kids .kid')].map(d=>({y:Math.round(num(d.querySelector('.ky').value)),m:Math.min(12,Math.max(1,Math.round(num(d.querySelector('.km').value))||1))})).filter(k=>k.y>1990&&k.y<=yr);
+ if(!kids.length){alert('자녀 생년월을 넣어 주세요.');return}
+ const r=evaluate(kids,yr,+$('area').value,$('lowPay').checked);
+ const cash=r.res.filter(x=>x.on&&x.cash).reduce((s,x)=>s+x.amt,0);
+ $('rTitle').textContent=`${yr}년 현금성 지원 예상액`;$('rVal').textContent=man(cash);
+ $('rSub').textContent=`자녀 ${r.n}명 (미성년 ${r.minors}명) · 해당 혜택 ${r.res.filter(x=>x.on).length}개`;
+ const li=x=>`<li${x.on?'':' class="off"'}>${x.amt?`<span class="amt">${man(x.amt)}</span>`:''}<b>${x.name}</b>${x.d}</li>`;
+ $('on').innerHTML=r.res.filter(x=>x.on).map(li).join('');$('off').innerHTML=r.res.filter(x=>!x.on).map(li).join('')||'<li>모두 해당해요</li>';
+ last=`[월십만더 다자녀 혜택 체크기]\n${yr}년 · 자녀 ${r.n}명\n현금성 지원 약 ${man(cash)}\n해당 혜택: ${r.res.filter(x=>x.on).map(x=>x.name.split(' (')[0]).join(', ')}`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('다자녀 혜택 체크기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+
+})();
+</script>
+</body>
+</html>
