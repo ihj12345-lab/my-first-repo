@@ -66,6 +66,17 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 #sch td,#sch th{font-size:12px;padding:6px 3px}
 </style>
 
+<style>
+.next-step{background:linear-gradient(160deg,#18243a,#1b2942);border:1px solid #2c3d5c}
+.next-step .step-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--gold);background:rgba(255,190,40,.12);border:1px solid rgba(255,190,40,.25);border-radius:20px;padding:4px 10px;margin-bottom:9px}
+.next-step h2{margin:0 0 8px}
+.next-step .step-desc{font-size:13px;color:#cbd5e1;line-height:1.55;margin:0 0 12px}
+.next-step .step-links{display:flex;flex-direction:column;gap:8px}
+.next-step .step-links a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid #2c3d5c;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.next-step .step-links a .go{margin-left:auto;color:var(--gold);font-size:12px;font-weight:700;flex:none}
+.next-step .step-yt{display:block;text-align:center;color:var(--gold);text-decoration:none;font-size:14px;font-weight:700;padding:11px;margin-top:8px;border:1px solid rgba(255,190,40,.35);border-radius:12px;background:rgba(255,190,40,.06)}
+.next-step small{display:block;font-size:11px;color:var(--mut);line-height:1.6;margin-top:12px;border-top:1px solid #26354f;padding-top:10px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -130,6 +141,18 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <span class="tag">기준일 2026.12.28.</span><span class="tag">예상 계산</span><span class="tag">당첨 보장 아님</span><br>
 출처: 주택공급에 관한 규칙 별표1(가점제 적용기준), 청약홈 청약가점 안내. 가점을 잘못 넣고 당첨되면 부적격 처리되고 일정 기간 청약이 제한될 수 있어요. 신청 전에 꼭 청약홈(www.applyhome.co.kr)의 청약가점 계산과 입주자 모집공고문으로 확인하세요.</div>
 </div>
+
+<section class="card next-step" aria-label="청약 다음 단계">
+<div class="step-tag">다음 단계 · 공식 확인 및 관련 자료</div>
+<h2>청약 신청 전 공식 안내 확인</h2>
+<p class="step-desc">청약Home과 해당 주택의 입주자모집공고문에서 모집공고일 기준 가점·자격·증빙을 확인하세요.</p>
+<div class="step-links">
+<a href="https://www.applyhome.co.kr/" target="_blank" rel="noopener noreferrer">🏠 한국부동산원 청약Home<span class="go">열기 →</span></a>
+<a href="https://blog.naver.com/ihj234/224535871367" target="_blank" rel="noopener noreferrer">📝 청약통장 기초 글 보기<span class="go">열기 →</span></a>
+</div>
+<a class="step-yt" href="https://www.youtube.com/@10moreKR" target="_blank" rel="noopener noreferrer">▶ 월십만더 영상 보기</a>
+<small>입력값에 따른 참고 점수이며 공식 확정 점수·청약자격·당첨 여부 판정이 아닙니다.</small>
+</section>
 
 <div class="card"><h2>다른 계산기</h2>
 <a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기 (원리금균등·원금균등)</a>

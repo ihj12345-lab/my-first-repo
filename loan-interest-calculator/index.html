@@ -67,6 +67,17 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 #sch td,#sch th{font-size:12px;padding:6px 3px}
 </style>
 
+<style>
+.next-step{background:linear-gradient(160deg,#18243a,#1b2942);border:1px solid #2c3d5c}
+.next-step .step-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--gold);background:rgba(255,190,40,.12);border:1px solid rgba(255,190,40,.25);border-radius:20px;padding:4px 10px;margin-bottom:9px}
+.next-step h2{margin:0 0 8px}
+.next-step .step-desc{font-size:13px;color:#cbd5e1;line-height:1.55;margin:0 0 12px}
+.next-step .step-links{display:flex;flex-direction:column;gap:8px}
+.next-step .step-links a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid #2c3d5c;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.next-step .step-links a .go{margin-left:auto;color:var(--gold);font-size:12px;font-weight:700;flex:none}
+.next-step .step-yt{display:block;text-align:center;color:var(--gold);text-decoration:none;font-size:14px;font-weight:700;padding:11px;margin-top:8px;border:1px solid rgba(255,190,40,.35);border-radius:12px;background:rgba(255,190,40,.06)}
+.next-step small{display:block;font-size:11px;color:var(--mut);line-height:1.6;margin-top:12px;border-top:1px solid #26354f;padding-top:10px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -113,6 +124,20 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <span class="tag">고정금리 가정</span><span class="tag">예상 계산</span><span class="tag">중도상환수수료 제외</span><br>
 변동금리는 금리가 바뀌면 상환액도 달라져요. 실제 상환액은 대출받은 은행의 상환 스케줄로 확인하세요.</div>
 </div>
+
+<section class="card next-step" aria-label="대출 계산 다음 단계">
+<div class="step-tag">다음 단계 · 공식 확인 및 관련 자료</div>
+<h2>계산 결과 다음에 확인할 사항</h2>
+<p class="step-desc">상환방식별 예상액을 비교한 뒤 금융감독원 공시와 금융회사에서 최신 금리·수수료·조건을 확인하세요.</p>
+<div class="step-links">
+<a href="https://finlife.fss.or.kr/" target="_blank" rel="noopener noreferrer">🏦 금융감독원 금융상품 한눈에<span class="go">열기 →</span></a>
+<a href="https://finlife.fss.or.kr/finlife/ldng/houseMrtg/list.do?menuNo=700007" target="_blank" rel="noopener noreferrer">🏠 주택담보대출 비교<span class="go">열기 →</span></a>
+<a href="https://finlife.fss.or.kr/finlife/ldng/indvlCrdt/list.do?menuNo=700009" target="_blank" rel="noopener noreferrer">💳 개인신용대출 비교<span class="go">열기 →</span></a>
+<a href="https://blog.naver.com/ihj234/224534832090" target="_blank" rel="noopener noreferrer">📝 금리인하요구권 신청 방법 글 보기<span class="go">열기 →</span></a>
+</div>
+<a class="step-yt" href="https://www.youtube.com/@10moreKR" target="_blank" rel="noopener noreferrer">▶ 월십만더 영상 보기</a>
+<small>실제 금리·상환액·대출 승인 및 한도는 상품과 개인 심사에 따라 달라집니다. 공시 금리와 현재 조건이 다를 수 있습니다.</small>
+</section>
 
 <div class="card"><h2>다른 계산기</h2>
 <a class="mini" href="../subscription-score-calculator/">🏠 청약가점 계산기</a>

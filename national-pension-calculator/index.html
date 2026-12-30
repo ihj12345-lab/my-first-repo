@@ -80,6 +80,17 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 .kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
 .src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
 </style>
+<style>
+.next-step{background:linear-gradient(160deg,#18243a,#1b2942);border:1px solid #2c3d5c}
+.next-step .step-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--gold);background:rgba(255,190,40,.12);border:1px solid rgba(255,190,40,.25);border-radius:20px;padding:4px 10px;margin-bottom:9px}
+.next-step h2{margin:0 0 8px}
+.next-step .step-desc{font-size:13px;color:#cbd5e1;line-height:1.55;margin:0 0 12px}
+.next-step .step-links{display:flex;flex-direction:column;gap:8px}
+.next-step .step-links a{display:flex;align-items:center;gap:8px;color:var(--txt);text-decoration:none;background:var(--card2);border:1px solid #2c3d5c;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.35}
+.next-step .step-links a .go{margin-left:auto;color:var(--gold);font-size:12px;font-weight:700;flex:none}
+.next-step .step-yt{display:block;text-align:center;color:var(--gold);text-decoration:none;font-size:14px;font-weight:700;padding:11px;margin-top:8px;border:1px solid rgba(255,190,40,.35);border-radius:12px;background:rgba(255,190,40,.06)}
+.next-step small{display:block;font-size:11px;color:var(--mut);line-height:1.6;margin-top:12px;border-top:1px solid #26354f;padding-top:10px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -125,6 +136,18 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 실제 연금은 해마다 물가만큼 올라요. 정확한 예상액은 국민연금공단 「내 연금 알아보기」나 1355로 확인하세요.</div>
 <p class="src">기준일 2026년 12월 29일 · 출처: 국민연금공단 연금액 산정식(A값 3,193,511원, 비례상수 1.29), 보건복지부 「2026년부터 달라지는 연금제도」(2025. 12. 29., 뉴시스·정책브리핑), 2026년 7월 기준소득월액 상·하한 조정, 국민연금법 제51·61·62·63조의2</p>
 </div>
+
+<section class="card next-step" aria-label="국민연금 다음 단계">
+<div class="step-tag">다음 단계 · 공식 확인 및 관련 자료</div>
+<h2>공식 예상연금액과 비교하기</h2>
+<p class="step-desc">가입·납부내역 및 향후 소득·가입기간 가정을 확인하고 공식 조회 결과와 비교하세요.</p>
+<div class="step-links">
+<a href="https://www.nps.or.kr/comm/quick/getOHAH0011M0.do" target="_blank" rel="noopener noreferrer">👵 국민연금공단 예상연금 알아보기<span class="go">열기 →</span></a>
+<a href="https://www.gov.kr/portal/service/serviceInfo/PTR000050236" target="_blank" rel="noopener noreferrer">🏛️ 정부24 예상 연금 조회 안내<span class="go">열기 →</span></a>
+</div>
+<a class="step-yt" href="https://www.youtube.com/@10moreKR" target="_blank" rel="noopener noreferrer">▶ 월십만더 영상 보기</a>
+<small>참고용 추정이며 확정 수급액·자격 판정이 아닙니다. 실제 예상액은 납부내역, 가정, 향후 법령에 따라 달라질 수 있습니다.</small>
+</section>
 
 <div class="card"><h2>다른 계산기</h2>
 <a class="mini" href="../severance-calculator/">📦 퇴직금·연차수당 계산기</a>
