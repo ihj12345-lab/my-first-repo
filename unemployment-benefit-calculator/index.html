@@ -105,7 +105,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <div class="seg" id="ySeg"><button data-y="2026" class="on">2026년</button><button data-y="2027">2027년</button></div>
 <label for="pay">퇴직 전 3개월 월 평균 임금<span class="h">세전, 상여·수당 포함</span></label>
 <div class="u"><input id="pay" class="m" inputmode="numeric" placeholder="예: 3,000,000"><span>원</span></div>
-<div class="quick" id="quick"><button data-v="2156880">최저임금(2026)</button><button data-v="2500000">250만</button><button data-v="3000000">300만</button><button data-v="4000000">400만</button><button data-v="5000000">500만</button></div>
+<div class="quick" id="quick"><button data-v="2156880">최저임금(2026)</button><button data-v="2236300">최저임금(2027)</button><button data-v="2500000">250만</button><button data-v="3000000">300만</button><button data-v="4000000">400만</button><button data-v="5000000">500만</button></div>
 <div class="row">
 <div><label for="hours">하루 소정근로시간</label><div class="u"><input id="hours" inputmode="decimal" value="8"><span>시간</span></div></div>
 <div><label for="days">3개월 총 일수</label><div class="u"><input id="days" inputmode="numeric" value="91"><span>일</span></div></div>
@@ -136,12 +136,12 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700
 <tr><td>3~5년 미만</td><td>180일</td><td>210일</td></tr>
 <tr><td>5~10년 미만</td><td>210일</td><td>240일</td></tr>
 <tr><td>10년 이상</td><td>240일</td><td>270일</td></tr></table>
-<div class="note" style="margin-top:10px"><b>계산 방식</b> 1일 구직급여 = 퇴직 전 평균임금(3개월 임금 총액 ÷ 3개월 총 일수) × 60%. 1일 상한액은 68,100원이고, 하한액은 이직일 최저임금 × 하루 소정근로시간 × 80%예요(2026년 8시간 66,048원, 2027년 8시간 68,480원). 하한액이 상한액보다 높으면 하한액을 줘요.<br>
-<b>2027년</b> 최저임금 10,700원으로 하한액(68,480원)이 현행 상한액(68,100원)보다 높아져, 하루 8시간 근로자는 월급과 상관없이 68,480원을 받게 돼요. 정부가 상한액을 하한액에 연동하는 개편안(약 70,568원)을 내놓았지만 아직 공포되지 않아 현행 상한액(68,100원) 기준으로 계산해요.<br>
+<div class="note" style="margin-top:10px"><b>계산 방식</b> 1일 구직급여 = 퇴직 전 평균임금(3개월 임금 총액 ÷ 3개월 총 일수) × 60%. 하한액은 이직일 최저임금 × 하루 소정근로시간 × 80%예요(2026년 8시간 66,048원, 2027년 8시간 68,480원). 상한액은 2026년 이직 68,100원이고, 2027년 1월 1일 이후 이직은 최저시급 × 8시간 × 1.374 × 60% 산식(대통령령 제37052호)으로 70,568.64원이에요. 하한액이 상한액보다 높으면 하한액을 줘요.<br>
+<b>2027년</b> 고용보험법 시행령 개정(대통령령 제37052호, 2026. 12. 31. 공포·2027. 1. 1. 시행)으로 상한액이 최저임금에 연동돼 상·하한 역전이 풀려요. 시행령·발표문에 원 미만 버림/반올림 규정이 따로 명시돼 있지 않아 화면은 산식값의 원 미만 버림(70,568원)으로 표시했어요(2026년 12월 31일까지 이직은 68,100원).<br>
 <b>받을 수 있는 조건</b> 퇴직 전 18개월 동안 고용보험 피보험단위기간이 180일 이상이고, 권고사직·계약 만료처럼 본인 뜻이 아닌 이유로 그만둔 뒤 적극적으로 구직활동을 해야 해요. 자발적 퇴사는 원칙적으로 받을 수 없어요. 신청은 퇴직 다음 날부터 12개월 안에 고용24나 고용센터에서 해요.<br><br>
 <span class="tag">예상 계산</span><span class="tag">통상임금 비교 제외</span><span class="tag">일용직·예술인 제외</span><br>
 평균임금이 통상임금보다 낮으면 통상임금으로 계산하는 등 실제 금액은 고용센터 산정과 다를 수 있어요.</div>
-<p class="src">기준일 2026년 12월 29일 · 출처: 고용노동부 자주 하는 질문(구직급여 소정급여일수), 찾기쉬운 생활법령정보(구직급여 계산), 고용노동부 보도자료 「2027년도 적용 최저임금 시간급 10,700원」(2026. 8. 5.), 고용보험법 제45·46·50조, 시행령 제68조</p>
+<p class="src">기준일 2027년 1월 1일 · 출처: 고용보험법 시행령 일부개정령(대통령령 제37052호, 2026. 12. 31. 공포·2027. 1. 1. 시행), 고용노동부 보도자료 「고용보험법 시행령 등 시행령안 6건 국무회의 심의·의결」(2026. 12. 29.), 고용노동부 자주 하는 질문(구직급여 소정급여일수), 찾기쉬운 생활법령정보(구직급여 계산), 고용노동부 보도자료 「2027년도 적용 최저임금 시간급 10,700원」(2026. 8. 5.), 고용보험법 제45·46·50조, 시행령 제68조</p>
 </div>
 
 <section class="card next-step" aria-label="구직급여 다음 단계">
@@ -179,12 +179,15 @@ async function share(title){const url=location.href.split('#')[0];const text=las
  if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
 
-const MW={2026:10320,2027:10700};const CAP=68100;
+const MW={2026:10320,2027:10700};
+// 상한액: 2026년 68,100원 정액, 2027.1.1. 이후 이직은 최저시급×8×1.374×60% (고용보험법 시행령 제68조 제1항, 대통령령 제37052호)
+const CAPY={2026:68100,2027:MW[2027]*8*1.374*0.6};let CAP=CAPY[2026];
 let yr=2026;
 document.querySelectorAll('#ySeg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#ySeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');yr=+b.dataset.y;if($('result').style.display==='block')calc()}));
 document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{$('pay').value=(+b.dataset.v).toLocaleString('ko-KR')}));
 function daysOf(y,old){const t=old?[120,180,210,240,270]:[120,150,180,210,240];return y<1?t[0]:y<3?t[1]:y<5?t[2]:y<10?t[3]:t[4]}
 function benefit(monthly,days,hours,y){
+ CAP=CAPY[y];
  const avg=monthly*3/days;const raw=avg*0.6;const floor=MW[y]*hours*0.8;
  let d=Math.min(raw,CAP);let basis='평균임금의 60%';
  if(raw>CAP)basis='상한액';
@@ -199,8 +202,8 @@ function calc(){
  const day=Math.floor(r.d);const tot=day*n;
  $('rVal').textContent=man(tot);
  $('rSub').textContent=`하루 ${won(day)} × ${n}일 · 한 달(30일) 약 ${man(day*30)}`;
- $('tb').innerHTML=`<tr><td>1일 평균임금</td><td>${won(r.avg)}</td></tr><tr><td>평균임금의 60%</td><td>${won(r.raw)}</td></tr><tr><td>${yr}년 하한액 (${H}시간)</td><td>${won(r.floor)}</td></tr><tr><td>상한액</td><td>${won(CAP)}</td></tr><tr class="tot"><td>1일 구직급여 (${r.basis})</td><td>${won(day)}</td></tr><tr><td>받는 날수 (${old?'50세 이상·장애인':'50세 미만'}, 가입 ${I}년)</td><td>${n}일</td></tr>`;
- $('rNote').textContent=(r.basis.startsWith('하한')&&r.floor>CAP?'하한액이 상한액보다 높아 하한액이 적용됐어요.':r.basis==='상한액'?'월급이 높아 상한액(68,100원)이 적용됐어요. 월급이 더 높아도 하루 금액은 같아요.':'')+' 상한액 개편안(약 70,568원)은 미공포로 현행 기준(상한 68,100원)을 적용했어요.';
+ $('tb').innerHTML=`<tr><td>1일 평균임금</td><td>${won(r.avg)}</td></tr><tr><td>평균임금의 60%</td><td>${won(r.raw)}</td></tr><tr><td>${yr}년 하한액 (${H}시간)</td><td>${won(r.floor)}</td></tr><tr><td>${yr}년 상한액</td><td>${won(Math.floor(CAP))}</td></tr><tr class="tot"><td>1일 구직급여 (${r.basis})</td><td>${won(day)}</td></tr><tr><td>받는 날수 (${old?'50세 이상·장애인':'50세 미만'}, 가입 ${I}년)</td><td>${n}일</td></tr>`;
+ $('rNote').textContent=(r.basis.startsWith('하한')&&r.floor>CAP?'하한액이 상한액보다 높아 하한액이 적용됐어요.':r.basis==='상한액'?`월급이 높아 상한액(${won(Math.floor(CAP))})이 적용됐어요. 월급이 더 높아도 하루 금액은 같아요.`:'')+(yr===2027?' 2027년 상한액은 시행령 산식(70,568.64원)의 원 미만 버림값이며, 공식 지급 기준 확인 시 1원 달라질 수 있어요.':'');
  last=`[월십만더 실업급여 계산기]\n${yr}년 이직 · 월 ${man(P)} · ${A}세 · 가입 ${I}년\n하루 ${won(day)} × ${n}일\n총 ${man(tot)}\n※ 예상 계산, 실제는 고용센터 산정 기준`;
  $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
 }

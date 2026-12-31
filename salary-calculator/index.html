@@ -77,7 +77,6 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-he
 <div><label for="kids">자녀세액공제 대상<span class="h">아래 나이 기준</span></label><div class="u"><input id="kids" inputmode="numeric" value="0"><span>명</span></div></div>
 </div>
 <p class="hint" id="kidHint">2026년 귀속은 9세 이상 20세 이하 자녀가 자녀세액공제 대상이에요 (8세 이하는 아동수당과 겹쳐 제외).</p>
-<label class="chk"><input type="checkbox" id="eiPlan">2027년 고용보험료 인상 정부안(근로자 1.0%) 적용</label>
 </div>
 
 <button class="btn" id="calc">계산하기</button>
@@ -98,8 +97,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-he
 <div class="note" style="margin-top:10px">
 <b>소득세</b> 연봉에서 비과세를 뺀 총급여로 근로소득공제·인적공제(1명 150만 원)·연금보험료공제·4대보험료 공제를 하고, 기본세율(6~45%)을 곱한 뒤 근로소득세액공제·자녀세액공제(첫째 25만, 둘째 30만, 셋째부터 40만 원)·표준세액공제 13만 원을 뺀 1년 세금을 12로 나눴어요. 지방소득세는 소득세의 10%예요.<br>
 <b>실제 월급과 다른 이유</b> 회사는 매달 국세청 근로소득 간이세액표(80·100·120% 중 선택)로 세금을 떼고, 다음 해 연말정산으로 정산해요. 그래서 매달 떼는 세금은 이 계산과 조금 다를 수 있어요. 국민연금은 기준소득월액 상한(월 659만 원)·하한(41만 원)을 반영했어요.<br><br>
-<span class="tag">기준일 2026.12.27.</span><span class="tag">참고용 계산</span><span class="tag">세무 자문 아님</span><br>
-요율 출처: 국민연금법 부칙(2026년 9.5%·2027년 10%), 보건복지부 건강보험정책심의위원회(2027년 건강보험료율 7.19% 동결, 2026.9.8.), 장기요양위원회(2027년 13.90%, 2026.10.30.), 고용산재보험료징수법 시행령(실업급여 1.8%, 2027년 2.0% 인상은 정부 개편안), 국민연금공단 기준소득월액 상·하한(2026.7.~2027.6.), 소득세법 제47조·제55조·제59조·제59조의2·제59조의4. 정확한 금액은 회사 급여 담당자나 국세청(126)에 확인하세요.
+<span class="tag">기준일 2026.12.31.</span><span class="tag">참고용 계산</span><span class="tag">세무 자문 아님</span><br>
+요율 출처: 국민연금법 부칙(2026년 9.5%·2027년 10%), 보건복지부 건강보험정책심의위원회(2027년 건강보험료율 7.19% 동결, 2026.9.8.), 장기요양위원회(2027년 소득 대비 0.9994%, 건강보험료의 13.90%), 고용보험법 시행령(실업급여 보험료율 2026년 1.8%, 2027.1.1.부터 2.0%로 근로자·사업주 각 1.0%, 고용노동부 2026.12.29. 국무회의 의결), 국민연금공단 기준소득월액 상·하한(2026.7.~2027.6.), 건강보험료 근로자 부담 월 상한은 2027년 고시 전이라 2026년 값(4,591,740원) 적용, 소득세법 제47조·제55조·제59조·제59조의2·제59조의4. 정확한 금액은 회사 급여 담당자나 국세청(126)에 확인하세요.
 </div>
 </div>
 
@@ -116,19 +115,18 @@ const man=n=>{n=Math.round(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4
 // 근로자 부담 요율
 const RATES={
  2026:{np:.0475,hi:.03595,ltc:.1314,ei:.009,label:'2026년 1~12월 기준 (국민연금 상·하한은 2026.7.~ 기준)'},
- 2027:{np:.05,hi:.03595,ltc:.1390,ei:.009,eiPlan:.01,label:'2027년 확정 요율 기준 (고용보험 인상안은 아래 체크로 선택)'}
+ 2027:{np:.05,hi:.03595,ltc:.1390,ei:.01,label:'2027년 1월 1일 시행 요율 기준 (국민연금 10%, 건강보험 7.19%, 장기요양 0.9994%, 고용보험 근로자 1.0%)'}
 };
 const NP_MAX=6590000,NP_MIN=410000; // 기준소득월액 상·하한 (2026.7.~2027.6.)
 const HI_EMP_MAX=4591740; // 직장가입자 보수월액보험료 근로자 부담 상한(월)
 let year=2026;
 document.querySelectorAll('#yearSeg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#yearSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');year=+b.dataset.y;paint();if($('result').style.display==='block')calc()}));
-function paint(){const R=RATES[year];$('yearHint').textContent=R.label;$('kidHint').textContent=year===2026?'2026년 귀속은 9세 이상 20세 이하 자녀가 자녀세액공제 대상이에요 (어린 자녀는 아동수당과 겹쳐 제외).':'2027년 귀속은 대상 나이가 10세 이상으로 올라가요 (아동수당 대상 확대에 맞춰 해마다 1살씩, 국세청 안내로 확인하세요).';$('eiPlan').parentElement.style.display=year===2027?'flex':'none';
+function paint(){const R=RATES[year];$('yearHint').textContent=R.label;$('kidHint').textContent=year===2026?'2026년 귀속은 9세 이상 20세 이하 자녀가 자녀세액공제 대상이에요 (어린 자녀는 아동수당과 겹쳐 제외).':'2027년 귀속은 대상 나이가 10세 이상으로 올라가요 (아동수당 대상 확대에 맞춰 해마다 1살씩, 국세청 안내로 확인하세요).';
  $('rateTable').innerHTML=`<tr><th>항목</th><th>근로자</th><th>회사</th></tr>
  <tr><td>국민연금</td><td>${(R.np*100).toFixed(2)}%</td><td>${(R.np*100).toFixed(2)}%</td></tr>
  <tr><td>건강보험</td><td>${(R.hi*100).toFixed(3)}%</td><td>${(R.hi*100).toFixed(3)}%</td></tr>
  <tr><td>장기요양보험</td><td colspan="2">건강보험료의 ${(R.ltc*100).toFixed(2)}%</td></tr>
- <tr><td>고용보험(실업급여)</td><td>${year===2027&&$('eiPlan').checked?'1.0% (정부안)':(R.ei*100).toFixed(1)+'%'}</td><td>0.9%+α</td></tr>`}
-$('eiPlan').addEventListener('change',()=>{paint();if($('result').style.display==='block')calc()});
+ <tr><td>고용보험(실업급여)</td><td>${(R.ei*100).toFixed(1)}%</td><td>${(R.ei*100).toFixed(1)}%+α</td></tr>`}
 ['pay','nontax'].forEach(id=>$(id).addEventListener('input',e=>{const p=num(e.target.value);e.target.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
 document.querySelectorAll('#quick button').forEach(b=>b.addEventListener('click',()=>{$('pay').value=(+b.dataset.v).toLocaleString('ko-KR');calc()}));
 const tr10=x=>Math.floor(x/10)*10;
@@ -139,7 +137,7 @@ function childCredit(k){if(k<=0)return 0;if(k===1)return 250000;if(k===2)return 
 let last='';
 function calc(){
  const pay=num($('pay').value);if(!pay){alert('연봉을 넣어 주세요.');return}
- const R=RATES[year];const eiRate=(year===2027&&$('eiPlan').checked)?R.eiPlan:R.ei;
+ const R=RATES[year];const eiRate=R.ei;
  const nontaxM=Math.min(num($('nontax').value),pay/12);const fam=Math.max(1,Math.round(num($('fam').value)||1));const kids=Math.max(0,Math.round(num($('kids').value)));
  const monthly=pay/12;const taxableM=monthly-nontaxM;
  const npBase=Math.min(Math.max(taxableM,NP_MIN),NP_MAX);
@@ -165,7 +163,7 @@ function calc(){
  const hiCo=Math.min(tr10(taxableM*R.hi),HI_EMP_MAX),ltcCo=tr10(hiCo*R.ltc);
  $('hTable').innerHTML=`<tr><th></th><th>근로자</th><th>회사</th><th>합계</th></tr><tr><td>건강보험</td><td>${won(hi)}</td><td>${won(hiCo)}</td><td>${won(hi+hiCo)}</td></tr><tr><td>장기요양</td><td>${won(ltc)}</td><td>${won(ltcCo)}</td><td>${won(ltc+ltcCo)}</td></tr><tr class="tot"><td>월 합계</td><td>${won(hi+ltc)}</td><td>${won(hiCo+ltcCo)}</td><td>${won(hi+ltc+hiCo+ltcCo)}</td></tr>`;
  $('hNote').innerHTML=`보수월액 ${won(taxableM)} × 건강보험료율 ${(R.hi*200).toFixed(2)}%(근로자·회사 절반씩), 장기요양보험료는 건강보험료의 ${(R.ltc*100).toFixed(2)}%예요. 4월에는 지난해 실제 보수로 정산해 추가로 내거나 돌려받을 수 있어요. 월급 외 소득(이자·배당·임대 등)이 연 2,000만 원을 넘으면 보험료가 따로 붙을 수 있어요.`;
- last=`[월십만더 연봉 실수령액 계산기]\n${year}년 기준 연봉 ${man(pay)}\n월 실수령 약 ${won(net)}\n(국민연금 ${won(np)} · 건보+장기요양 ${won(hi+ltc)} · 고용보험 ${won(ei)} · 세금 ${won(tax+local)})\n※ 참고용 계산 (2026.12.27. 기준)`;
+ last=`[월십만더 연봉 실수령액 계산기]\n${year}년 기준 연봉 ${man(pay)}\n월 실수령 약 ${won(net)}\n(국민연금 ${won(np)} · 건보+장기요양 ${won(hi+ltc)} · 고용보험 ${won(ei)} · 세금 ${won(tax+local)})\n※ 참고용 계산 (2026.12.31. 기준)`;
  $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
 }
 $('calc').addEventListener('click',calc);
