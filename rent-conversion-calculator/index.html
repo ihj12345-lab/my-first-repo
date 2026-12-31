@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전월세 전환 계산기 2026 | 전환율 상한 5.25%·전세 vs 월세 비교 | 월십만더</title>
+<meta name="description" content="전세 보증금을 월세로 바꾸면 월세가 얼마인지, 보증금·월세를 전세로 환산하면 얼마인지, 전세와 월세 중 어느 쪽이 덜 드는지 계산합니다. 법정 전환율 상한(기준금리+2%)과 2026·2027년 지급분별 월세 세액공제 반영.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/rent-conversion-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/rent-conversion-calculator/">
+<meta property="og:title" content="전월세 전환 계산기 2026 | 전환율 상한 5.25%·전세 vs 월세 비교 | 월십만더">
+<meta property="og:description" content="전세→월세, 월세→전세 환산과 전세 vs 월세 손익을 바로 계산.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"전월세 전환 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/rent-conversion-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>전월세 전환</b> 계산기<br>월세로 바꾸면 얼마, 뭐가 이득?</h1>
+<p class="lead">전세 보증금 일부를 월세로 바꿀 때 월세가 얼마인지, 보증금·월세를 전세로 바꾸면 얼마인지, 그리고 전세와 월세 중 어느 쪽이 실제로 덜 드는지 계산해요. 법정 전환율 상한(기준금리 + 2%)을 반영했어요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="tabs t3" id="tabs"><button data-p="p1" class="on">전세 → 월세</button><button data-p="p2">월세 → 전세</button><button data-p="p3">손익 비교</button></div>
+
+<div class="card">
+<label for="br">한국은행 기준금리<span class="h">2026. 11. 26. 결정 3.25%</span></label>
+<div class="u"><input id="br" inputmode="decimal" value="3.25"><span>%</span></div>
+<p class="hint" id="capTxt"></p>
+</div>
+
+<div class="pane on" id="p1">
+<div class="card">
+<h2>보증금 일부를 월세로 바꾸기</h2>
+<label for="a_dep">지금 전세 보증금</label>
+<div class="u"><input id="a_dep" class="m" inputmode="numeric" placeholder="예: 300,000,000"><span>원</span></div>
+<div class="quick" data-for="a_dep"><button data-v="200000000">2억</button><button data-v="300000000">3억</button><button data-v="400000000">4억</button><button data-v="500000000">5억</button></div>
+<label for="a_new">바꾼 뒤 보증금</label>
+<div class="u"><input id="a_new" class="m" inputmode="numeric" placeholder="예: 100,000,000"><span>원</span></div>
+<div class="quick" data-for="a_new"><button data-v="50000000">5천만</button><button data-v="100000000">1억</button><button data-v="150000000">1억 5천</button><button data-v="200000000">2억</button></div>
+<label for="a_rate">적용 전환율<span class="h">비워 두면 법정 상한</span></label>
+<div class="u"><input id="a_rate" inputmode="decimal" placeholder="예: 5.25"><span>%</span></div>
+<p class="hint">집주인이 제시한 전환율이 있으면 넣어 보세요. 법정 상한보다 높으면 상한으로 다시 계산해 비교해 드려요.</p>
+</div>
+<button class="btn" id="a_calc">월세 계산하기</button>
+<div class="res" id="a_res">
+<div style="height:16px"></div>
+<div class="big"><div class="t">바꾼 뒤 월세</div><div class="v" id="a_val">-</div><div class="s" id="a_sub"></div></div>
+<div class="card"><h2>계산 내역</h2><table id="a_tb"></table><p class="note" id="a_note"></p></div>
+</div>
+</div>
+
+<div class="pane" id="p2">
+<div class="card">
+<h2>보증금 + 월세를 전세로 환산하기</h2>
+<label for="b_dep">월세 보증금</label>
+<div class="u"><input id="b_dep" class="m" inputmode="numeric" placeholder="예: 50,000,000"><span>원</span></div>
+<div class="quick" data-for="b_dep"><button data-v="10000000">1천만</button><button data-v="30000000">3천만</button><button data-v="50000000">5천만</button><button data-v="100000000">1억</button></div>
+<label for="b_rent">월세</label>
+<div class="u"><input id="b_rent" class="m" inputmode="numeric" placeholder="예: 1,000,000"><span>원</span></div>
+<div class="quick" data-for="b_rent"><button data-v="500000">50만</button><button data-v="700000">70만</button><button data-v="1000000">100만</button><button data-v="1500000">150만</button></div>
+<label for="b_rate">적용 전환율<span class="h">비워 두면 법정 상한</span></label>
+<div class="u"><input id="b_rate" inputmode="decimal" placeholder="예: 5.25"><span>%</span></div>
+</div>
+<button class="btn" id="b_calc">전세로 환산하기</button>
+<div class="res" id="b_res">
+<div style="height:16px"></div>
+<div class="big"><div class="t">전세로 환산하면</div><div class="v" id="b_val">-</div><div class="s" id="b_sub"></div></div>
+<div class="card"><h2>계산 내역</h2><table id="b_tb"></table><p class="note">전환율이 낮을수록 같은 월세가 더 큰 전세금으로 환산돼요. 매물 비교용 참고값이에요.</p></div>
+</div>
+</div>
+
+<div class="pane" id="p3">
+<div class="card">
+<h2>전세 조건</h2>
+<label for="c_jeon">전세 보증금</label>
+<div class="u"><input id="c_jeon" class="m" inputmode="numeric" placeholder="예: 300,000,000"><span>원</span></div>
+<div class="row">
+<div><label for="c_loan">그중 전세대출</label><div class="u"><input id="c_loan" class="m" inputmode="numeric" value="0"><span>원</span></div></div>
+<div><label for="c_li">대출 금리</label><div class="u"><input id="c_li" inputmode="decimal" value="4.0"><span>%</span></div></div>
+</div>
+<h2 style="margin-top:18px">월세 조건</h2>
+<div class="row">
+<div><label for="c_dep">보증금</label><div class="u"><input id="c_dep" class="m" inputmode="numeric" placeholder="예: 50,000,000"><span>원</span></div></div>
+<div><label for="c_rent">월세</label><div class="u"><input id="c_rent" class="m" inputmode="numeric" placeholder="예: 1,000,000"><span>원</span></div></div>
+</div>
+<h2 style="margin-top:18px">공통</h2>
+<div class="row">
+<div><label for="c_dr">내 돈 예금 금리<span class="h">세전</span></label><div class="u"><input id="c_dr" inputmode="decimal" value="3.0"><span>%</span></div></div>
+<div><label for="c_y">거주 기간</label><div class="u"><input id="c_y" inputmode="decimal" value="2"><span>년</span></div></div>
+</div>
+<label for="c_py">월세 지급 연도</label>
+<select id="c_py">
+<option value="2027" selected>2027년 이후 지급분 (공제 한도 연 1,400만 원)</option>
+<option value="2026">2026년 지급분 (공제 한도 연 1,000만 원)</option>
+</select>
+<label for="c_tax">월세 세액공제</label>
+<select id="c_tax">
+<option value="0.17">총급여 5,500만 원 이하, 종합소득금액 4,500만 원 초과 제외 (17%)</option>
+<option value="0.17y" data-only="2027">청년 근로자, 2027~2029년 지급분 (17%)</option>
+<option value="0.15">총급여 8,000만 원 이하 (15%)</option>
+<option value="0" selected>받지 않음 / 대상 아님</option>
+</select>
+<p class="hint" id="c_taxhint"></p>
+</div>
+<button class="btn" id="c_calc">전세 vs 월세 비교하기</button>
+<div class="res" id="c_res">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="c_t">더 유리한 쪽</div><div class="v" id="c_val">-</div><div class="s" id="c_sub"></div></div>
+<div class="card"><h2>기간 전체 비용</h2>
+<div class="bar" id="c_bar"></div>
+<div class="legend"><span><b style="background:var(--gold)"></b>전세</span><span><b style="background:var(--mint)"></b>월세</span></div>
+<table id="c_tb" style="margin-top:10px"></table><p class="note" id="c_note"></p></div>
+<button class="btn" id="share">결과 공유하기</button>
+</div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>전월세 전환율, 이렇게 정해져요</h2>
+<div class="note"><b>법정 상한</b> 계약 기간 중이나 계약을 갱신하면서 보증금 일부를 월세로 바꿀 때는, 연 10%와 「한국은행 기준금리 + 연 2%」 중 낮은 비율을 넘을 수 없어요(주택임대차보호법 제7조의2, 시행령 제9조). 기준금리 3.25%이면 상한은 <b>5.25%</b>예요. 상한을 넘는 부분은 무효라, 더 낸 월세는 돌려 달라고 할 수 있어요.<br>
+<b>새 계약에는</b> 이 상한이 바로 적용되지 않아요. 새로 집을 구할 때는 지역 시세(한국부동산원 지역별 전월세전환율)를 함께 보세요.<br>
+<b>계산식</b> 월세 = (전세 보증금 − 바꾼 뒤 보증금) × 전환율 ÷ 12. 전세 환산 = 보증금 + 월세 × 12 ÷ 전환율.<br>
+<b>손익 비교</b> 전세 비용 = 전세대출 이자 + 내 돈을 예금에 넣었다면 받았을 세후 이자(기회비용). 월세 비용 = 월세 총액 + 월세 보증금의 기회비용 − 월세 세액공제. 예금 이자는 일반과세 15.4%를 뺀 금액으로 계산해요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">관리비·중개보수 제외</span><span class="tag">전세대출 소득공제 제외</span><br>
+전세는 보증금을 돌려받지 못할 위험이 있어요. 전세보증금 반환보증 보험료와 전입신고·확정일자도 꼭 챙기세요.</div>
+<p class="src">기준일 2026년 12월 31일 · 출처: 주택임대차보호법 제7조의2, 같은 법 시행령 제9조, 한국은행 통화정책방향(2026. 11. 26. 기준금리 3.25%), 조세특례제한법 제95조의2(월세 세액공제, 법률 제22152호 2026. 12. 22. 공포·2027. 1. 1. 시행)</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../savings-interest-calculator/">🐷 예적금·파킹통장 이자 계산기</a>
+<a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기</a>
+<a class="mini" href="../home-tax-calculator/">🏢 주택 취득세·양도세 계산기</a>
+<a class="mini" href="../yearend-tax-calculator/">🧾 연말정산 환급 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+document.querySelectorAll('.quick').forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(q.dataset.for).value=(+b.dataset.v).toLocaleString('ko-KR')})));
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p))}));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+const pct=x=>(Math.round(x*100)/100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%';
+function cap(base){return Math.min(10,base+2)}
+function capNow(){return cap(num($('br').value))}
+function showCap(){$('capTxt').textContent=`법정 전환율 상한: 연 10%와 기준금리 + 2%(${pct(capNow())}) 중 낮은 ${pct(capNow())}`}
+$('br').addEventListener('input',showCap);showCap();
+function toRent(dep,newDep,rate){return Math.floor((dep-newDep)*rate/100/12)}
+function toJeonse(dep,rent,rate){return dep+rent*12/(rate/100)}
+const TAXD=0.154;
+function capRent(){return $('c_py').value==='2026'?1e7:1.4e7}
+function taxUI(){const y=$('c_py').value,t=$('c_tax'),yo=t.querySelector('[data-only]');yo.disabled=(y==='2026');if(yo.disabled&&t.value==='0.17y')t.value='0';
+ $('c_taxhint').textContent=(y==='2026'
+ ?'2026년 지급분: 무주택 세대주(요건 갖춘 세대원 포함), 국민주택규모(85㎡) 이하 또는 기준시가 4억 원 이하 주택, 전입신고 요건이에요. 공제 대상 월세는 연 1,000만 원까지, 총급여 5,500만 원 이하 17%·8,000만 원 이하 15%예요.'
+ :'2027년 지급분부터: 공제 대상 월세 한도가 연 1,400만 원으로 늘어요(조특법 제22152호, 2027. 1. 1. 시행). 기본 15%, 총급여 5,500만 원 이하(종합소득금액 4,500만 원 초과 제외)나 청년 근로자는 17%예요. 청년 나이 기준은 시행령으로 정해지며 아직 확정 전이에요. 무주택 세대 요건, 총급여 8,000만 원·종합소득금액 7,000만 원 이하 제한은 그대로예요.')}
+function compare(o){
+ const Y=o.years, dNet=o.dr/100*(1-TAXD);
+ const jLoanInt=o.loan*o.li/100*Y, jOpp=(o.jeon-o.loan)*dNet*Y, jTot=jLoanInt+jOpp;
+ const wRent=o.rent*12*Y, wOpp=o.dep*dNet*Y, wCredit=Math.min(o.rent*12,o.cap)*o.taxRate*Y, wTot=wRent+wOpp-wCredit;
+ const perYearJ=jTot/Y; let be=(perYearJ-o.dep*dNet)/(12*(1-o.taxRate)); // 월세 손익분기(공제 한도 안쪽)
+ if(be*12>o.cap)be=(perYearJ-o.dep*dNet+o.cap*o.taxRate)/12; // 월세가 연 공제 한도를 넘으면 공제는 한도만큼
+ return {jLoanInt,jOpp,jTot,wRent,wOpp,wCredit,wTot,be};
+}
+window.RENT={cap,toRent,toJeonse,compare};
+function rateOf(id){const r=num($(id).value);return r>0?r:capNow()}
+$('a_calc').addEventListener('click',()=>{
+ const D=num($('a_dep').value),N=num($('a_new').value);if(!D){alert('지금 전세 보증금을 넣어 주세요.');return}if(N>=D){alert('바꾼 뒤 보증금은 지금 보증금보다 적어야 해요.');return}
+ const r=rateOf('a_rate'),c=capNow(),m=toRent(D,N,r);
+ $('a_val').textContent=won(m);$('a_sub').textContent=`월세로 바꾼 보증금 ${man(D-N)} · 전환율 ${pct(r)} · 1년 ${man(m*12)}`;
+ let rows=`<tr><td>월세로 바꾸는 금액</td><td>${won(D-N)}</td></tr><tr><td>적용 전환율</td><td>${pct(r)}</td></tr><tr class="tot"><td>월세</td><td>${won(m)}</td></tr>`;
+ let note='';
+ if(r>c){const mc=toRent(D,N,c);rows+=`<tr><td>법정 상한(${pct(c)})이면</td><td>${won(mc)}</td></tr><tr><td>차이 (한 달)</td><td class="no">${won(m-mc)}</td></tr>`;note=`제시된 전환율이 법정 상한 ${pct(c)}보다 높아요. 계약 기간 중 전환이나 갱신이라면 월세는 ${won(mc)}까지만 받을 수 있어요.`}
+ $('a_tb').innerHTML=rows;$('a_note').textContent=note;
+ last=`[월십만더 전월세 전환 계산기]\n전세 ${man(D)} → 보증금 ${man(N)}\n월세 ${won(m)} (전환율 ${pct(r)})`;
+ $('a_res').style.display='block';$('a_res').scrollIntoView({behavior:'smooth'});
+});
+$('b_calc').addEventListener('click',()=>{
+ const B=num($('b_dep').value),R=num($('b_rent').value);if(!R){alert('월세를 넣어 주세요.');return}
+ const r=rateOf('b_rate'),J=toJeonse(B,R,r);
+ $('b_val').textContent=man(J);$('b_sub').textContent=`보증금 ${man(B)} + 월세 ${won(R)} · 전환율 ${pct(r)}`;
+ $('b_tb').innerHTML=`<tr><td>월세 1년 치</td><td>${won(R*12)}</td></tr><tr><td>월세를 보증금으로 바꾸면 (÷ ${pct(r)})</td><td>${won(R*12/(r/100))}</td></tr><tr class="tot"><td>전세 환산 금액</td><td>${won(J)}</td></tr>`;
+ last=`[월십만더 전월세 전환 계산기]\n보증금 ${man(B)} + 월세 ${won(R)}\n전세로 환산 ${man(J)} (전환율 ${pct(r)})`;
+ $('b_res').style.display='block';$('b_res').scrollIntoView({behavior:'smooth'});
+});
+$('c_calc').addEventListener('click',()=>{
+ const o={jeon:num($('c_jeon').value),loan:num($('c_loan').value),li:num($('c_li').value),dep:num($('c_dep').value),rent:num($('c_rent').value),dr:num($('c_dr').value),years:num($('c_y').value)||2,taxRate:parseFloat($('c_tax').value),cap:capRent()};
+ if(!o.jeon||!o.rent){alert('전세 보증금과 월세를 넣어 주세요.');return}
+ if(o.loan>o.jeon){alert('전세대출은 전세 보증금보다 클 수 없어요.');return}
+ const r=compare(o),diff=r.wTot-r.jTot,Y=o.years;
+ $('c_t').textContent=`${Y}년 동안 더 적게 드는 쪽`;
+ $('c_val').textContent=Math.abs(diff)<1e4?'거의 같아요':(diff>0?'전세':'월세')+' '+man(Math.abs(diff))+' 이득';
+ $('c_sub').textContent=`전세 ${man(r.jTot)} vs 월세 ${man(r.wTot)} · 한 달로 치면 ${man(Math.abs(diff)/Y/12)} 차이`;
+ $('c_bar').innerHTML=`<i style="width:${r.jTot/(r.jTot+r.wTot)*100}%;background:var(--gold)"></i><i style="width:${r.wTot/(r.jTot+r.wTot)*100}%;background:var(--mint)"></i>`;
+ $('c_tb').innerHTML=`<tr><th>항목</th><th>전세</th><th>월세</th></tr>
+ <tr><td>대출 이자 / 월세</td><td>${won(r.jLoanInt)}</td><td>${won(r.wRent)}</td></tr>
+ <tr><td>내 돈 기회비용 (세후 예금 이자)</td><td>${won(r.jOpp)}</td><td>${won(r.wOpp)}</td></tr>
+ <tr><td>월세 세액공제</td><td>-</td><td class="ok">-${won(r.wCredit)}</td></tr>
+ <tr class="tot"><td>${Y}년 합계</td><td>${won(r.jTot)}</td><td>${won(r.wTot)}</td></tr>`;
+ $('c_note').textContent=r.be>0?`이 조건이라면 월세가 약 ${won(Math.floor(r.be/1000)*1000)}보다 낮을 때 월세가 유리해요.`:'';
+ last=`[월십만더 전세 vs 월세 비교]\n전세 ${man(o.jeon)}(대출 ${man(o.loan)}) vs 보증금 ${man(o.dep)}·월세 ${won(o.rent)}\n${Y}년 비용: 전세 ${man(r.jTot)} / 월세 ${man(r.wTot)}\n${$('c_val').textContent}`;
+ $('c_res').style.display='block';$('c_res').scrollIntoView({behavior:'smooth'});
+});
+$('share').addEventListener('click',()=>share('전월세 전환 계산기 | 월십만더'));
+$('c_py').addEventListener('change',taxUI);taxUI();
+})();
+</script>
+</body>
+</html>

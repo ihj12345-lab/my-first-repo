@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예적금·파킹통장 이자 계산기 | 세후 이자·만기 수령액·단리 복리 비교 | 월십만더</title>
+<meta name="description" content="정기예금, 적금, 파킹통장 이자를 세금 15.4% 떼고 계산합니다. 단리·월복리·매일 이자 받기, 일반과세·비과세·상호금융(1.4%·5%·9%, 가입일 기준)을 한 번에 비교하고 만기 수령액을 알려 줍니다.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/savings-interest-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/savings-interest-calculator/">
+<meta property="og:title" content="예적금·파킹통장 이자 계산기 | 세후 이자·만기 수령액·단리 복리 비교 | 월십만더">
+<meta property="og:description" content="예금·적금·파킹통장 세후 이자와 만기 수령액을 바로 계산.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"예적금·파킹통장 이자 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/savings-interest-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>예적금·파킹통장</b><br>이자 계산기</h1>
+<p class="lead">정기예금, 적금, 파킹통장에 넣으면 세금 떼고 실제로 얼마를 받는지 계산해요. 단리와 복리, 일반과세 15.4%와 비과세·저율과세를 한 번에 비교할 수 있어요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="tabs t3" id="tabs"><button data-k="dep" class="on">정기예금</button><button data-k="ins">적금</button><button data-k="park">파킹통장</button></div>
+
+<div class="card">
+<label for="amt" id="amtL">맡길 금액</label>
+<div class="u"><input id="amt" class="m" inputmode="numeric" placeholder="예: 10,000,000"><span>원</span></div>
+<div class="quick" id="quick"></div>
+<div class="row">
+<div><label for="rate">연 이자율<span class="h">세전</span></label><div class="u"><input id="rate" inputmode="decimal" value="3.0"><span>%</span></div></div>
+<div><label for="term" id="termL">기간</label><div class="u"><input id="term" inputmode="numeric" value="12"><span id="termU">개월</span></div></div>
+</div>
+<label>이자 방식</label>
+<div class="seg" id="mSeg"></div>
+<p class="hint" id="mHint"></p>
+<label for="tax">세금</label>
+<select id="tax">
+<option value="0.154" selected>일반과세 15.4% (소득세 14% + 지방소득세 1.4%)</option>
+<option value="0">비과세 0% (비과세종합저축 등)</option>
+<option value="0.014">상호금융 예탁금 저율 1.4% (농어임업인 조합원·소득요건 충족자, 농특세만)</option>
+<option value="0.05">상호금융 예탁금 5% (소득요건 밖 비농어임업인, 2026년 가입분)</option>
+<option value="0.09">상호금융 예탁금 9% (소득요건 밖 비농어임업인, 2027. 1. 1. 이후 가입분)</option>
+<option value="custom">직접 입력</option>
+</select>
+<div class="u" id="taxC" style="display:none;margin-top:8px"><input id="taxP" inputmode="decimal" placeholder="예: 9.5"><span>%</span></div>
+<p class="hint" id="taxHint"></p>
+</div>
+
+<button class="btn" id="calc">이자 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="rT">만기에 받는 돈 (세후)</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>계산 내역</h2><table id="tb"></table><p class="note" id="rNote"></p></div>
+<div class="card"><h2>방식·세금별 세후 이자 비교</h2><table id="cmp"></table><p class="note">같은 금액·금리·기간일 때 비교예요. 실제 상품은 이자 방식이 정해져 있으니 상품 설명서를 확인하세요.</p></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>이자, 이렇게 계산해요</h2>
+<div class="note"><b>정기예금 단리</b> 이자 = 원금 × 연 이율 × 개월 ÷ 12. <b>월복리</b>는 매달 붙은 이자에 다시 이자가 붙어요: 원금 × {(1 + 연 이율 ÷ 12)<sup>개월</sup> − 1}.<br>
+<b>적금</b> 매달 같은 날 같은 돈을 넣으면, 첫 달 돈은 12개월, 마지막 달 돈은 1개월 이자만 붙어요. 그래서 연 3% 적금의 실제 이자는 같은 돈을 처음부터 예금에 넣었을 때의 절반 남짓이에요. 단리 이자 = 월 납입액 × 연 이율 ÷ 12 × n(n+1) ÷ 2.<br>
+<b>파킹통장</b> 하루 이자 = 잔액 × 연 이율 ÷ 365. 매달 또는 매일 이자를 받으면, 세금을 뗀 이자가 원금에 붙어 다시 이자가 붙어요. 금리가 구간별(예: 5천만 원까지만 우대)로 다르면 구간마다 따로 계산하세요.<br>
+<b>세금</b> 일반 예적금 이자에는 15.4%(소득세 14% + 지방소득세 1.4%)가 붙고, 10원 미만은 버려요. 비과세종합저축은 기초연금 수급자·장애인·국가유공자 등이 5천만 원까지 가입할 수 있어요(2026년부터 만 65세 기준 폐지). <b>상호금융 예탁금</b> 농협·신협·새마을금고 같은 상호금융 예탁금(1인당 3천만 원까지)은 <b>가입일</b>을 기준으로 세율이 정해져요. 이자를 받는 해가 아니에요(조세특례제한법 제89조의3).<br>
+· 농어임업인 조합원, 그리고 직전 과세기간 총급여 7,000만 원 이하 또는 종합소득금액 6,000만 원 이하인 사람: 2028년 말까지 가입분은 소득세 없이 농어촌특별세 1.4%만 내고, 2029년 가입분 5%, 2030년부터 가입분 9%예요.<br>
+· 위 요건 밖의 비농어임업인 조합원·회원: 2026년 가입분 5%, 2027. 1. 1. 이후 가입분 9% 분리과세예요.<br>
+· 5%·9%는 소득세 원천징수율이고 개인지방소득세는 붙지 않아요. 농어촌특별세는 별도라, 금융권 안내의 총부담률(예: 5.9%·9.5%)은 상품 안내로 확인하세요. 총부담률로 보고 싶으면 '직접 입력'에 넣으면 돼요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">중도해지·우대금리 조건 제외</span><span class="tag">원 단위 반올림 차이</span><br>
+은행은 실제 일수(윤년 등)와 지급할 때마다 세금을 떼므로 몇십 원 차이가 날 수 있어요. 이자·배당 등 금융소득이 한 해 2천만 원을 넘으면 종합과세 대상이 될 수 있어요.</div>
+<p class="src">기준일 2026년 12월 31일 · 출처: 소득세법 제129조(이자소득 원천징수세율 14%), 지방세법 제103조의13(지방소득세), 조세특례제한법 제88조의2(비과세종합저축)·제89조의3(조합 예탁금), 제88조의5(조합 예탁금 소득요건), 2025년 세법 개정(상호금융 예탁금 가입일 기준 단계 과세)</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../rent-conversion-calculator/">🔁 전월세 전환·전세 vs 월세 계산기</a>
+<a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기</a>
+<a class="mini" href="../salary-calculator/">💰 연봉 실수령액·건보료 계산기</a>
+<a class="mini" href="../national-pension-calculator/">👵 국민연금 예상 수령액 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+const cut10=x=>Math.floor(x/10)*10;
+// 세금: 이자 합계에서 소득세(14% 또는 지정률) 10원 미만 절사, 지방소득세 = 소득세의 10%
+function taxOf(interest,t){
+ if(t<=0)return {inc:0,loc:0,tot:0};
+ if(Math.abs(t-0.154)<1e-9){const inc=cut10(interest*0.14),loc=cut10(inc*0.1);return {inc,loc,tot:inc+loc}}
+ const tot=cut10(interest*t);return {inc:tot,loc:0,tot};
+}
+// 1) 정기예금: 단리 / 월복리 (만기에 한 번 과세)
+function deposit(P,r,n,mode){return mode==='comp'?P*(Math.pow(1+r/12,n)-1):P*r*n/12}
+// 2) 적금(매월 초 납입): 단리 / 월복리
+function installment(M,r,n,mode){
+ if(mode==='comp'){const q=1+r/12;let s=0;for(let k=1;k<=n;k++)s+=M*(Math.pow(q,k)-1);return s}
+ return M*r/12*n*(n+1)/2;
+}
+// 3) 파킹통장: 만기 단리 / 매월 지급 / 매일 지급 (지급마다 세금 떼고 재투자)
+function parking(P,r,days,mode,t){
+ if(mode==='simple'){const g=P*r*days/365;return {gross:g,net:g-taxOf(g,t).tot,tax:taxOf(g,t)}}
+ let bal=P,gross=0,taxSum=0;
+ if(mode==='daily'){for(let d=0;d<days;d++){const g=bal*r/365;gross+=g;const tx=g*t;taxSum+=tx;bal+=g-tx}}
+ else{const full=Math.floor(days/30),rest=days-full*30;for(let m=0;m<full;m++){const g=bal*r*30/365;gross+=g;const tx=cut10(g*t);taxSum+=tx;bal+=g-tx}if(rest){const g=bal*r*rest/365;gross+=g;const tx=cut10(g*t);taxSum+=tx;bal+=g-tx}}
+ return {gross,net:gross-taxSum,tax:{inc:taxSum,loc:0,tot:taxSum}};
+}
+window.SAV={taxOf,deposit,installment,parking};
+const CFG={
+ dep:{amtL:'맡길 금액',termL:'기간',termU:'개월',term:12,quick:[[10000000,'1천만'],[30000000,'3천만'],[50000000,'5천만'],[100000000,'1억']],modes:[['simple','단리'],['comp','월복리']],hint:'대부분의 정기예금은 단리예요. 월복리 상품은 따로 표시돼 있어요.'},
+ ins:{amtL:'매달 넣는 금액',termL:'기간',termU:'개월',term:12,quick:[[300000,'30만'],[500000,'50만'],[1000000,'100만'],[2000000,'200만']],modes:[['simple','단리'],['comp','월복리']],hint:'매달 같은 날 넣는 정액적립식 기준이에요.'},
+ park:{amtL:'넣어 둘 금액',termL:'기간',termU:'일',term:30,quick:[[5000000,'500만'],[10000000,'1천만'],[30000000,'3천만'],[50000000,'5천만']],modes:[['simple','만기 단리'],['month','매월 지급'],['daily','매일 받기']],hint:'파킹통장은 대부분 매월 이자를 주고, 일부는 매일 받기를 할 수 있어요.'}
+};
+let kind='dep',mode='simple';
+function setKind(k){kind=k;const c=CFG[k];$('amtL').textContent=c.amtL;$('termL').textContent=c.termL;$('termU').textContent=c.termU;$('term').value=c.term;$('mHint').textContent=c.hint;
+ $('quick').innerHTML=c.quick.map(q=>`<button data-v="${q[0]}">${q[1]}</button>`).join('');
+ $('quick').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('amt').value=(+b.dataset.v).toLocaleString('ko-KR')}));
+ $('mSeg').className='seg'+(c.modes.length===3?' seg3':'');
+ $('mSeg').innerHTML=c.modes.map((m,i)=>`<button data-m="${m[0]}" class="${i===0?'on':''}">${m[1]}</button>`).join('');mode=c.modes[0][0];
+ $('mSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$('mSeg').querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m}));
+ $('result').style.display='none';
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');setKind(b.dataset.k)}));
+const TAXH={'0.014':'상호금융 저율: 농어임업인 조합원이나 직전 과세기간 총급여 7,000만 원 이하·종합소득금액 6,000만 원 이하이고 2028년 말까지 가입한 경우예요. 소득세 없이 농어촌특별세 1.4%만 내요.',
+ '0.05':'2026년에 가입한 상호금융 예탁금(요건 밖 비농어임업인)이에요. 소득세 5%, 개인지방소득세 없음. 농어촌특별세는 별도예요.',
+ '0.09':'2027. 1. 1. 이후 가입한 상호금융 예탁금(요건 밖 비농어임업인)이에요. 소득세 9%, 개인지방소득세 없음. 농어촌특별세는 별도예요. 세율은 이자 받는 해가 아니라 가입일로 정해져요.'};
+function taxHintUp(){$('taxC').style.display=$('tax').value==='custom'?'block':'none';$('taxHint').textContent=TAXH[$('tax').value]||''}
+$('tax').addEventListener('change',taxHintUp);taxHintUp();
+setKind('dep');
+const TAXN={0.154:'일반과세 15.4%',0:'비과세',0.014:'상호금융 1.4%',0.05:'상호금융 5%',0.09:'상호금융 9%'};
+function taxRate(){return $('tax').value==='custom'?num($('taxP').value)/100:+$('tax').value}
+function run(k,P,r,n,m,t){
+ if(k==='park'){const x=parking(P,r,n,m,t);return {principal:P,gross:x.gross,tax:x.tax,net:x.net}}
+ const g=k==='dep'?deposit(P,r,n,m):installment(P,r,n,m);const tx=taxOf(g,t);return {principal:k==='dep'?P:P*n,gross:g,tax:tx,net:g-tx.tot};
+}
+function calc(){
+ const P=num($('amt').value),R=num($('rate').value)/100,N=Math.round(num($('term').value)),T=taxRate();
+ if(!P){alert('금액을 넣어 주세요.');return}if(!N){alert('기간을 넣어 주세요.');return}
+ const x=run(kind,P,R,N,mode,T);
+ const unit=kind==='park'?'일':'개월';
+ $('rT').textContent=kind==='park'?`${N}일 뒤 잔액 (세후)`:'만기에 받는 돈 (세후)';
+ $('rVal').textContent=won(x.principal+x.net);
+ $('rSub').textContent=`세후 이자 ${won(x.net)} · 세전 이자 ${won(x.gross)}`+(kind==='park'?` · 하루 약 ${won(P*R/365*(1-T))}`:'');
+ let rows=`<tr><td>${kind==='ins'?'낸 원금 합계':'원금'}</td><td>${won(x.principal)}</td></tr><tr><td>세전 이자</td><td>${won(x.gross)}</td></tr>`;
+ if(x.tax.loc)rows+=`<tr><td>이자소득세 14%</td><td>-${won(x.tax.inc)}</td></tr><tr><td>지방소득세 1.4%</td><td>-${won(x.tax.loc)}</td></tr>`;
+ else if(x.tax.tot)rows+=`<tr><td>세금</td><td>-${won(x.tax.tot)}</td></tr>`;
+ rows+=`<tr class="tot"><td>세후 이자</td><td>${won(x.net)}</td></tr><tr><td>세후 실제 연 수익률</td><td>${(x.principal?(x.net/(kind==='ins'?P*(N+1)/2:P)/(kind==='park'?N/365:N/12)*100):0).toFixed(2)}%</td></tr>`;
+ $('tb').innerHTML=rows;
+ $('rNote').textContent=kind==='ins'?`적금 ${N}개월 단리 연 ${(R*100).toFixed(2)}%는, 같은 이자를 받는 예금으로 치면 평균 잔액이 ${man(P*(N+1)/2)}인 셈이에요.`:'';
+ const modes=CFG[kind].modes,taxes=[0.154,0.09,0.014,0];
+ let h=`<tr><th>방식</th>${taxes.map(t=>`<th>${TAXN[t]}</th>`).join('')}</tr>`;
+ modes.forEach(m=>{h+=`<tr><td>${m[1]}</td>${taxes.map(t=>`<td>${won(run(kind,P,R,N,m[0],t).net)}</td>`).join('')}</tr>`});
+ $('cmp').innerHTML=h;
+ last=`[월십만더 예적금 이자 계산기]\n${({dep:'정기예금',ins:'적금',park:'파킹통장'})[kind]} ${kind==='ins'?'월 ':''}${man(P)} · 연 ${(R*100).toFixed(2)}% · ${N}${unit} · ${modes.find(m=>m[0]===mode)[1]}\n세후 이자 ${won(x.net)} (세금 ${T===0?'비과세':(T*100).toFixed(1)+'%'})\n※ 예상 계산`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('예적금·파킹통장 이자 계산기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
