@@ -1,47 +1,7 @@
 {
-  "updated_at": "2026-12-30T15:50:00+09:00",
+  "updated_at": "2026-12-31T15:55:00+09:00",
   "account": "@ihj123456",
   "events": [
-    {
-      "brand": "국가아동권리보장원",
-      "title": "사연잇는사이 EP1 유튜브 응원 댓글 이벤트",
-      "prize": "올리브영 상품권 1만원 20명·네이버페이 3천원 100명",
-      "deadline": "2026-12-30",
-      "channel": "youtube",
-      "url": "https://www.youtube.com/watch?v=auYjzOKlK0k",
-      "condition": "국가아동권리보장원 유튜브 구독·좋아요 + 영상에 응원 댓글",
-      "announce": "2027-01-06(수) 유튜브 커뮤니티 공지"
-    },
-    {
-      "brand": "국민통합위원회",
-      "title": "웹진 《마음을 잇다》 12월호 퀴즈",
-      "prize": "네이버페이 1만원 50명·편의점 5천원 100명",
-      "deadline": "2026-12-30",
-      "channel": "form",
-      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfEg4RdhZgzM_33MEqchv_gh-kfqlKKx2iOf6nU-JudKYZkpA/viewform",
-      "condition": "웹진 읽고 4지선다 퀴즈 정답 제출 (구글폼·로그인 없음)",
-      "announce": "2026-12-31(목) 위원회 SNS·블로그 공지"
-    },
-    {
-      "brand": "법제처",
-      "title": "2026년 홍보 만족도 조사 이벤트",
-      "prize": "네이버페이 5,000원권 (20명)",
-      "deadline": "2026-12-30",
-      "channel": "form",
-      "url": "https://forms.gle/GnCaDcmWbATmp4838",
-      "condition": "법제처 SNS 만족도 구글폼 설문 (로그인 없음)",
-      "announce": "2027-01-04(월)"
-    },
-    {
-      "brand": "한국콘텐츠진흥원",
-      "title": "2026 SNS 이용 만족도 및 정책사업 체감도 조사",
-      "prize": "네이버페이 포인트 1만원권 (250명)",
-      "deadline": "2026-12-30",
-      "channel": "form",
-      "url": "https://form.naver.com/response/9y1ZKj5HJeS",
-      "condition": "@kocca_official 인스타 팔로우 + 네이버폼 설문 17문항 (로그인 없음)",
-      "announce": "2027-01-07(목) 개별 안내 (공식 폼 미기재)"
-    },
     {
       "brand": "NH농협카드",
       "title": "NH pay X 박지훈 광고 온에어 이벤트",
@@ -243,6 +203,16 @@
       "announce": "2027-01-07(목) 홈페이지"
     },
     {
+      "brand": "국립농업박물관",
+      "title": "2026년 문화상품 공모전 선정작 선호도 조사",
+      "prize": "펜슬 파우치 (50명)",
+      "deadline": "2026-12-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/HGXHQpO0R8Z",
+      "condition": "공모전 선정작 5점 선호도 설문 8쪽 (네이버폼·로그인 없음)",
+      "announce": "2027년 1월 중 배송(당첨자 개별 안내)"
+    },
+    {
       "brand": "천안박물관(천안흥타령관)",
       "title": "천안흥타령관 캐릭터 이름 짓기 이벤트",
       "prize": "배달상품권 2만원 2명·토스트 5천원 20명 (22명)",
@@ -271,6 +241,26 @@
       "url": "https://form.naver.com/response/1I1QjQVzdER",
       "condition": "네이버폼 처방 선택·장소와 이유 한 줄 + 주소 입력 (로그인 없음)",
       "announce": "2027-01-07(목) 비짓부산 포털·공식 SNS"
+    },
+    {
+      "brand": "국립특수교육원",
+      "title": "특수교육 실태조사 데이터 활용 시스템 '명칭' 공모전",
+      "prize": "최우수 상품권 20만 원 1명·우수 상품권 5만 원 1명",
+      "deadline": "2027-01-04",
+      "channel": "form",
+      "url": "https://sv.nise.go.kr/AAABcA",
+      "condition": "시스템 사용 후 새 이름(국문)과 제안 내용 제출 (로그인 없음)",
+      "announce": "2027-01-11(월)"
+    },
+    {
+      "brand": "생활건강체육진흥회",
+      "title": "2026 생활건강체육진흥회 연말 설문조사",
+      "prize": "모바일 상품권 2만 원권 10명·5,000원권 90명 (100명)",
+      "deadline": "2027-01-04",
+      "channel": "form",
+      "url": "https://www.araform.kr/form/service/MQO4X3",
+      "condition": "설문 13쪽 응답 + @kwasa_korea 인스타 팔로우·게시물 '참여 완료' 댓글",
+      "announce": "2027-01-21(목)"
     },
     {
       "brand": "광주인재평생교육진흥원",
@@ -303,6 +293,16 @@
       "announce": "2027-01-15(금) 개별 안내"
     },
     {
+      "brand": "보건복지부·한국건강증진개발원",
+      "title": "나만의 금연구독 PLUS 찾기 이벤트",
+      "prize": "LG 스탠바이미 2 1명·CGV 2인 패키지 10명·GS25 5,000원권 30명 (41명)",
+      "deadline": "2027-01-08",
+      "channel": "web",
+      "url": "https://nodam.kr/plus/",
+      "condition": "6문항 금연 테스트 후 이름·연락처 등록 (로그인 없음)",
+      "announce": "2027-01-29(금) 금연캠페인 누리집·인스타그램"
+    },
+    {
       "brand": "교원 빨간펜",
       "title": "겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!",
       "prize": "도미노 피자 10명·투썸 케이크 5명·스타벅스 라떼 20명 (35명)",
@@ -311,6 +311,16 @@
       "url": "https://www.kyowonedu.com/KEP/EVT/2026/WINTERCODE.jsp",
       "condition": "전집 검색 결과 수 퀴즈(2·5·2)+이름·휴대폰 (로그인 없음)",
       "announce": "2027-01-20(수) 개별 문자"
+    },
+    {
+      "brand": "부산 강서구",
+      "title": "강서구보 2026년 12월호 퀴즈 이벤트",
+      "prize": "모바일 상품권 2만 원권 (10명)",
+      "deadline": "2027-01-10",
+      "channel": "form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScQIb6UnN71x2AaC_bdk8o-SW1N5t51p1eZ_8JB7hKQ-wY2rw/viewform",
+      "condition": "12월호 강서구보 4면 빈칸 정답 제출 (구글폼·로그인 없음)",
+      "announce": "2027년 1월호 강서구보"
     },
     {
       "brand": "한국방송통신전파진흥원(KCA)",
