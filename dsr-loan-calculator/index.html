@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DSR 대출한도 계산기 2027 | 스트레스 DSR 반영 주담대 최대 한도 | 월십만더</title>
+<meta name="description" content="연소득, 지금 갚는 대출의 연간 원리금, 새 주택담보대출 금리·기간·금리 유형·지역을 넣으면 스트레스 금리를 더한 DSR 40%(2금융 50%) 기준 최대 대출 한도와 월 상환액을 계산합니다. 수도권·규제지역 주담대 시가별 한도도 함께 봐요.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/dsr-loan-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/dsr-loan-calculator/">
+<meta property="og:title" content="DSR 대출한도 계산기 2027 | 스트레스 DSR 반영 주담대 최대 한도 | 월십만더">
+<meta property="og:description" content="내 연봉으로 주담대 얼마까지? 스트레스 DSR 반영 한도 바로 계산.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DSR 대출한도 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/dsr-loan-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>DSR 대출한도</b> 계산기<br>내 연봉으로 얼마까지 빌릴까?</h1>
+<p class="lead">연소득과 지금 갚는 대출만 넣으면 스트레스 DSR을 반영한 주택담보대출 최대 한도를 계산해요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<h2>1. 소득과 지금 대출</h2>
+<label for="inc">연소득 (세전)<span class="h">부부가 함께 빌리면 합산 소득</span></label>
+<div class="u"><input id="inc" class="m" inputmode="numeric" value="60,000,000"><span>원</span></div>
+<div class="quick" data-for="inc"><button data-v="40000000">4천만</button><button data-v="60000000">6천만</button><button data-v="80000000">8천만</button><button data-v="100000000">1억</button></div>
+<label for="exist">지금 갚는 대출의 1년 원리금<span class="h">신용대출·자동차 할부 등, 없으면 0</span></label>
+<div class="u"><input id="exist" class="m" inputmode="numeric" value="0"><span>원</span></div>
+<p class="hint">신용대출은 실제 만기와 관계없이 5년에 나눠 갚는다고 보고 계산해요(잔액 ÷ 5 + 이자). 마이너스통장은 한도 전체가 잡혀요.</p>
+</div>
+
+<div class="card">
+<h2>2. 새 주택담보대출</h2>
+<div class="row">
+<div><label for="rate">대출 금리</label><div class="u"><input id="rate" inputmode="decimal" value="4.0"><span>%</span></div></div>
+<div><label for="yrs">만기</label><div class="u"><input id="yrs" inputmode="numeric" value="40"><span>년</span></div></div>
+</div>
+<label for="kind">금리 유형</label>
+<select id="kind"><option value="1">변동금리 (스트레스 금리 100%)</option><option value="0.8">혼합형, 5년 이상 고정 (80%)</option><option value="0.4">주기형, 5년 이상 주기 (40%)</option><option value="0">만기까지 고정 (반영 안 함)</option></select>
+<label for="area">집이 있는 곳</label>
+<select id="area"><option value="3.0">수도권·규제지역 (스트레스 금리 3.0%)</option><option value="0.75">지방 (0.75%)</option><option value="1.5">지방, 3단계 전면 적용 시 (1.5%)</option></select>
+<label for="lim">DSR 한도</label>
+<select id="lim"><option value="0.4">은행 40%</option><option value="0.5">2금융권(보험·상호금융 등) 50%</option></select>
+<label for="price">집값 (선택)<span class="h">수도권·규제지역 구입 한도 확인용</span></label>
+<div class="u"><input id="price" class="m" inputmode="numeric" placeholder="예: 900,000,000"><span>원</span></div>
+</div>
+
+<button class="btn" id="calc">대출 한도 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t">DSR 기준 최대 대출 한도 (예상)</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>계산 내역</h2><table id="tb"></table><p class="note" id="rNote"></p></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>이렇게 계산했어요</h2>
+<div class="note"><b>DSR</b> 모든 대출의 1년 원리금 ÷ 연소득. 은행은 40%, 2금융권은 50%를 넘으면 더 빌릴 수 없어요.<br>
+<b>스트레스 DSR</b> 한도를 볼 때만 실제 금리에 스트레스 금리를 더해 계산해요(실제 내는 이자는 그대로). 3단계 기본값은 1.5%, 2025년 10·15 대책부터 수도권·규제지역 주담대는 하한 3.0%, 지방 주담대는 0.75%를 적용해 왔어요. 변동금리는 100%, 고정 기간이 긴 상품일수록 적게 반영해요.<br>
+<b>한도 계산</b> (연소득 × DSR 한도 − 지금 대출 1년 원리금)을 스트레스 금리를 더한 금리·만기의 원리금균등 상환액으로 나눠 최대 원금을 구해요.<br>
+<b>구입 한도</b> 수도권·규제지역에서 집을 살 때는 DSR과 따로 시가 15억 원 이하 6억 원, 25억 원 이하 4억 원, 25억 원 초과 2억 원까지만 빌릴 수 있어요. LTV(집값 대비 비율)도 따로 봐요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">원리금균등 가정</span><span class="tag">은행 심사가 최종</span><br>
+지방 주담대 스트레스 금리는 2027년 6월 30일까지 0.75%로 유예됐고, 2027년 이후 방식은 발표를 확인하세요. 실제 한도는 은행이 소득 인정 방식, 다른 대출, LTV를 함께 보고 정해요.</div>
+<p class="src">기준일 2027년 1월 1일 · 출처: 금융위원회 스트레스 DSR 3단계 시행(2025. 7. 1.), 「주택시장 안정화 대책」(2025. 10. 15.: 수도권·규제지역 주담대 스트레스 금리 하한 3%, 시가별 주담대 한도), 은행업감독규정 가계대출 DSR 기준</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기 (월 상환액·총이자)</a>
+<a class="mini" href="../home-tax-calculator/">🏢 주택 취득세·양도세 계산기</a>
+<a class="mini" href="../rent-conversion-calculator/">🔁 전월세 전환 계산기</a>
+<a class="mini" href="../subscription-score-calculator/">🏠 청약 가점 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+document.querySelectorAll('.quick').forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(q.dataset.for).value=(+b.dataset.v).toLocaleString('ko-KR')})));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+function annuity(P,r,n){const i=r/100/12;return i?P*i/(1-Math.pow(1+i,-n)):P/n}
+function principalFor(A,r,n){const i=r/100/12;return i?A*(1-Math.pow(1+i,-n))/i:A*n}
+function capByPrice(p){if(!p)return Infinity;return p<=15e8?6e8:p<=25e8?4e8:2e8}
+function dsrLimit(o){
+ const sr=o.rate+o.stress*o.ratio;const n=o.yrs*12;
+ const room=Math.max(0,o.inc*o.lim-o.exist);const P=Math.floor(principalFor(room/12,sr,n)/1e4)*1e4;
+ const cap=o.area>=3?capByPrice(o.price):Infinity;const fin=Math.min(P,cap);
+ const mon=Math.round(annuity(fin,o.rate,n));
+ return {sr,room,P,cap,fin,mon,dsrReal:(o.exist+mon*12)/o.inc};
+}
+window.DSR={dsrLimit,annuity,principalFor};
+$('calc').addEventListener('click',()=>{
+ const o={inc:num($('inc').value),exist:num($('exist').value),rate:parseFloat($('rate').value)||0,yrs:num($('yrs').value)||30,ratio:parseFloat($('kind').value),stress:parseFloat($('area').value),area:parseFloat($('area').value),lim:parseFloat($('lim').value),price:num($('price').value)};
+ if(!o.inc){alert('연소득을 넣어 주세요.');return}
+ const r=dsrLimit(o);
+ $('rVal').textContent=man(r.fin);
+ $('rSub').textContent=`한도 계산 금리 ${(Math.round(r.sr*100)/100)}% · 실제 월 상환 ${won(r.mon)}`;
+ $('tb').innerHTML=`<tr><td>연소득 × DSR ${o.lim*100}%</td><td>${won(o.inc*o.lim)}</td></tr><tr><td>지금 대출 1년 원리금</td><td>-${won(o.exist)}</td></tr><tr><td>새 대출에 쓸 수 있는 1년 원리금</td><td>${won(r.room)}</td></tr><tr><td>한도 계산 금리 (${o.rate}% + ${o.stress}% × ${o.ratio*100}%)</td><td>${Math.round(r.sr*100)/100}%</td></tr><tr><td>DSR 기준 최대 원금 (${o.yrs}년)</td><td>${won(r.P)}</td></tr>`+(r.cap<Infinity?`<tr><td>수도권·규제지역 시가별 한도</td><td>${won(r.cap)}</td></tr>`:'')+`<tr class="tot"><td>예상 최대 대출</td><td>${won(r.fin)}</td></tr><tr><td>실제 금리 ${o.rate}%로 월 상환액</td><td>${won(r.mon)}</td></tr>`;
+ $('rNote').textContent=(r.cap<r.P?'DSR로는 더 빌릴 수 있지만 수도권·규제지역 시가별 한도에 걸려요. ':'')+(o.area>=3&&!o.price?'집값을 넣으면 수도권·규제지역 시가별 한도(6억·4억·2억 원)도 함께 봐요. ':'')+'LTV(집값 대비 대출 비율)는 따로 확인하세요.';
+ last=`[월십만더 DSR 대출한도 계산기]\n연소득 ${man(o.inc)} · 금리 ${o.rate}% · ${o.yrs}년\n예상 최대 대출 ${man(r.fin)} (월 ${won(r.mon)})\n※ 스트레스 DSR 반영 예상 계산`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+});
+$('share').addEventListener('click',()=>{if(!last){toast('먼저 계산해 주세요');return}share('DSR 대출한도 계산기 | 월십만더')});
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
