@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연차 계산기 2027 | 입사일 기준 연차 일수·미사용 연차수당 바로 계산 | 월십만더</title>
+<meta name="description" content="입사일과 마지막 근무일(또는 오늘)을 넣으면 근로기준법 기준으로 1년 미만 월 단위 연차, 해마다 15일부터 최대 25일까지의 연차 일수를 계산하고, 1일 통상임금으로 미사용 연차수당을 계산합니다. 1년 만근 퇴사 시 366일 기준도 반영했습니다.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/annual-leave-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/annual-leave-calculator/">
+<meta property="og:title" content="연차 계산기 2027 | 입사일 기준 연차 일수·미사용 연차수당 바로 계산 | 월십만더">
+<meta property="og:description" content="입사일만 넣으면 내 연차 일수와 미사용 연차수당이 바로.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"연차·연차수당 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/annual-leave-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>연차·연차수당</b> 계산기<br>내 연차는 며칠, 수당은 얼마?</h1>
+<p class="lead">입사일만 넣으면 근로기준법 기준 연차 일수를 해마다 계산하고, 남은 연차를 돈으로 받으면 얼마인지 알려 드려요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<h2>1. 근무 기간</h2>
+<label for="start">입사일</label>
+<input id="start" type="date" value="2024-03-04">
+<label for="end">마지막 근무일 또는 오늘<span class="h">퇴사한다면 실제로 일한 마지막 날</span></label>
+<input id="end" type="date" value="2027-01-01">
+<label class="chk"><input type="checkbox" id="att" checked>해마다 출근율 80% 이상이에요</label>
+<p class="hint">출근율이 80%에 못 미친 해는 그다음 해 연차가 15일이 아니라 개근한 달 수만큼만 생겨요. 이 계산기는 80% 이상을 기준으로 해요.</p>
+</div>
+
+<div class="card">
+<h2>2. 연차수당 (선택)</h2>
+<label for="wage">월 통상임금<span class="h">기본급 + 정기적·일률적으로 받는 수당</span></label>
+<div class="u"><input id="wage" class="m" inputmode="numeric" placeholder="예: 3,000,000"><span>원</span></div>
+<div class="quick" data-for="wage"><button data-v="2236300">최저임금 월급</button><button data-v="3000000">300만</button><button data-v="4000000">400만</button><button data-v="5000000">500만</button></div>
+<div class="row">
+<div><label for="mh">월 소정근로시간</label><div class="u"><input id="mh" inputmode="numeric" value="209"><span>시간</span></div></div>
+<div><label for="dh">하루 근로시간</label><div class="u"><input id="dh" inputmode="numeric" value="8"><span>시간</span></div></div>
+</div>
+<label for="left">쓰지 못한 연차<span class="h">수당으로 받을 남은 일수</span></label>
+<div class="u"><input id="left" inputmode="decimal" placeholder="예: 5"><span>일</span></div>
+<p class="hint">주 40시간·주휴 포함이면 월 209시간이에요. 2024년 12월 대법원 판결로 재직자에게만 주는 정기 상여금도 통상임금에 들어갈 수 있어요.</p>
+</div>
+
+<button class="btn" id="calc">연차 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="rT">지금까지 생긴 연차 (근로기준법 최소)</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>연차수당</h2><table id="pay"></table><p class="note" id="pNote"></p></div>
+<div class="card"><h2>해마다 생기는 연차</h2><table id="sch"></table><p class="note" id="rNote"></p></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>이렇게 계산했어요</h2>
+<div class="note"><b>1년 미만</b> 입사 뒤 한 달을 개근할 때마다 1일, 최대 11일(근로기준법 제60조 제2항). 입사 1년 안에 쓰지 않으면 없어질 수 있어요.<br>
+<b>1년 이상</b> 1년을 80% 이상 출근하면 15일(제60조 제1항). 3년째부터 2년마다 1일씩 늘어 최대 25일(제60조 제4항). 15일은 1년 근로를 마친 <b>다음 날</b> 생겨요. 그래서 입사 1년째 되는 날까지만 일하고 그만두면 11일, 그다음 날까지 근로관계가 있으면 15일이 더해져 최대 26일이에요(고용노동부 해석).<br>
+<b>연차수당</b> 1일 통상임금 = 월 통상임금 ÷ 월 소정근로시간 × 하루 근로시간, 원 단위 미만 버림. 남은 일수 × 1일 통상임금. 회사가 법에 맞게 연차 사용촉진을 했다면 수당을 주지 않아도 될 수 있어요.<br><br>
+<span class="tag">근로기준법 최소 기준</span><span class="tag">5인 이상 사업장</span><span class="tag">회사 규정이 더 좋으면 회사 규정</span><br>
+상시 근로자 4명 이하 사업장은 연차 규정이 적용되지 않아요. 회계연도(1월 1일) 기준으로 주는 회사는 일수 계산이 다를 수 있지만, 퇴사할 때는 입사일 기준보다 적게 줄 수 없어요.</div>
+<p class="src">기준일 2027년 1월 1일 · 출처: 근로기준법 제60조·제61조, 대법원 2024. 12. 19. 선고 2020다247190 전원합의체 판결(통상임금), 고용노동부 연차휴가 행정해석(1년 근로 후 퇴직 시 연차 발생), 2027년 최저임금 시간급 10,700원</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../severance-calculator/">💰 퇴직금 + 연차수당 계산기</a>
+<a class="mini" href="../unemployment-benefit-calculator/">📋 실업급여 계산기</a>
+<a class="mini" href="../health-insurance-calculator/">🏥 퇴직 후 건강보험료 비교 계산기</a>
+<a class="mini" href="../national-pension-calculator/">🏛️ 국민연금 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+document.querySelectorAll('.quick').forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(q.dataset.for).value=(+b.dataset.v).toLocaleString('ko-KR')})));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))}
+function fmt(d){return `${d.getUTCFullYear()}. ${d.getUTCMonth()+1}. ${d.getUTCDate()}.`}
+function addM(d,k){const y=d.getUTCFullYear(),m=d.getUTCMonth()+k,dd=d.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(dd,last)))}
+function annualDays(n){return Math.min(25,15+Math.floor((n-1)/2))}
+function leave(start,end){
+ const S=pd(start),E=pd(end);if(E<S)return null;
+ let monthly=0;const rows=[];
+ for(let k=1;k<=11;k++){const a=addM(S,k);if(a<=E)monthly++;}
+ rows.push({when:'입사 1년 안 (한 달 개근마다)',days:monthly,note:`${monthly}일 생김 (최대 11일)`});
+ let years=0,cur=0,curDate=null,total=monthly;
+ for(let n=1;n<=60;n++){const a=addM(S,12*n);if(a<=E){years=n;cur=annualDays(n);curDate=a;total+=cur;if(n<=40)rows.push({when:`${n}년 근무 뒤 (${fmt(a)})`,days:cur,note:''})}else{rows.push({when:`${n}년 근무 뒤 (${fmt(a)})`,days:annualDays(n),note:'아직'});break}}
+ const days=Math.round((E-S)/864e5)+1;
+ return{monthly,years,cur,curDate,total,rows,days};
+}
+function daily(w,mh,dh){return Math.floor(w/mh*dh)}
+window.ALC={leave,daily,annualDays};
+function calc(){
+ const s=$('start').value,e=$('end').value;if(!s||!e){alert('입사일과 마지막 근무일을 넣어 주세요.');return}
+ const r=leave(s,e);if(!r){alert('마지막 근무일이 입사일보다 빨라요.');return}
+ const thisYear=r.years>=1?(r.years===1?r.monthly+r.cur:r.cur):r.monthly;
+ $('rT').textContent=r.years>=1?'지금 쓸 수 있는 연차 (근로기준법 최소)':'지금까지 생긴 연차 (근로기준법 최소)';
+ $('rVal').textContent=thisYear+'일';
+ $('rSub').textContent=`근무 ${r.days.toLocaleString()}일째 · ${r.years}년 근무`+(r.years>=1?` · 올해 연차 ${r.cur}일`+(r.years===1?` + 1년 미만 ${r.monthly}일`:''):'');
+ $('sch').innerHTML='<tr><th>언제</th><th>연차</th></tr>'+r.rows.slice(-8).map(x=>`<tr${x.note==='아직'?'':''}><td>${x.when}${x.note==='아직'?' <span class="note">다음</span>':''}</td><td>${x.note==='아직'?'<span class="note">'+x.days+'일 예정</span>':x.days+'일'}</td></tr>`).join('');
+ const S=pd(s),oneY=addM(S,12),E=pd(e);const justBefore=new Date(oneY.getTime()-864e5);
+ let note=`지금까지 생긴 연차를 모두 더하면 ${r.total}일이에요(이미 쓴 날 포함). `;
+ if(E.getTime()===justBefore.getTime())note+=`입사 1년째 되는 날(${fmt(justBefore)})에 그만두면 15일은 생기지 않아요. 하루 더(${fmt(oneY)}까지) 근로관계가 있으면 15일이 더해져요.`;
+ else if(r.years===1&&E<addM(S,13))note+='1년을 막 채우셨어요. 1년 미만 11일과 새로 생긴 15일을 합쳐 최대 26일을 쓰거나 수당으로 받을 수 있어요.';
+ $('rNote').textContent=note;
+ const w=num($('wage').value),mh=num($('mh').value)||209,dh=num($('dh').value)||8,left=parseFloat($('left').value)||0;
+ if(w){const d=daily(w,mh,dh);const amt=Math.floor(d*left);
+  $('pay').innerHTML=`<tr><td>1일 통상임금 (${won(w)} ÷ ${mh}시간 × ${dh}시간)</td><td>${won(d)}</td></tr><tr><td>쓰지 못한 연차</td><td>${left}일</td></tr><tr class="tot"><td>미사용 연차수당 (세전)</td><td>${won(amt)}</td></tr>`;
+  $('pNote').textContent='연차수당은 근로소득이라 세금과 4대 보험이 떼여요. 퇴사할 때는 마지막 급여와 함께, 보통 퇴사 뒤 14일 안에 받아요.';
+  last=`[월십만더 연차 계산기]\n입사 ${s} · ${r.years}년 근무\n지금 연차 ${thisYear}일\n1일 통상임금 ${won(d)} × ${left}일 = 연차수당 ${won(amt)}\n※ 근로기준법 최소 기준 예상 계산`;
+ }else{$('pay').innerHTML='<tr><td>월 통상임금을 넣으면 수당을 계산해요</td><td>-</td></tr>';$('pNote').textContent='';
+  last=`[월십만더 연차 계산기]\n입사 ${s} · ${r.years}년 근무\n지금 연차 ${thisYear}일\n※ 근로기준법 최소 기준 예상 계산`}
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('연차·연차수당 계산기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>

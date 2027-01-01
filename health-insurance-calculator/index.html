@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>퇴직 후 건강보험료 계산기 2027 | 피부양자·임의계속가입·지역가입자 비교 | 월십만더</title>
+<meta name="description" content="퇴직 전 월급과 퇴직 후 소득·재산을 넣으면 2027년 기준 임의계속가입과 지역가입자 건강보험료(장기요양 포함)를 계산하고, 가족 피부양자가 될 수 있는지 함께 비교합니다. 건강보험료율 7.19%, 장기요양 0.9994%, 재산 점수당 211.5원 반영.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/health-insurance-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/health-insurance-calculator/">
+<meta property="og:title" content="퇴직 후 건강보험료 계산기 2027 | 피부양자·임의계속가입·지역가입자 비교 | 월십만더">
+<meta property="og:description" content="퇴사 뒤 건강보험료, 피부양자·임의계속가입·지역가입자 중 무엇이 쌀까?">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"퇴직 후 건강보험료 비교 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/health-insurance-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>퇴직 후 건강보험료</b> 비교<br>세 가지 중 어디가 가장 쌀까?</h1>
+<p class="lead">회사를 그만두면 건강보험료가 바뀌어요. 가족 피부양자, 임의계속가입, 지역가입자 세 가지 길의 월 보험료를 2027년 기준으로 비교해요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<h2>1. 퇴직 전 회사</h2>
+<label for="pay">퇴직 전 월급<span class="h">최근 1년 평균 보수월액(세전, 비과세 제외)</span></label>
+<div class="u"><input id="pay" class="m" inputmode="numeric" placeholder="예: 4,000,000"><span>원</span></div>
+<div class="quick" data-for="pay"><button data-v="2500000">250만</button><button data-v="3500000">350만</button><button data-v="4000000">400만</button><button data-v="5000000">500만</button><button data-v="7000000">700만</button></div>
+<label class="chk"><input type="checkbox" id="elig" checked>퇴직 전 18개월 중 직장가입자였던 기간이 합쳐서 1년 이상이에요</label>
+<p class="hint">이 조건을 채워야 임의계속가입(퇴직 후 최대 36개월 동안 직장 때 본인 부담 수준)을 신청할 수 있어요.</p>
+</div>
+
+<div class="card">
+<h2>2. 퇴직 후 우리 집 소득 (1년)</h2>
+<p class="hint" style="margin-top:0">퇴직금과 실업급여는 넣지 않아요. 건강보험료 소득에 들어가지 않아요.</p>
+<label for="fin">이자·배당<span class="h">연 합계</span></label>
+<div class="u"><input id="fin" class="m" inputmode="numeric" placeholder="0"><span>원</span></div>
+<label for="pen">공적연금·근로소득<span class="h">국민연금 등 연 합계(절반만 반영)</span></label>
+<div class="u"><input id="pen" class="m" inputmode="numeric" placeholder="0"><span>원</span></div>
+<label for="biz">사업·임대·기타소득<span class="h">필요경비를 뺀 소득금액</span></label>
+<div class="u"><input id="biz" class="m" inputmode="numeric" placeholder="0"><span>원</span></div>
+<label class="chk"><input type="checkbox" id="bizreg">사업자등록이 있어요 (사업·임대소득이 조금이라도 있으면 피부양자 안 돼요)</label>
+</div>
+
+<div class="card">
+<h2>3. 재산</h2>
+<label for="prop">재산세 과세표준 합계<span class="h">주택·토지·건물, 재산세 고지서의 과세표준</span></label>
+<div class="u"><input id="prop" class="m" inputmode="numeric" placeholder="예: 300,000,000"><span>원</span></div>
+<div class="quick" data-for="prop"><button data-v="0">없음</button><button data-v="150000000">1.5억</button><button data-v="300000000">3억</button><button data-v="500000000">5억</button></div>
+<p class="hint">과세표준은 공시가격보다 낮아요(주택은 보통 공시가격의 약 43~45%). 고지서나 위택스에서 확인하세요.</p>
+<label for="dep">전월세 보증금<span class="h">내가 세입자일 때</span></label>
+<div class="u"><input id="dep" class="m" inputmode="numeric" placeholder="0"><span>원</span></div>
+<label for="rent">월세<span class="h">한 달</span></label>
+<div class="u"><input id="rent" class="m" inputmode="numeric" placeholder="0"><span>원</span></div>
+</div>
+
+<button class="btn" id="calc">보험료 비교하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t" id="rT">가장 싼 길</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>세 가지 길 한 달 보험료 (장기요양 포함)</h2><table id="cmp"></table><p class="note" id="rNote"></p></div>
+<div class="card"><h2>지역가입자 계산 내역</h2><table id="tb"></table></div>
+<div class="card"><h2>피부양자 요건 점검</h2><table id="dp"></table></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>이렇게 계산했어요</h2>
+<div class="note"><b>요율 (2027년)</b> 건강보험료율 7.19%(동결), 장기요양보험료 = 건강보험료 × 0.9994% ÷ 7.19%(약 13.90%). 10원 미만은 버려요.<br>
+<b>임의계속가입</b> 퇴직 전 보수월액 × 7.19%의 절반(회사 다닐 때 본인 부담과 같은 수준) + 장기요양 절반. 첫 지역보험료 고지서 납부기한에서 2개월 안에 공단에 신청해야 하고, 최대 36개월 유지돼요.<br>
+<b>지역가입자 소득</b> (이자·배당 + 사업·기타 + 연금·근로 × 50%) ÷ 12 × 7.19%. 소득이 아주 적어도 최저보험료(2027년 고시 제2026-280호 월 20,160원 동결)는 내고, 월 건강보험료 상한은 4,715,790원이에요.<br>
+<b>지역가입자 재산</b> 재산세 과세표준 + 전월세 (보증금 + 월세 × 40) × 30%에서 1억 원을 빼고, 재산 등급표(60등급) 점수 × 211.5원. 자동차에는 2024년 2월부터 보험료를 매기지 않아요.<br>
+<b>피부양자</b> 연 소득 합계 2,000만 원 이하(이자·배당은 1,000만 원 넘을 때만 포함), 사업자등록이 없으면 사업소득 500만 원 이하, 재산 과세표준 5억 4천만 원 이하(9억 원 이하면 소득 1,000만 원 이하). 부양해 줄 직장가입자 가족이 있어야 해요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">세대원 소득·재산은 합쳐서 넣기</span><span class="tag">경감·감면 별도</span><br>
+실제 지역보험료는 세대원 전체의 소득·재산, 감면(섬·농어촌 등)에 따라 달라요. 첫 고지서가 오면 금액을 꼭 비교하고, 국민건강보험공단(1577-1000)에 확인하세요.</div>
+<p class="src">기준일 2027년 1월 1일 · 출처: 보건복지부 2027년 건강보험료율 결정(7.19%, 점수당 211.5원), 노인장기요양보험법 시행령(2027년 0.9994%), 국민건강보험법 제110조(임의계속가입), 같은 법 시행령 별표4(재산등급별 점수), 피부양자 인정기준(시행규칙 별표1의2)</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../dependent-eligibility-calculator/">👪 피부양자 자격 체크기</a>
+<a class="mini" href="../salary-calculator/">💼 연봉 실수령액 계산기</a>
+<a class="mini" href="../unemployment-benefit-calculator/">📋 실업급여 계산기</a>
+<a class="mini" href="../severance-calculator/">💰 퇴직금 + 연차수당 계산기</a>
+<a class="mini" href="../annual-leave-calculator/">🗓️ 연차·연차수당 계산기</a>
+<a class="mini" href="../national-pension-calculator/">🏛️ 국민연금 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+document.querySelectorAll('.quick').forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(q.dataset.for).value=(+b.dataset.v).toLocaleString('ko-KR')})));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+const R=0.0719,LTC=0.009994/0.0719,PT=211.5,MINP=20160,MAXP=4715790;
+const t10=x=>Math.floor(x/10)*10;
+const G=[[450,22],[900,44],[1350,66],[1800,97],[2250,122],[2700,146],[3150,171],[3600,195],[4050,219],[4500,244],[5020,268],[5590,294],[6220,320],[6930,344],[7710,365],[8590,386],[9570,412],[10700,439],[11900,465],[13300,490],[14800,516],[16400,535],[18300,559],[20400,586],[22700,611],[25300,637],[28100,659],[31300,681],[34900,706],[38800,731],[43200,757],[48100,785],[53600,812],[59700,841],[66500,881],[74000,921],[82400,961],[91800,1001],[103000,1041],[114000,1091],[127000,1141],[142000,1191],[158000,1241],[176000,1291],[196000,1341],[218000,1391],[242000,1451],[270000,1511],[300000,1571],[330000,1641],[363000,1711],[399300,1781],[439230,1851],[483153,1921],[531468,1991],[584615,2061],[643077,2131],[707385,2201],[778124,2271]];
+function propPoint(v){if(v<=0)return{g:0,p:0};const m=v/10000;for(let i=0;i<G.length;i++){if(m<=G[i][0])return{g:i+1,p:G[i][1]}}return{g:60,p:2341}}
+function ltc(h){return t10(h*LTC)}
+function volun(pay){const tot=Math.min(MAXP*2,t10(pay*R));const h=t10(tot/2);const l=t10(ltc(tot)/2);return{h,l,sum:h+l}}
+function local(o){
+ const incY=o.fin+o.biz+o.pen*0.5;const incM=incY/12;let ih=t10(incM*R);const low=ih<MINP;if(low)ih=MINP;
+ const rentV=(o.dep+o.rent*40)*0.3;const pv=Math.max(0,o.prop+rentV-1e8);const pp=propPoint(pv);const ph=t10(pp.p*PT);
+ const h=Math.min(MAXP,ih+ph);const l=ltc(h);return{incY,incM,ih,low,rentV,pv,g:pp.g,pts:pp.p,ph,h,l,sum:h+l};
+}
+function depCheck(o){
+ const finIn=o.fin>1e7?o.fin:0;const inc=finIn+o.biz+o.pen;
+ const a=inc<=2e7;const b=o.bizreg?o.biz<=0:o.biz<=5e6;const c=o.prop<=5.4e8||(o.prop<=9e8&&inc<=1e7);
+ return{inc,a,b,c,ok:a&&b&&c};
+}
+window.HIC={volun,local,depCheck,propPoint};
+function calc(){
+ const o={pay:num($('pay').value),fin:num($('fin').value),pen:num($('pen').value),biz:num($('biz').value),bizreg:$('bizreg').checked,prop:num($('prop').value),dep:num($('dep').value),rent:num($('rent').value)};
+ if(!o.pay){alert('퇴직 전 월급을 넣어 주세요.');return}
+ const v=volun(o.pay),L=local(o),D=depCheck(o),el=$('elig').checked;
+ const opts=[];if(D.ok)opts.push(['가족의 피부양자',0]);if(el)opts.push(['임의계속가입',v.sum]);opts.push(['지역가입자',L.sum]);
+ opts.sort((x,y)=>x[1]-y[1]);const best=opts[0];
+ $('rT').textContent='가장 싼 길';$('rVal').textContent=best[0];
+ $('rSub').textContent=`한 달 ${won(best[1])}`+(best[0]!=='지역가입자'?` · 지역가입자보다 한 달 ${won(L.sum-best[1])} 적게`:'');
+ const row=(n,ok,val,memo)=>`<tr${n===best[0]?' class="tot"':''}><td>${n}<div class="note">${memo}</div></td><td>${ok?won(val):'<span class="no">해당 없음</span>'}</td></tr>`;
+ $('cmp').innerHTML='<tr><th>길</th><th>월 보험료</th></tr>'+
+  row('가족의 피부양자',D.ok,0,D.ok?'직장가입자 가족이 있으면 0원':'소득·재산 요건을 넘어요')+
+  row('임의계속가입',el,v.sum,`건강 ${won(v.h)} + 장기요양 ${won(v.l)} · 최대 36개월`)+
+  row('지역가입자',true,L.sum,`건강 ${won(L.h)} + 장기요양 ${won(L.l)}`);
+ let note='';if(el&&best[0]==='임의계속가입')note=`임의계속가입을 36개월 유지하면 지역가입자보다 약 ${man((L.sum-v.sum)*36)} 덜 내요. `;
+ if(el&&best[0]==='지역가입자'&&v.sum>L.sum)note='지역보험료가 더 싸니 따로 신청하지 않아도 돼요. ';
+ note+='첫 지역보험료 고지서가 오면 실제 금액으로 다시 비교하세요. 임의계속가입은 그 고지서 납부기한에서 2개월 안에 신청해야 해요.';
+ $('rNote').textContent=note;
+ $('tb').innerHTML=`<tr><td>반영 소득 (연)</td><td>${won(L.incY)}</td></tr><tr><td>소득월액</td><td>${won(L.incM)}</td></tr><tr><td>소득 보험료 × 7.19%${L.low?' (최저보험료 적용)':''}</td><td>${won(L.ih)}</td></tr><tr><td>전월세 평가액 (30%)</td><td>${won(L.rentV)}</td></tr><tr><td>기본공제 1억 뺀 재산</td><td>${man(L.pv)}</td></tr><tr><td>재산 ${L.g}등급 ${L.pts.toLocaleString()}점 × 211.5원</td><td>${won(L.ph)}</td></tr><tr><td>건강보험료</td><td>${won(L.h)}</td></tr><tr><td>장기요양 (13.90%)</td><td>${won(L.l)}</td></tr><tr class="tot"><td>지역가입자 합계</td><td>${won(L.sum)}</td></tr>`;
+ const ox=b=>b?'<span class="ok">충족</span>':'<span class="no">넘음</span>';
+ $('dp').innerHTML=`<tr><td>연 소득 합계 ${won(D.inc)} (2,000만 원 이하)</td><td>${ox(D.a)}</td></tr><tr><td>사업소득 ${o.bizreg?'(사업자등록 있음: 0원이어야)':'(등록 없음: 500만 원 이하)'}</td><td>${ox(D.b)}</td></tr><tr><td>재산 과세표준 ${man(o.prop)}</td><td>${ox(D.c)}</td></tr><tr class="tot"><td>피부양자 가능</td><td>${D.ok?'<span class="ok">가능</span>':'<span class="no">어려움</span>'}</td></tr>`;
+ last=`[월십만더 퇴직 후 건강보험료 비교]\n퇴직 전 월급 ${won(o.pay)}\n임의계속가입 월 ${el?won(v.sum):'해당 없음'} / 지역가입자 월 ${won(L.sum)} / 피부양자 ${D.ok?'가능(0원)':'어려움'}\n가장 싼 길: ${best[0]}\n※ 2027년 기준 예상 계산`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('퇴직 후 건강보험료 비교 계산기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
