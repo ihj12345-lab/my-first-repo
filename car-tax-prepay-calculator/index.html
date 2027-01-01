@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자동차세 연납 할인 계산기 2027 | 1월 연납 실제 할인액·차령 경감·전기차 | 월십만더</title>
+<meta name="description" content="배기량과 최초 등록연도만 넣으면 2027년 자동차세(지방교육세 30% 포함)와 1월·3월·6월·9월 연납 할인액을 계산합니다. 법정 공제율 5%가 남은 기간 세액에만 붙는 실제 할인율(1월 약 4.58%)을 반영했습니다.">
+<link rel="canonical" href="https://ihj12345-lab.github.io/my-first-repo/car-tax-prepay-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ihj12345-lab.github.io/my-first-repo/car-tax-prepay-calculator/">
+<meta property="og:title" content="자동차세 연납 할인 계산기 2027 | 1월 연납 실제 할인액·차령 경감·전기차 | 월십만더">
+<meta property="og:description" content="2027 자동차세와 연납 할인액을 배기량·차령별로 바로 계산.">
+<meta name="theme-color" content="#0c1424">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"자동차세 연납 할인 계산기","url":"https://ihj12345-lab.github.io/my-first-repo/car-tax-prepay-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<style>
+:root{--bg:#0c1424;--card:#18243a;--card2:#20304c;--gold:#ffbe28;--mint:#2dd4bf;--txt:#f1f5f9;--mut:#94a3b8;--r:16px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 14px}
+.coin{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
+.brand{font-weight:800;font-size:18px}.brand small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+h1{font-size:24px;line-height:1.3;margin:6px 0 4px}h1 b{color:var(--gold)}
+.lead{color:var(--mut);font-size:14px;margin:0 0 16px;line-height:1.5}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 12px}
+label{display:block;font-size:14px;color:#cbd5e1;margin:12px 0 6px;font-weight:600}
+label .h{font-weight:400;color:var(--mut);font-size:12px;margin-left:4px}
+input,select{width:100%;font-size:17px;padding:13px 14px;border-radius:12px;border:1px solid #2c3d5c;background:var(--card2);color:var(--txt);outline:none;font-family:inherit}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u{position:relative}.u input{padding-right:52px;text-align:right}
+.u span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;border-radius:9px;padding:11px;font-size:15px;font-weight:700;background:transparent;color:var(--mut);font-family:inherit}
+.seg button.on{background:var(--gold);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.quick button{border:1px solid #2c3d5c;background:transparent;color:#cbd5e1;border-radius:20px;padding:7px 12px;font-size:13px;font-family:inherit}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:#cbd5e1}.chk input{width:22px;height:22px;flex:none;accent-color:var(--gold)}
+.hint{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.5}
+.btn{width:100%;border:0;border-radius:14px;background:var(--gold);color:var(--bg);font-size:18px;font-weight:800;padding:16px;margin-top:4px;font-family:inherit;cursor:pointer}
+.btn2{width:100%;border:1px solid var(--gold);border-radius:14px;background:transparent;color:var(--gold);font-size:16px;font-weight:700;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+#result{display:none}
+.big{background:linear-gradient(135deg,#2a2410,#18243a);border:1px solid #5a4a1a;border-radius:var(--r);padding:18px 16px;margin-bottom:14px;text-align:center}
+.big .t{color:var(--mut);font-size:13px}.big .v{font-size:36px;font-weight:900;color:var(--gold);margin:6px 0 2px;letter-spacing:-.5px}.big .s{font-size:13px;color:#cbd5e1}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--card2)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:right;padding:6px 4px}th:first-child{text-align:left}
+td{padding:10px 4px;border-bottom:1px solid #26354f}td:not(:first-child){text-align:right;font-weight:700;white-space:nowrap}
+tr.tot td{color:var(--gold);border-bottom:0;font-size:15px}
+.note{font-size:12px;color:var(--mut);line-height:1.6}.note b{color:#cbd5e1}
+.tag{display:inline-block;background:var(--card2);color:var(--mut);border-radius:20px;font-size:12px;padding:4px 10px;margin:0 4px 6px 0}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:20px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--mint);color:#04211d;padding:10px 18px;border-radius:30px;font-weight:700;font-size:14px;display:none;z-index:9}
+.home{display:inline-block;color:var(--mut);font-size:13px;text-decoration:none;padding:4px 2px}
+.mini{display:block;color:var(--txt);text-decoration:none;background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;font-weight:700}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+input[type=date]{text-align:left;min-height:50px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:14px;padding:6px 0}
+#sch td,#sch th{font-size:12px;padding:6px 3px}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:14px;padding:4px;gap:4px;margin-bottom:14px}
+.tabs button{border:0;border-radius:11px;padding:13px;font-size:16px;font-weight:800;background:transparent;color:var(--mut);font-family:inherit}
+.tabs button.on{background:var(--gold);color:var(--bg)}
+.pane{display:none}.pane.on{display:block}
+.ok{color:var(--mint)}.no{color:#f87171}
+.blist{list-style:none;padding:0;margin:0}
+.blist li{background:var(--card2);border-radius:12px;padding:12px 14px;margin-top:8px;font-size:14px;line-height:1.55}
+.blist li b{display:block;font-size:15px;margin-bottom:2px}
+.blist li .amt{float:right;color:var(--gold);font-weight:800;margin-left:8px}
+.blist li.off{opacity:.45}
+.kid{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:8px}
+.kid button{border:1px solid #2c3d5c;background:transparent;color:var(--mut);border-radius:12px;padding:13px 12px;font-family:inherit}
+.src{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px;word-break:keep-all}
+</style>
+<style>
+.tabs.t3{grid-template-columns:1fr 1fr 1fr}.tabs.t3 button{font-size:15px;padding:12px 6px}
+.res{display:none}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="../">← 월십만더 도구 모음</a>
+<header><div class="coin">₩</div><div class="brand">월십만더<small>돈 되는 생활금융 계산기</small></div></header>
+<h1><b>자동차세 연납</b> 계산기<br>1월에 미리 내면 얼마 아낄까?</h1>
+<p class="lead">배기량과 차를 처음 등록한 해만 넣으면 2027년 자동차세와 연납 할인액을 계산해요. 비영업용 승용차 기준이에요. 입력값은 어디에도 전송되지 않아요.</p>
+
+<div class="card">
+<h2>1. 내 차</h2>
+<label>차 종류</label>
+<div class="seg" id="kind"><button data-k="gas" class="on">휘발유·경유·LPG·하이브리드</button><button data-k="ev">전기·수소차</button></div>
+<div id="ccBox">
+<label for="cc">배기량<span class="h">자동차등록증의 배기량(cc)</span></label>
+<div class="u"><input id="cc" inputmode="numeric" placeholder="예: 1999"><span>cc</span></div>
+<div class="quick" data-for="cc"><button data-v="998">경차 998</button><button data-v="1598">1,598</button><button data-v="1999">1,999</button><button data-v="2497">2,497</button><button data-v="3342">3,342</button></div>
+</div>
+<label for="reg">최초 등록연도<span class="h">자동차등록증 최초등록일의 연도</span></label>
+<div class="u"><input id="reg" inputmode="numeric" value="2022"><span>년</span></div>
+<p class="hint">차령 3년째부터 1년에 5%씩, 최대 50%까지 자동차세가 줄어요(12년째부터 50%).</p>
+</div>
+
+<div class="card">
+<h2>2. 언제 낼까요</h2>
+<label for="when">연납 신청 달</label>
+<select id="when"><option value="1">1월 (1월 16~31일 신청·납부)</option><option value="3">3월</option><option value="6">6월</option><option value="9">9월</option></select>
+<p class="hint">공제율 5%는 연세액 전체가 아니라, 납부기한 다음 날부터 12월 31일까지 남은 기간의 세액에만 붙어요. 그래서 1월에 낼수록 많이 아껴요.</p>
+</div>
+
+<button class="btn" id="calc">자동차세 계산하기</button>
+
+<div id="result">
+<div style="height:16px"></div>
+<div class="big"><div class="t">연납하면 아끼는 돈 (지방교육세 포함)</div><div class="v" id="rVal">-</div><div class="s" id="rSub"></div></div>
+<div class="card"><h2>계산 내역</h2><table id="tb"></table></div>
+<div class="card"><h2>달마다 비교</h2><table id="cmp"></table><p class="note" id="rNote"></p></div>
+<button class="btn" id="share">결과 공유하기</button>
+<button class="btn2" id="reset">다시 계산하기</button>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h2>이렇게 계산했어요</h2>
+<div class="note"><b>세율 (비영업용 승용차)</b> 1,000cc 이하 cc당 80원, 1,600cc 이하 140원, 1,600cc 초과 200원. 전기·수소차 등 그 밖의 승용차는 연 10만 원. 지방교육세는 자동차세의 30%(전기·수소차 포함)예요.<br>
+<b>차령 경감</b> 제작연도에 등록된 차는 최초 신규등록일 기준(이 계산기는 2027 − 최초 등록연도 + 1 단순식), 미등록 상태로 제작연도를 넘긴 차는 제작연도 말일 기준이에요(자동차관리법 시행령 제3조·지방세법 시행령 제122조). 차령 3년째부터 (차령 − 2) × 5%, 최대 50%를 연세액에서 빼요.<br>
+<b>연납 공제</b> 공제액 = 연세액 × 5% × 남은 일수 ÷ 365. 1월은 2월 1일~12월 31일 334일(실제 할인 약 4.58%), 3월은 275일, 6월은 184일, 9월은 92일이에요. 지방교육세는 공제 뒤 자동차세의 30%로 다시 계산해요.<br><br>
+<span class="tag">예상 계산</span><span class="tag">비영업용 승용차</span><span class="tag">경차·장애인 감면 별도</span><br>
+실제 고지액은 등록 시점(연중 등록·이전), 감면 대상 여부에 따라 달라요. 위택스·시군구청에서 연납 신청 전에 확인하세요.</div>
+<p class="src">기준일 2027년 1월 1일 · 출처: 지방세법 제127조·제128조(자동차세 세율·제1기 6월/제2기 12월 납기), 지방세법 시행령 제122조·제125조(차령·연세액 일시납부 공제), 자동차관리법 시행령 제3조, 지방세법 제151조(지방교육세), 행정안전부 자동차세 연납 안내</p>
+</div>
+
+<div class="card"><h2>다른 계산기</h2>
+<a class="mini" href="../loan-interest-calculator/">🏦 대출 이자 계산기</a>
+<a class="mini" href="../multi-child-benefit-checker/">👨‍👩‍👧‍👦 다자녀 혜택 체크기</a>
+<a class="mini" href="../savings-interest-calculator/">🐷 예적금·파킹통장 이자 계산기</a>
+<a class="mini" href="../gift-inheritance-tax-calculator/">🎁 증여·상속세 계산기</a>
+</div>
+<footer>ⓒ 월십만더 · 유튜브에서 「월십만더」를 검색해 돈 되는 생활정보 영상도 함께 보세요</footer>
+</div>
+<div class="toast" id="toast">복사했어요</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const num=v=>{const n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(n)?0:n};
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>{n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/1e8),m=Math.round((n%1e8)/1e4);return (neg?'-':'')+((e?e+'억 ':'')+(m?m.toLocaleString('ko-KR')+'만 ':'')+(!e&&!m?n.toLocaleString('ko-KR'):'')+'원')};
+document.querySelectorAll('input.m').forEach(i=>i.addEventListener('input',()=>{const p=num(i.value);i.value=p?Math.round(p).toLocaleString('ko-KR'):''}));
+document.querySelectorAll('.quick').forEach(q=>q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{$(q.dataset.for).value=(+b.dataset.v).toLocaleString('ko-KR')})));
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+let last='';
+async function share(title){const url=location.href.split('#')[0];const text=last+'\n'+url;
+ if(navigator.share){try{await navigator.share({title,text:last,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(text);toast('결과를 복사했어요')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('결과를 복사했어요')}}
+
+let kind='gas';
+document.querySelectorAll('#kind button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#kind button').forEach(x=>x.classList.remove('on'));b.classList.add('on');kind=b.dataset.k;$('ccBox').style.display=kind==='ev'?'none':'block'}));
+const YEAR=2027,DAYS={1:334,3:275,6:184,9:92};
+const t10=x=>Math.floor(x/10)*10;
+function base(kind,cc){if(kind==='ev')return 100000;const r=cc<=1000?80:cc<=1600?140:200;return cc*r}
+function ageCut(reg){const age=YEAR-reg+1;const p=age>=3?Math.min(50,(age-2)*5):0;return{age,p}}
+function carTax(kind,cc,reg,month){
+ const b=base(kind,cc);const a=ageCut(reg);const annual=t10(b*(1-a.p/100));const edu=t10(annual*0.3);
+ const d=DAYS[month];const cut=t10(annual*0.05*d/365);const paid=annual-cut;const eduP=t10(paid*0.3);
+ return{b,age:a.age,p:a.p,annual,edu,total:annual+edu,cut,paid,eduP,payTotal:paid+eduP,save:(annual+edu)-(paid+eduP),days:d};
+}
+window.CARTAX={carTax};
+function calc(){
+ const cc=num($('cc').value),reg=Math.round(num($('reg').value)),m=+$('when').value;
+ if(kind!=='ev'&&!cc){alert('배기량을 넣어 주세요.');return}
+ if(!reg||reg>YEAR||reg<1970){alert('최초 등록연도를 확인해 주세요.');return}
+ const r=carTax(kind,cc,reg,m);
+ $('rVal').textContent=won(r.save);
+ $('rSub').textContent=`${m}월 연납 시 ${won(r.payTotal)} 납부 · 원래 연세액 ${won(r.total)}`;
+ $('tb').innerHTML=`<tr><td>기본 세액${kind==='ev'?' (전기·수소차 정액)':` (${cc.toLocaleString()}cc)`}</td><td>${won(r.b)}</td></tr><tr><td>차령 ${r.age}년 경감 ${r.p}%</td><td>−${won(r.b-r.annual)}</td></tr><tr><td>연 자동차세</td><td>${won(r.annual)}</td></tr><tr><td>지방교육세 30%</td><td>${won(r.edu)}</td></tr><tr class="tot"><td>연세액 합계</td><td>${won(r.total)}</td></tr><tr><td>${m}월 연납 공제 (5% × ${r.days}/365)</td><td>−${won(r.cut)}</td></tr><tr><td>지방교육세 다시 계산</td><td>${won(r.eduP)}</td></tr><tr class="tot"><td>연납 때 낼 돈</td><td>${won(r.payTotal)}</td></tr>`;
+ $('cmp').innerHTML='<tr><th>연납 달</th><th>낼 돈</th><th>아끼는 돈</th></tr>'+[1,3,6,9].map(k=>{const x=carTax(kind,cc,reg,k);return `<tr${k===m?' class="tot"':''}><td>${k}월</td><td>${won(x.payTotal)}</td><td>${won(x.save)}</td></tr>`}).join('');
+ $('rNote').textContent='6월에 신청하면 6월 정기분(1기)과 함께 하반기분을 미리 내는 방식이라, 할인은 남은 기간에만 붙어요. 연납한 뒤 차를 팔거나 폐차하면 남은 기간 세금을 돌려받아요.';
+ last=`[월십만더 자동차세 연납 계산기]\n${kind==='ev'?'전기·수소차':cc.toLocaleString()+'cc'} · ${reg}년 등록(차령 ${r.age}년)\n연세액 ${won(r.total)} → ${m}월 연납 ${won(r.payTotal)}\n아끼는 돈 ${won(r.save)}\n※ 예상 계산`;
+ $('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+$('calc').addEventListener('click',calc);
+$('share').addEventListener('click',()=>share('자동차세 연납 할인 계산기 | 월십만더'));
+$('reset').addEventListener('click',()=>{$('result').style.display='none';window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
