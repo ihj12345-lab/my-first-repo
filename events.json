@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T15:47:00+09:00",
+  "updated_at": "2027-01-02T15:45:00+09:00",
   "account": "@ihj123456",
   "events": [
     {
@@ -123,6 +123,26 @@
       "announce": "2027-01-15 (당첨자 개별 연락)"
     },
     {
+      "brand": "서민금융진흥원",
+      "title": "신규 정책서민금융상품(가칭 민생지킴크레딧) 대국민 명칭 공모",
+      "prize": "온누리상품권 10만 원 5명·5천 원 100명 (105명)",
+      "deadline": "2027-01-08",
+      "channel": "form",
+      "url": "https://form.naver.com/response/3FwTbOpVay2",
+      "condition": "네이버폼 무로그인 · 상품 명칭 1개와 제안 취지 작성 (16:00 마감)",
+      "announce": "2027년 1월 중 (홈페이지 게시·개별 연락)"
+    },
+    {
+      "brand": "국립특수교육원",
+      "title": "'특수교육 실태조사 데이터 활용 시스템' 이용자 만족도 조사",
+      "prize": "모바일 교환권 1만 원 상당 (50명)",
+      "deadline": "2027-01-08",
+      "channel": "form",
+      "url": "https://sv.nise.go.kr/AAABbq",
+      "condition": "자체 설문 8문항 (로그인 없음)",
+      "announce": "발표일 미표기 (당첨 시 개별 안내)"
+    },
+    {
       "brand": "교원 빨간펜",
       "title": "겨울독서 이벤트 — 숨겨진 비밀 암호를 찾아라!",
       "prize": "도미노 피자 10명·투썸 케이크 5명·스타벅스 라떼 20명 (35명)",
@@ -153,6 +173,16 @@
       "announce": "2027-01-12 (집계 기준 개별 안내)"
     },
     {
+      "brand": "프로그래머스",
+      "title": "AI 캠퍼스 오픈 이벤트 — 프로그래머스와 역량(羊) 키우기",
+      "prize": "배달의민족 5만 원권 3명·투썸 아메리카노 10명 (13명)",
+      "deadline": "2027-01-10",
+      "channel": "form",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScaT_mHxue-dUsG5zFV1b34nrAZHP5shSD8Sxtz64C3DDU-IA/viewform",
+      "condition": "구글폼 1분 설문 (핵심 역량·원픽 과정 선택 + AI 역량 한 문장·로그인 없음)",
+      "announce": "발표일 미공지 (당첨자 개별 안내)"
+    },
+    {
       "brand": "한국방송통신전파진흥원(KCA)",
       "title": "《미디어 이슈&트렌드》 77호 퀴즈 이벤트",
       "prize": "메가MGC커피 아메리카노 (100명)",
@@ -161,6 +191,26 @@
       "url": "https://form.naver.com/response/6WbAiHeF2vl",
       "condition": "네이버폼 77호 퀴즈(정답 NAB)·이름·연락처 (로그인 없음)",
       "announce": "78호 웹진 발표"
+    },
+    {
+      "brand": "강동경희대학교병원",
+      "title": "《FOR YOU+》 겨울호(vol.165) 빈칸 퀴즈",
+      "prize": "커피 기프티콘 (10명)",
+      "deadline": "2027-01-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/KhUm4JnbYck",
+      "condition": "웹진 겨울호 빈칸 3문항(심근경색·관상동맥우회술·부정맥)+주소 입력 (로그인 없음·23:30 마감)",
+      "announce": "2027-02-08 병원 블로그·개별 안내"
+    },
+    {
+      "brand": "한국바이오안전성정보센터",
+      "title": "《바이오세이프티》 27권 6호 바이오 퀴즈",
+      "prize": "스타벅스 아메리카노 Tall 교환권 (30명)",
+      "deadline": "2027-01-31",
+      "channel": "form",
+      "url": "https://form.naver.com/response/LKLgrxNgNZs",
+      "condition": "웹진 27권 6호 주관식 2문항 정답 (로그인 없음·응모 시 웹진 자동 구독)",
+      "announce": "28권 1호 웹진(2027년 2월 중) 발표·문자 발송"
     }
   ]
 }
